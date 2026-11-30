@@ -198,8 +198,14 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 <main id="main">
 
 	<!-- 1. Hero -->
-	<section class="ev-hero dm-hero br-hero" data-css-intro>
-		<div class="ev-hero__glow" aria-hidden="true"></div>
+	<section class="ev-hero dm-hero br-hero br-hero--scene" data-css-intro>
+		<?php $wu_hb = WISEUP_URL . 'assets/landing/img/br-hero-bucho-'; ?>
+		<div class="br-hbg" data-br-hbg>
+			<div class="br-hbg__in">
+				<img class="br-hbg__a" src="<?php echo esc_url( $wu_hb . '1914.webp?v=3' ); ?>" srcset="<?php echo esc_url( $wu_hb . '1000.webp?v=3' ); ?> 1000w, <?php echo esc_url( $wu_hb . '1914.webp?v=3' ); ?> 1914w" sizes="(min-width: 768px) 100vw, 220vw" width="1914" height="822" alt="A young boy looking up at the Bucho logo painted on a wooden board at the restaurant entrance at night" fetchpriority="high" decoding="async">
+			</div>
+			<a class="br-hbg__tag" href="<?php echo esc_url( home_url( '/case-studies/smokehouse/' ) ); ?>"><i></i>Brand identity for Bucho Meat, by WiseUp</a>
+		</div>
 		<div class="wrap ev-hero__grid">
 			<div class="ev-hero__copy">
 				<h1 class="eyebrow dm-hero__pill"><span class="eyebrow__dot" aria-hidden="true"></span>Branding Agency in Kerala</h1>
@@ -210,10 +216,35 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 					<?php echo $wu_btn( 'Start a Branding Project', 'teal', $wu_lead ); // phpcs:ignore ?>
 					<?php echo $wu_btn( 'Chat on WhatsApp', 'night', 'href="' . esc_url( $wu_wa ) . '" target="_blank" rel="noopener"' ); // phpcs:ignore ?>
 				</div>
-				<div class="br-art" aria-hidden="true">
-					<?php $wu_bi = WISEUP_URL . 'assets/landing/img/br-hero-stationery-'; ?>
-					<img class="br-art__s" src="<?php echo esc_url( $wu_bi . '1000.webp' ); ?>" srcset="<?php echo esc_url( $wu_bi . '640.webp' ); ?> 640w, <?php echo esc_url( $wu_bi . '1000.webp' ); ?> 1000w" sizes="(min-width: 1100px) 40vw, 90vw" width="1000" height="1000" alt="" fetchpriority="high" decoding="async">
-				</div>
+				<?php
+				$wu_sk      = WISEUP_URL . 'assets/landing/img/br-sk-leyali-';
+				$wu_sk_card = function ( $sizes, $lazy ) use ( $wu_sk ) {
+					$l = $lazy ? 'loading="lazy" ' : '';
+					return '<div class="br-sk__card"><img class="br-sk__a" src="' . esc_url( $wu_sk . 'sketch-1400.webp' ) . '" srcset="' . esc_url( $wu_sk . 'sketch-800.webp' ) . ' 800w, ' . esc_url( $wu_sk . 'sketch-1400.webp' ) . ' 1400w" sizes="' . esc_attr( $sizes ) . '" width="1400" height="705" alt="" ' . $l . 'decoding="async">'
+						. '<img class="br-sk__b" src="' . esc_url( $wu_sk . 'final-1400.webp' ) . '" srcset="' . esc_url( $wu_sk . 'final-800.webp' ) . ' 800w, ' . esc_url( $wu_sk . 'final-1400.webp' ) . ' 1400w" sizes="' . esc_attr( $sizes ) . '" width="1400" height="705" alt="" ' . $l . 'decoding="async"><i class="br-sk__bar"></i></div>'
+						. '<span class="br-sk__cap" aria-hidden="true"><i></i>Leyali</span>';
+				};
+				?>
+				<script>
+				(function(){
+					function init(f){
+					var card=f.querySelector('.br-sk__card');
+					function set(p){f.style.setProperty('--p',(p*100).toFixed(2)+'%');f.style.setProperty('--bo',p>.005&&p<.995?'1':'0');}
+					if(matchMedia('(prefers-reduced-motion: reduce)').matches){set(.5);return;}
+					var p=0,hand=false,on=false,raf=0,t0=performance.now(),tp=0;
+					var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;};
+					// cycle: sketch 1.8s, wipe in 1.6s, final 2.8s, wipe back 1.2s
+					function auto(now){var t=((now-t0)/7400)%1*7.4;if(t<1.8)return 0;if(t<3.4)return ease((t-1.8)/1.6);if(t<6.2)return 1;return 1-ease((t-6.2)/1.2);}
+					card.addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;var b=card.getBoundingClientRect();tp=Math.min(1,Math.max(0,(e.clientX-b.left)/b.width));hand=true;});
+					card.addEventListener('pointerleave',function(){hand=false;t0=performance.now()-(p>.5?3400:0);});
+					function tick(now){p+=((hand?tp:auto(now))-p)*(hand?.2:1);set(p);raf=(on&&!document.hidden)?requestAnimationFrame(tick):0;}
+					new IntersectionObserver(function(en){on=en[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(tick);}).observe(f);
+					document.addEventListener('visibilitychange',function(){if(!document.hidden&&on&&!raf)raf=requestAnimationFrame(tick);});
+				}
+					function all(){[].forEach.call(document.querySelectorAll('[data-br-sk]'),init);}
+					if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();
+				})();
+				</script>
 			</div>
 			<dl class="ev-proof">
 				<?php foreach ( array(
@@ -288,20 +319,20 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 					<div class="br-flow__frame">
 						<?php foreach ( $wu_services as $wu_k => $sv ) : ?>
 						<figure class="br-flow__fig<?php echo 0 === $wu_k ? ' is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>">
-							<?php echo $wu_fpic( $wu_k, $wu_k > 0 ) ?: '<span class="br-flow__ph">' . $wu_svg( $wu_icons[ $sv['icon'] ], 96, 1.1 ) . '</span>'; // phpcs:ignore ?>
+							<?php if ( 0 === $wu_k ) : ?><div class="br-sk br-sk--stage" data-br-sk><?php echo $wu_sk_card( '(min-width: 1100px) 36vw, 92vw', false ); // phpcs:ignore ?></div><?php else : echo $wu_fpic( $wu_k, $wu_k > 0 ) ?: '<span class="br-flow__ph">' . $wu_svg( $wu_icons[ $sv['icon'] ], 96, 1.1 ) . '</span>'; endif; // phpcs:ignore ?>
 						</figure>
 						<?php endforeach; ?>
 					</div>
 					<ol class="br-flow__rail">
 						<?php foreach ( $wu_services as $wu_k => $sv ) : ?>
-						<li class="<?php echo 0 === $wu_k ? 'is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>"><i class="br-flow__th"<?php if ( ! empty( $wu_fimg[ $wu_k ] ) ) echo ' style="--img:url(' . esc_url( $wu_fimg[ $wu_k ][0] . $wu_fimg[ $wu_k ][1][0] . '.webp' ) . ')"'; ?>><?php if ( empty( $wu_fimg[ $wu_k ] ) ) echo $wu_svg( $wu_icons[ $sv['icon'] ], 22, 1.5 ); // phpcs:ignore ?></i><b><?php echo sprintf( '%02d', $wu_k + 1 ); ?></b><span><?php echo esc_html( $sv['title'] ); ?></span></li>
+						<li class="<?php echo 0 === $wu_k ? 'is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>"><i class="br-flow__th"<?php if ( 0 === $wu_k ) echo ' style="--img:url(' . esc_url( $wu_sk . 'sketch-800.webp' ) . ')"'; elseif ( ! empty( $wu_fimg[ $wu_k ] ) ) echo ' style="--img:url(' . esc_url( $wu_fimg[ $wu_k ][0] . $wu_fimg[ $wu_k ][1][0] . '.webp' ) . ')"'; ?>><?php if ( empty( $wu_fimg[ $wu_k ] ) ) echo $wu_svg( $wu_icons[ $sv['icon'] ], 22, 1.5 ); // phpcs:ignore ?></i><b><?php echo sprintf( '%02d', $wu_k + 1 ); ?></b><span><?php echo esc_html( $sv['title'] ); ?></span></li>
 						<?php endforeach; ?>
 					</ol>
 				</div>
 				<div class="br-flow__list">
 					<?php foreach ( $wu_services as $wu_k => $sv ) : ?>
 					<article class="br-svc br-svc--flow" id="br-svc-<?php echo (int) $wu_k + 1; ?>" data-i="<?php echo (int) $wu_k; ?>">
-						<?php if ( ! empty( $wu_fimg[ $wu_k ] ) ) : ?><figure class="br-svc__m" aria-hidden="true"><?php echo $wu_fpic( $wu_k, true ); // phpcs:ignore ?></figure><?php endif; ?>
+						<?php if ( 0 === $wu_k ) : ?><figure class="br-svc__m br-svc__m--sk" aria-hidden="true"><div class="br-sk br-sk--stage" data-br-sk><?php echo $wu_sk_card( '92vw', true ); // phpcs:ignore ?></div></figure><?php elseif ( ! empty( $wu_fimg[ $wu_k ] ) ) : ?><figure class="br-svc__m" aria-hidden="true"><?php echo $wu_fpic( $wu_k, true ); // phpcs:ignore ?></figure><?php endif; ?>
 						<header class="br-svc__h"><span class="br-svc__i" aria-hidden="true"><?php echo $wu_svg( $wu_icons[ $sv['icon'] ], 30, 1.5 ); // phpcs:ignore ?></span><h3><?php echo esc_html( $sv['title'] ); ?></h3></header>
 						<div class="br-svc__b">
 							<?php foreach ( $sv['p'] as $wu_p ) : ?><p><?php echo esc_html( $wu_p ); ?></p><?php endforeach; ?>

@@ -1,0 +1,249 @@
+/* =====================================================================
+   Service pages: REAL LIGHT THEME (2026-11-30)
+   Replaces the old invert filter (includes/landing.php no longer prints it;
+   every service template now sets data-theme="light" with data-svc-theme).
+   Loaded on every landing page, all rules scoped to light mode.
+   Dark islands on purpose: the hero, the closing enquiry box and the
+   picture-led dark cards. Media Buying and Web Development keep their own
+   light files and are excluded here.
+   ===================================================================== */
+
+/* ---------- page ground ---------- */
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm) { background: #fff; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) { --line: rgba(17, 21, 10, .09); --edge: rgba(17, 21, 10, .08); --mute: #6b6b73; --soft: #52525a; --lt-card: linear-gradient(150deg, #fbfbf8, #f1f1ec); --lt-rim: inset 0 0 0 1px rgba(17, 21, 10, .08); --lt-sh: 0 18px 40px -30px rgba(17, 21, 10, .35); background: #fff; color: #26262b; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) { background-color: #fff; }
+
+/* section heads */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) .sh__h .sh__a { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) .sh__h .sh__b { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) .sh__h { color: #0b0b0d; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) :is(.ev-head, .ev-intro, .ev-prose) p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) p.ev-lead { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) .ev-scrub { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .eyebrow { background: #0b0b0d !important; color: #fff !important; box-shadow: none !important; border-color: transparent !important; }
+
+/* ---------- hero: dark island ---------- */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-hero { --ink: #f4f4f5; --ink-2: #c8c8cd; --head-a: #fff; --sub-a: #a3a3a9; --mute: #8f8f96; --soft: #c9c9cf; --line: rgb(255 255 255 / .08); --edge: rgb(255 255 255 / .075); background-color: #000; color: #e4e4e7; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-hero .sh__a { color: #fff !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-hero .eyebrow { background: #fff !important; color: #0b0b0d !important; }
+
+/* header keeps its night look on every service page */
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-chrome .hd { --bg: #000; --card: #0e0e10; --ink: #f4f4f5; --ink-2: #c8c8cd; --mute: #8b8b92; --head-a: #fff; --sub-a: #a3a3a9; --edge: rgb(255 255 255 / .06); --edge-2: rgb(255 255 255 / .12); --teal-hi: #d8ec8a; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-chrome .hd .hd__cta { color: #fff !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-chrome .hd .hd__call { color: #beda52 !important; background: rgb(14 14 16 / .94) !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-chrome .hd .hd__logo img { filter: none !important; }
+
+/* ---------- soft shadows instead of the dark-page drop shadows ---------- */
+html[data-svc-theme="light"] body .wu-dm :is(.ev-card, .ev-panel, .ev-exp__card, .ev-quote, .ev-quotes > *, .faq__item, .dm-tl__card, .dm-brand__in, .dm-brand__ph, .dm-pkg__table, .dm-plan__card, .dm-spy .dm-plan, .dm-apps__f, .dm-pkg__chips li, .dm-stack__ico, .dm-plan__chart, .dm-plan__ic, .dm-spy__mi, .dm-kl__i, .dm-pkg__ic, .ev-case, .ev-form, .ev-enq, .ev-cost, .ev-chk, .ev-disc__card) { box-shadow: 0 18px 40px -30px rgba(17, 21, 10, .35) !important; }
+
+/* ---------- FAQ: hairline rows, the open one a soft grey card ---------- */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .faq__item { background: transparent !important; box-shadow: inset 0 -1px 0 rgba(17, 21, 10, .1) !important; border-radius: 0 !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .faq__item[open] { background: #f5f5f1 !important; border-radius: 18px !important; box-shadow: none !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) :is(.faq__q, .faq__q h3, .faq__item:hover .faq__q h3) { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) :is(.faq__a, .faq__a p) { color: #52525a !important; }
+
+/* ---------- reviews ---------- */
+html[data-svc-theme="light"] body :is(.wu-ev, #wu-smm) a.wu-rv-all { color: #5f7a12 !important; }
+
+/* ---------- closing enquiry: dark island ---------- */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-final { --mute: #8f8f96; --soft: #c9c9cf; --line: rgb(255 255 255 / .08); }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-final .sh__a { color: #fff !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-final .sh__b { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-final p { color: #c4c4ca !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-final .eyebrow { background: #fff !important; color: #0b0b0d !important; }
+
+/* ---------- Other services carousel: light ---------- */
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) section.wu-os { background: #fff !important; color: #26262b; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os h2 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os h2 :is(em, span) { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os .eyebrow { background: #0b0b0d !important; color: #fff !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) :is(.wu-os__card, .wu-os a.wu-os__card) { background: linear-gradient(150deg, #fbfbf8, #f1f1ec) !important; box-shadow: inset 0 0 0 1px rgba(17, 21, 10, .08), 0 18px 40px -30px rgba(17, 21, 10, .3) !important; border-color: rgba(17, 21, 10, .08) !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__card :is(h3, b, strong) { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__card p { color: #52525a !important; }
+
+/* =========================== Digital Marketing / Performance (.wu-dm) =========================== */
+html[data-svc-theme="light"] body .wu-dm .dm-prose p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-prose p.ev-lead { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-rise__pt strong { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-stack__l h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-stack__l h3 span { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-stack__r p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm :is(.dm-stack__more, .ev-more) { color: #5f7a12 !important; }
+html[data-svc-theme="light"] body .wu-dm :is(.dm-spy__row, .dm-orb__panel) h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-dm :is(.dm-spy__row, .dm-orb__panel) p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm #industries strong { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-klh__lead p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-klh__lead p.ev-lead { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-dm #kerala .ev-panel { background: linear-gradient(150deg, #fbfbf8, #f1f1ec) !important; }
+html[data-svc-theme="light"] body .wu-dm #kerala .ev-panel h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-dm #kerala .ev-panel p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm #tools span:not(.dm-mark) { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm .ev-price p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-pkg__table { background: #f5f5f1 !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-pkg__table h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-pkg__table li span:not([class]) { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-pkg__table :is(small, .dm-pkg__d, td) { color: #6b6b73 !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-pkg__table th { color: #5f7a12 !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-pkg__table li { background: #fff !important; box-shadow: inset 0 0 0 1px rgba(17, 21, 10, .07), 0 14px 30px -24px rgba(17, 21, 10, .35) !important; }
+
+/* =========================== Social Media Marketing (#wu-smm) =========================== */
+html[data-svc-theme="light"] body #wu-smm { background: #fff !important; color: #26262b; }
+html[data-svc-theme="light"] body #wu-smm :is(#wu-smm-intro, #wu-smm-visibility, #wu-smm-services, #wu-smm-platforms, #wu-smm-process, #wu-smm-stats, #wu-smm-why, #wu-smm-results, #wu-smm-testimonials, #wu-smm-faq, #wu-smm-cta) { background: #fff !important; color: #26262b; }
+html[data-svc-theme="light"] body #wu-smm .wu-section h2 .wu-hl { color: #5b7a12 !important; }
+html[data-svc-theme="light"] body #wu-smm .wu-section:not(#wu-smm-hero):not(#wu-smm-cta) h2 .wu-hw { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body #wu-smm .wu-section:not(#wu-smm-hero) .wu-eb { background: #0b0b0d !important; color: #fff !important; box-shadow: none !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-hero { background-color: #000 !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-intro p.wu-intro-text { color: #52525a !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-intro p.wu-intro-punch { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body #wu-smm :is(.wu-lede-sm, .wu-sec-head-right) { color: #52525a !important; }
+html[data-svc-theme="light"] body #wu-smm .wu-plat-num { color: rgba(17, 21, 10, .35) !important; }
+html[data-svc-theme="light"] body #wu-smm :is(.wu-svc-body, .wu-proc-step, .wu-why-card, .wu-rv:not(.is-lime):not(.is-cream)) { color: #fff; }
+html[data-svc-theme="light"] body #wu-smm .wu-rv.is-lime { color: #11150a; }
+html[data-svc-theme="light"] body #wu-smm .wu-rv.is-cream { color: #0a0a0a; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-stats strong { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-stats b { color: #5b7a12 !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-stats span { color: #6b6b73 !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-stats * { border-color: rgba(17, 21, 10, .1) !important; }
+
+/* ---------- shared fixes (round 2) ---------- */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec:not(.ev-hero) :is(.ev-head, .ev-intro, .ev-prose) p.eyebrow { color: #fff !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) #enquire .sh__h .sh__a { color: #fff !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) #enquire .sh__h .sh__b { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) #enquire .eyebrow { background: #fff !important; color: #0b0b0d !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__card a { background: linear-gradient(150deg, #fbfbf8, #f1f1ec) !important; box-shadow: inset 0 0 0 1px rgba(17, 21, 10, .08), 0 18px 40px -30px rgba(17, 21, 10, .3) !important; border-color: rgba(17, 21, 10, .08) !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__ic { background: linear-gradient(145deg, #fff, #ecece6) !important; color: #5f7a12 !important; box-shadow: -4px -4px 10px #fff, 6px 8px 16px rgba(17, 21, 10, .14) !important; border-color: transparent !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__card .wu-os__t { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__card .wu-os__p { color: #52525a !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__go { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__eb { background: #0b0b0d !important; color: #fff !important; box-shadow: none !important; border-color: transparent !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__h { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body:has(.wu-ev, #wu-smm):not(:has(.wu-mb, .wu-wd)) .wu-os__btn { background: #fff !important; color: #0b0b0d !important; border-color: rgba(17, 21, 10, .16) !important; box-shadow: 0 6px 16px -10px rgba(17, 21, 10, .4) !important; }
+/* the service-system tokens, light (hero, closing box and dark cards keep the night set) */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) { --surface-0: #fff; --surface-1: #f4f4f0; --surface-2: #e9e9e3; --text-1: #0b0b0d; --text-2: #26262b; --text-3: #52525a; --muted: #6b6b73; --border: rgba(17, 21, 10, .09); --border-strong: rgba(17, 21, 10, .16); }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) :is(.ev-hero, #enquire, .ev-final, .ev-case, .ev-route, .dm-plan, .dm-climb, .dm-tl__card, .ev-disc__card) { --surface-0: #050506; --surface-1: #0E0E10; --surface-2: #16161A; --text-1: #F5F5F6; --text-2: #E4E4E7; --text-3: #A1A1A9; --muted: #85858D; --border: rgba(255, 255, 255, .08); --border-strong: rgba(255, 255, 255, .14); --mute: #8f8f96; --soft: #c9c9cf; --line: rgb(255 255 255 / .08); }
+
+/* service journey cards on every page (DM, SEO, EB share .dm-stack) */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .dm-stack__l h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .dm-stack__l h3 span { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .dm-stack__r p { color: #52525a !important; }
+
+/* =========================== SEO =========================== */
+html[data-svc-theme="light"] body .wu-ev #visibility h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev .seo-tags span { color: #5f7a12 !important; background: rgba(126, 160, 30, .1) !important; border-color: rgba(126, 160, 30, .25) !important; }
+html[data-svc-theme="light"] body .wu-ev .seo-built__w { color: #5f7a12 !important; }
+html[data-svc-theme="light"] body .wu-ev #process .seo-grow__m { color: #5f7a12 !important; }
+html[data-svc-theme="light"] body .wu-ev #process h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev #process li { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev #tools .sh__h .sh__a { color: #fff !important; }
+html[data-svc-theme="light"] body .wu-ev #tools :is(.seo-stk__n, .seo-stk__core span) { color: #e4e4e7 !important; }
+
+/* =========================== Performance =========================== */
+html[data-svc-theme="light"] body .wu-ev .pm-gauge__sn { color: #5f7a12 !important; }
+html[data-svc-theme="light"] body .wu-ev .pm-gauge__step p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev .pm-gauge__step h3 { color: #0b0b0d !important; }
+
+/* =========================== Event Branding =========================== */
+html[data-svc-theme="light"] body .wu-ev :is(.ev-fam3, .ev-vt__intro, .ev-hb__copy, .ev-pk__head) h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev :is(.ev-fam3__text, .ev-vt__intro, .ev-hb__copy) p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-pk__head p.ev-note { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-pk__t { color: #6b6b73 !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-vt__list li { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-vt__list li.is-on { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-walk__p { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-walk__p :is(.ev-walk__a, mark) { color: #0b0b0d !important; background: none !important; }
+html[data-svc-theme="light"] body .wu-ev #pricing .ev-disc p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev #pricing .ev-disc__card p { color: #c9c9cf !important; }
+html[data-svc-theme="light"] body .wu-ev #choose h3 { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev #choose p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-iv :is(.ev-iv__q span, .ev-iv__note span) { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-ev .ev-iv h3.ev-iv__h { color: #0b0b0d !important; }
+
+/* =========================== Branding =========================== */
+html[data-svc-theme="light"] body .wu-br :is(.br-split__tx p, .br-local__copy p, .br-sub__b) { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-br :is(p.br-lead, p.br-after) { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-br :is(.br-svc__h, .br-svc h4) { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-br .br-svc__b { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-br .br-svc li { color: #52525a !important; }
+
+/* ---------- round 3: rules that the dark-page CSS set with id-weight or text-fill ---------- */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec .dm-stack h3:not(#_):not(#__) { color: #0b0b0d !important; -webkit-text-fill-color: #0b0b0d !important; background: none !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec .dm-stack h3 *:not(#_):not(#__) { color: #8a8a92 !important; -webkit-text-fill-color: #8a8a92 !important; background: none !important; }
+html[data-svc-theme="light"] body .wu-seo #process h3:not(#_) { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev #process .ev-step h3 { color: #fff !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .ev-sec p.eyebrow:not(#_):not(#__) { color: #fff !important; background: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) #enquire p.eyebrow:not(#_):not(#__) { color: #0b0b0d !important; background: #fff !important; }
+html[data-svc-theme="light"] body .wu-ev #visibility h3.is-hl:not(#_), html[data-svc-theme="light"] body .wu-ev #visibility h3:not(#_) { color: #0b0b0d !important; -webkit-text-fill-color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-evb .ev-iv__h:not(#_):not(#__):not(#___) { color: #0b0b0d !important; -webkit-text-fill-color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-evb .ev-iv__q span:not(#_):not(#__):not(#___), html[data-svc-theme="light"] body .wu-evb .ev-iv__note span:not(#_):not(#__):not(#___) { color: #26262b !important; -webkit-text-fill-color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-evb .ev-fam3__text p:not(#_):not(#__):not(#___) { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-br .br-svc__h h3:not(#_) { color: #0b0b0d !important; -webkit-text-fill-color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-br .br-svc__b:not(#_) { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-br .br-sub__b:not(#_) { color: #52525a !important; }
+html[data-svc-theme="light"] body #wu-smm .wu-plat-num { color: rgba(17, 21, 10, .5) !important; }
+html[data-svc-theme="light"] body .wu-evb #ev-services .dm-stack h3:not(#_):not(#__):not(#___) { color: #0b0b0d !important; -webkit-text-fill-color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-evb #ev-services .dm-stack h3 *:not(#_):not(#__):not(#___) { color: #8a8a92 !important; -webkit-text-fill-color: #8a8a92 !important; }
+html[data-svc-theme="light"] body .wu-br .br-svc__b p:not(#_) { color: #26262b !important; }
+html[data-svc-theme="light"] body .wu-br .br-sub__b p:not(#_), html[data-svc-theme="light"] body .wu-br p.br-sub__b:not(#_) { color: #52525a !important; }
+
+/* ---------- round 4 ---------- */
+/* SEO: the word-by-word lit paragraph and the growth graph */
+html[data-svc-theme="light"] body .wu-seo #visibility .pm-grid--two .seo-w { color: rgba(17, 21, 10, .18) !important; }
+html[data-svc-theme="light"] body .wu-seo #visibility .pm-grid--two .seo-w.is-lit { color: #3a3a40 !important; }
+html[data-svc-theme="light"] body .wu-seo .seo-grow__g line { stroke: rgba(17, 21, 10, .14); }
+html[data-svc-theme="light"] body .wu-seo .seo-grow__g circle { fill: #fff; stroke: #7d9a22; }
+html[data-svc-theme="light"] body .wu-seo .seo-grow__g circle.is-end { fill: #beda52; }
+/* the Tools heading rule is only for the SEO stack (a dark island); DM tools sit on white */
+html[data-svc-theme="light"] body .wu-dm #tools .sh__h .sh__a { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-seo #tools .sh__h .sh__a { color: #fff !important; }
+/* DM process: light cards, dark text */
+html[data-svc-theme="light"] body .wu-dm .dm-tl__card { background: linear-gradient(150deg, #fbfbf8, #f1f1ec) !important; box-shadow: inset 0 0 0 1px rgba(17, 21, 10, .07), 0 18px 40px -30px rgba(17, 21, 10, .35) !important; --text-1: #0b0b0d; --text-3: #52525a; --mute: #6b6b73; --soft: #52525a; }
+html[data-svc-theme="light"] body .wu-dm .dm-tl__card :is(h3, strong) { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-tl__card p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-tl__card .dm-tl__n { color: #5f7a12 !important; }
+html[data-svc-theme="light"] body .wu-dm .dm-tl__out { color: #5f7a12 !important; }
+
+/* ---------- round 5 ---------- */
+/* Event Branding: "how to tell the difference" checks as light cards */
+html[data-svc-theme="light"] body .wu-ev #choose .ev-sg__it { background: linear-gradient(150deg, #fbfbf8, #f1f1ec) !important; box-shadow: inset 0 0 0 1px rgba(17, 21, 10, .08), 0 18px 40px -30px rgba(17, 21, 10, .3) !important; }
+html[data-svc-theme="light"] body .wu-ev #choose .ev-sg__it.is-on, html[data-svc-theme="light"] body .wu-ev #choose .ev-sg:not(.is-live) .ev-sg__it { background: linear-gradient(150deg, #f6f9e8, #fbfbf8 60%) !important; box-shadow: inset 0 0 0 1px rgba(126, 160, 30, .3), 0 18px 40px -30px rgba(17, 21, 10, .3) !important; }
+html[data-svc-theme="light"] body .wu-ev #choose .ev-sg__it::after { color: rgba(17, 21, 10, .1) !important; }
+html[data-svc-theme="light"] body .wu-ev #choose .ev-sg__it.is-on::after { color: rgba(95, 122, 18, .45) !important; }
+html[data-svc-theme="light"] body .wu-ev #choose .ev-sg__it::before { background: #7d9a22 !important; }
+@media (hover: hover) { html[data-svc-theme="light"] body .wu-ev #choose .ev-sg__it:hover { background: #fff !important; box-shadow: inset 0 0 0 1px rgba(126, 160, 30, .4), 0 22px 44px -28px rgba(17, 21, 10, .35) !important; } }
+html[data-svc-theme="light"] body .wu-ev .ev-sg__ring { color: #7d9a22; }
+/* Event Branding: Kerala lead card */
+html[data-svc-theme="light"] body .wu-ev .ev-route__lead, html[data-svc-theme="light"] body .wu-ev p.ev-route__lead { color: #52525a !important; }
+/* Event Branding pricing card: the same dark card as the other pages */
+html[data-svc-theme="light"] body .wu-evb .ev-disc__card { background: radial-gradient(120% 120% at 100% 0%, #3b4a14, #121410 60%) !important; box-shadow: 0 22px 44px -30px rgba(17, 21, 10, .45) !important; }
+html[data-svc-theme="light"] body .wu-evb .ev-disc__card :is(span, strong, p) { color: #e4e4e7 !important; }
+html[data-svc-theme="light"] body .wu-evb .ev-disc__card .ev-disc__pill { color: #beda52 !important; }
+/* Performance: softer card shadows on white */
+html[data-svc-theme="light"] body .wu-pm :is(.pmx__c, .pmf > li, .pmj__stage-in, .ev-exp__card) { box-shadow: 0 20px 40px -30px rgba(17, 21, 10, .45) !important; }
+html[data-svc-theme="light"] body .wu-pm .pmj__phone { filter: drop-shadow(0 24px 30px rgba(17, 21, 10, .18)); }
+
+/* ---------- round 6: Branding ---------- */
+/* service cards are dark cards: keep their night text */
+html[data-svc-theme="light"] body .wu-br .br-svc__h h3:not(#_), html[data-svc-theme="light"] body .wu-br .br-svc__h:not(#_), html[data-svc-theme="light"] body .wu-br .br-svc h4:not(#_) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-svc-theme="light"] body .wu-br .br-svc__b:not(#_), html[data-svc-theme="light"] body .wu-br .br-svc__b p:not(#_) { color: #e4e4e7 !important; }
+html[data-svc-theme="light"] body .wu-br .br-sub__b:not(#_), html[data-svc-theme="light"] body .wu-br .br-sub__b p:not(#_), html[data-svc-theme="light"] body .wu-br .br-svc li:not(#_) { color: #a1a1a9 !important; }
+html[data-svc-theme="light"] body .wu-br .br-svc { box-shadow: 0 24px 46px -32px rgba(17, 21, 10, .45) !important; }
+/* guideline pills: light */
+html[data-svc-theme="light"] body .wu-br .br-gcard { background: linear-gradient(160deg, #ffffff, #efefe9) !important; box-shadow: -4px -4px 10px #fff, 8px 10px 20px -10px rgba(17, 21, 10, .25), inset 0 0 0 1px rgba(17, 21, 10, .06) !important; }
+html[data-svc-theme="light"] body .wu-br .br-gcard p { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-br .br-gcard:hover { background: linear-gradient(160deg, #cde65e, #a9c63a) !important; }
+html[data-svc-theme="light"] body .wu-br .br-gl-label { color: #6b6b73 !important; }
+/* project carousel captions */
+html[data-svc-theme="light"] body .wu-br .br-car__t b { color: #0b0b0d !important; }
+/* process timeline cards on every page: light cards */
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .dm-tl__card { background: linear-gradient(150deg, #fbfbf8, #f1f1ec) !important; box-shadow: inset 0 0 0 1px rgba(17, 21, 10, .07), 0 18px 40px -30px rgba(17, 21, 10, .35) !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .dm-tl__card :is(h3, strong) { color: #0b0b0d !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .dm-tl__card p { color: #52525a !important; }
+html[data-svc-theme="light"] body .wu-ev:not(.wu-mb):not(.wu-wd) .dm-tl__card .dm-tl__n { color: #5f7a12 !important; }
+html[data-svc-theme="light"] body .wu-evb .ev-disc__card .b span, html[data-svc-theme="light"] body .wu-evb .ev-disc__card .b__label { color: #11150a !important; }
+html[data-svc-theme="light"] body .wu-seo #tools .sh__h .sh__b { color: #8a8a92 !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-cta h2 .wu-hl { color: #c2f760 !important; }
+html[data-svc-theme="light"] body #wu-smm #wu-smm-cta h2 .wu-hw { color: #fff !important; }
+html[data-svc-theme="light"] body #wu-smm .wu-plat :is(h3, h4, strong) { color: #fff !important; }
+html[data-svc-theme="light"] body #wu-smm .wu-plat p { color: #c4c4ca !important; }
+html[data-svc-theme="light"] body #wu-smm .wu-plat .wu-plat-num { color: rgba(255, 255, 255, .35) !important; }
+html[data-svc-theme="light"] body .wu-evb .ev-iv__q b, html[data-svc-theme="light"] body .wu-evb .ev-iv__q i, html[data-svc-theme="light"] body .wu-evb .ev-iv__q em { color: #5f7a12 !important; }
