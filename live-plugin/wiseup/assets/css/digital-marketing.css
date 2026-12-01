@@ -3416,3 +3416,10 @@ html body .wu-seo main > .ev-sec .dm-stack h3 span { background: none !important
 /* one scroll notch changes the card: shorter steps, and the card switches earlier */
 @media (min-width: 1024px) { .wu-pm .pmj__step { min-height: 30vh !important; } }
 @media (min-width: 1024px) { .wu-pm .pmj__step { height: 30vh !important; min-height: 0 !important; padding-block: 0 !important; overflow: visible; } }
+/* SEO hero card: the three status tiles fit their boxes ("Recommended" overflowed the AI search tile) */
+.wu-seo .seo-card__st { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.wu-seo .seo-card__st > div { min-width: 0; overflow: hidden; padding-inline: 12px !important; font-size: clamp(13px, 1.05vw, 15.5px) !important; letter-spacing: -.01em; }
+.wu-seo .seo-card__st small { white-space: nowrap; }
+html body .wu-seo .seo-card__st { grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.25fr) !important; gap: 6px; }
+html body .wu-seo .seo-card__st div { padding: 11px 12px !important; font-size: 14px !important; }
+@media (max-width: 420px) { html body .wu-seo .seo-card__st div { padding: 10px !important; font-size: 13px !important; } html body .wu-seo .seo-card__st small { font-size: 9.5px; letter-spacing: .08em; } }

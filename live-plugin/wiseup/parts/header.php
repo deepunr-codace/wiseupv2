@@ -118,4 +118,4 @@ $wu_cur_any = function ( $l ) use ( $wu_is_cur ) {
 	</div>
 </header>
 <script>(function(){var m=document.getElementById('menu');if(!m||!window.MutationObserver)return;var r=document.documentElement,f=function(){r.classList.toggle('wu-menu-open',!m.hidden)};new MutationObserver(f).observe(m,{attributes:true,attributeFilter:['hidden']});})();</script>
-<script src="<?php echo esc_url( WISEUP_ASSETS . '/js/mega-rope.js?v=9' ); ?>" defer></script>
+

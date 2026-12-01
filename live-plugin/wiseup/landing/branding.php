@@ -318,20 +318,20 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 					<div class="br-flow__frame">
 						<?php foreach ( $wu_services as $wu_k => $sv ) : ?>
 						<figure class="br-flow__fig<?php echo 0 === $wu_k ? ' is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>">
-							<?php if ( 0 === $wu_k ) : ?><div class="br-sk br-sk--stage" data-br-sk><?php echo $wu_sk_card( '(min-width: 1100px) 36vw, 92vw', false ); // phpcs:ignore ?></div><?php else : echo $wu_fpic( $wu_k, $wu_k > 0 ) ?: '<span class="br-flow__ph">' . $wu_svg( $wu_icons[ $sv['icon'] ], 96, 1.1 ) . '</span>'; endif; // phpcs:ignore ?>
+							<?php echo $wu_fpic( $wu_k, $wu_k > 0 ) ?: '<span class="br-flow__ph">' . $wu_svg( $wu_icons[ $sv['icon'] ], 96, 1.1 ) . '</span>'; // phpcs:ignore ?>
 						</figure>
 						<?php endforeach; ?>
 					</div>
 					<ol class="br-flow__rail">
 						<?php foreach ( $wu_services as $wu_k => $sv ) : ?>
-						<li class="<?php echo 0 === $wu_k ? 'is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>"><i class="br-flow__th"<?php if ( 0 === $wu_k ) echo ' style="--img:url(' . esc_url( $wu_sk . 'sketch-800.webp' ) . ')"'; elseif ( ! empty( $wu_fimg[ $wu_k ] ) ) echo ' style="--img:url(' . esc_url( $wu_fimg[ $wu_k ][0] . $wu_fimg[ $wu_k ][1][0] . '.webp' ) . ')"'; ?>><?php if ( empty( $wu_fimg[ $wu_k ] ) ) echo $wu_svg( $wu_icons[ $sv['icon'] ], 22, 1.5 ); // phpcs:ignore ?></i><b><?php echo sprintf( '%02d', $wu_k + 1 ); ?></b><span><?php echo esc_html( $sv['title'] ); ?></span></li>
+						<li class="<?php echo 0 === $wu_k ? 'is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>"><i class="br-flow__th"<?php if ( ! empty( $wu_fimg[ $wu_k ] ) ) echo ' style="--img:url(' . esc_url( $wu_fimg[ $wu_k ][0] . $wu_fimg[ $wu_k ][1][0] . '.webp' ) . ')"'; ?>><?php if ( empty( $wu_fimg[ $wu_k ] ) ) echo $wu_svg( $wu_icons[ $sv['icon'] ], 22, 1.5 ); // phpcs:ignore ?></i><b><?php echo sprintf( '%02d', $wu_k + 1 ); ?></b><span><?php echo esc_html( $sv['title'] ); ?></span></li>
 						<?php endforeach; ?>
 					</ol>
 				</div>
 				<div class="br-flow__list">
 					<?php foreach ( $wu_services as $wu_k => $sv ) : ?>
 					<article class="br-svc br-svc--flow" id="br-svc-<?php echo (int) $wu_k + 1; ?>" data-i="<?php echo (int) $wu_k; ?>">
-						<?php if ( 0 === $wu_k ) : ?><figure class="br-svc__m br-svc__m--sk" aria-hidden="true"><div class="br-sk br-sk--stage" data-br-sk><?php echo $wu_sk_card( '92vw', true ); // phpcs:ignore ?></div></figure><?php elseif ( ! empty( $wu_fimg[ $wu_k ] ) ) : ?><figure class="br-svc__m" aria-hidden="true"><?php echo $wu_fpic( $wu_k, true ); // phpcs:ignore ?></figure><?php endif; ?>
+						<?php if ( ! empty( $wu_fimg[ $wu_k ] ) ) : ?><figure class="br-svc__m" aria-hidden="true"><?php echo $wu_fpic( $wu_k, true ); // phpcs:ignore ?></figure><?php endif; ?>
 						<header class="br-svc__h"><span class="br-svc__i" aria-hidden="true"><?php echo $wu_svg( $wu_icons[ $sv['icon'] ], 30, 1.5 ); // phpcs:ignore ?></span><h3><?php echo esc_html( $sv['title'] ); ?></h3></header>
 						<div class="br-svc__b">
 							<?php foreach ( $sv['p'] as $wu_p ) : ?><p><?php echo esc_html( $wu_p ); ?></p><?php endforeach; ?>

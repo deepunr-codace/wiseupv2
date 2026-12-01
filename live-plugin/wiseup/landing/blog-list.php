@@ -43,8 +43,8 @@ $cta_url    = wiseup_opt( 'cta_url' ) ? wiseup_opt( 'cta_url' ) : home_url( '/#c
 					'format'    => '',
 					'current'   => $paged,
 					'total'     => (int) $wp_query->max_num_pages,
-					'prev_text' => '←',
-					'next_text' => '→',
+					'prev_text' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+					'next_text' => '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
 					'type'      => 'list',
 					'add_args'  => $topic_slug ? array( 'topic' => $topic_slug ) : false,
 				) );

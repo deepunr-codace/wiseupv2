@@ -168,6 +168,34 @@ $wiseup_cs_webp = function ( $html ) {
 add_filter( 'the_content', $wiseup_cs_webp, 97 );
 add_filter( 'render_block', $wiseup_cs_webp, 97 ); // Kadence image blocks
 
+// The same WebP copies for featured images (case-study listing cards, homepage case tiles, blog cards and covers):
+// the_post_thumbnail() has no wp-image-<id> class, so match by attachment id here (2026-12-01, SEO "image file size
+// too large": banner-2-1024x576.png 1.4 MB, Ellisto-cover_Main 0.9 MB, ...).
+add_filter( 'wp_get_attachment_image_attributes', function ( $attr, $att, $size ) {
+	static $man = null;
+	if ( null === $man ) {
+		$raw = @file_get_contents( WISEUP_DIR . 'assets/case-studies/img/manifest.json' );
+		$man = $raw ? json_decode( $raw, true ) : array();
+		if ( ! is_array( $man ) ) $man = array();
+	}
+	$id = $att instanceof WP_Post ? (string) $att->ID : '';
+	if ( ! $id || ! isset( $man[ $id ] ) ) return $attr;
+	$base = WISEUP_URL . 'assets/case-studies/img/' . $id . '-';
+	$ws   = array_map( 'intval', $man[ $id ]['w'] );
+	$want = 1024;
+	if ( is_string( $size ) ) { $d = image_get_intermediate_size( (int) $id, $size ); if ( $d && ! empty( $d['width'] ) ) $want = (int) $d['width']; elseif ( 'full' === $size ) $want = max( $ws ); }
+	elseif ( is_array( $size ) && ! empty( $size[0] ) ) $want = (int) $size[0];
+	$src = $ws[0];
+	foreach ( $ws as $w ) if ( $w <= max( $want, $ws[0] ) ) $src = $w;
+	$set = array();
+	foreach ( $ws as $w ) $set[] = $base . $w . '.webp ' . $w . 'w';
+	$attr['src']    = $base . $src . '.webp';
+	$attr['srcset'] = implode( ', ', $set );
+	if ( empty( $attr['sizes'] ) ) $attr['sizes'] = '(max-width: ' . $src . 'px) 100vw, ' . $src . 'px';
+	if ( isset( $attr['alt'] ) && '' === $attr['alt'] && ! empty( $man[ $id ]['alt'] ) ) $attr['alt'] = $man[ $id ]['alt'];
+	return $attr;
+}, 20, 3 );
+
 // Old Kadence "openform" modal on every single case study (a Kadence Pro modal element hooked into the footer: Wiso mascot + a Full name / Email / Phone / Services / Description form posting through Kadence, not into Wiseup > Leads). Nothing on the site links to #openform (checked live 2026-11-24), so it was never shown; it only added ~25 KB of hidden HTML and the modal + advanced-form scripts. Remove it; the site's own lead popup is the enquiry path (owner: "if it is the old form, remove it").
 add_filter( 'kadence_blocks_pro_modal_footer_output', function ( $html ) {
 	return ( false !== strpos( (string) $html, 'id="openform"' ) || false !== strpos( (string) $html, 'kb-adv-form-791-cpt-id' ) ) ? '' : $html;

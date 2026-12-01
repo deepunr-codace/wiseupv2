@@ -24,7 +24,6 @@ defined( 'ABSPATH' ) || exit;
 							<path class="wm__l" data-ch="p" d="M881.487 251.149L881.487 251.149Q861.726 251.149 848.725 242.482Q835.724 233.815 828.27 219.947Q820.817 206.08 817.523 190.652Q814.23 175.224 814.23 161.357L814.23 161.357Q814.23 142.636 817.35 126.341Q820.47 110.047 827.75 97.566Q835.031 85.086 848.205 77.979Q861.379 70.872 881.487 70.872L881.487 70.872Q903.328 70.872 921.183 82.659Q939.037 94.446 949.784 114.901Q960.532 135.355 960.532 161.357L960.532 161.357Q960.532 187.705 949.611 207.986Q938.69 228.268 920.663 239.708Q902.635 251.149 881.487 251.149M872.82 223.067L872.82 223.067Q889.461 223.067 902.115 215.267Q914.769 207.466 921.703 193.425Q928.636 179.385 928.636 161.357L928.636 161.357Q928.636 134.315 914.076 116.808Q899.515 99.3 872.82 99.3L872.82 99.3Q856.872 99.3 844.391 107.1Q831.911 114.901 824.977 128.768Q818.043 142.636 818.043 161.357L818.043 161.357Q818.043 178.691 824.11 192.559Q830.177 206.426 842.485 214.747Q854.792 223.067 872.82 223.067M786.495 317.019L786.495 74.685L816.656 74.685L818.043 112.821L818.043 317.019L786.495 317.019"/>
 						</g>
 						<circle class="wm__dot" cx="259.01" cy="21.295" r="21.295" fill="url(#paint1_radial_wiseup)"/>
-						<circle class="wm__hit" cx="259.01" cy="21.295" r="28" fill="none"/>
 						<defs>
 							<linearGradient id="paint0_linear_wiseup" x1="0" y1="158.51" x2="960.532" y2="158.51" gradientUnits="userSpaceOnUse">
 								<stop class="wm__s0" stop-color="white"/>
@@ -41,91 +40,6 @@ defined( 'ABSPATH' ) || exit;
 			<p class="lunar__sub" data-lunar-sub>
 				Branding &amp; Marketing Agency
 			</p>
-		<script>
-			(function () {
-				// Hero "wiseup" (owner, 2026-11-03). Hover the word: the card strip below glides. Hover the i's dot: the strip rushes,
-				// the letters sway gently and drift through soft colours, and tiny icons of WiseUp's services (likes, chat, hashtag, @, review
-				// star, megaphone, play, camera, target, SEO magnifier, code, bulb, pen nib, box) float up from the dot (no glows, no shadows).
-				// Strip speed drives window.wuP.v (exposed by the site bundle).
-				var mark = document.querySelector('[data-lunar-mark]'), dot = mark && (mark.querySelector('.wm__hit') || mark.querySelector('.wm__dot'));
-				if (!mark || matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
-				[].forEach.call(mark.querySelectorAll('.wm__l'), function (l, i) { l.style.setProperty('--i', i); });
-
-				/* ---- strip speed ---- */
-				var want = 0, v = 0, raf = 0, last = 0, BASE = 70, FAST = 520;
-				var tick = function (now) {
-					var dt = last ? Math.min(.05, (now - last) / 1000) : .016; last = now;
-					v += (want - v) * Math.min(1, dt * 4);
-					if (window.wuP) window.wuP.v += v * dt; // cards travel right to left
-					if (want === 0 && v < .5) { v = 0; raf = 0; last = 0; return; }
-					raf = requestAnimationFrame(tick);
-				};
-				var go = function (s) { want = s; if (!raf) raf = requestAnimationFrame(tick); };
-
-				/* ---- confetti floating up from the dot ---- */
-				var COLS = ['#beda52', '#e9f6b7', '#8fdcc4', '#f6d36b', '#ffffff', '#cfe98a'];
-				var ICONS = [
-					{ f: 1, d: 'M12 20.5s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.8a4.2 4.2 0 0 1 7.5 2.6c0 5.5-7.5 10.1-7.5 10.1z' },                 // heart: social likes
-					{ f: 0, d: 'M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A1.5 1.5 0 0 1 4 14.5z' }, // chat: engagement
-					{ f: 0, d: 'M9 4 7.5 20M16.5 4 15 20M4.5 9h16M3.5 15h16' },                                                                    // hashtag: social
-					{ f: 0, d: 'M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0zm0 0v1.5a2.5 2.5 0 0 0 5 0V12a8.5 8.5 0 1 0-3.3 6.7' },             // @: mentions
-					{ f: 1, d: 'M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z' },                                  // star: reviews
-					{ f: 0, d: 'M4 10v4a1 1 0 0 0 1 1h2l7 4V5L7 9H5a1 1 0 0 0-1 1zM17.5 9.5a3.5 3.5 0 0 1 0 5' },                                  // megaphone: campaigns
-					{ f: 1, d: 'M8 5.5v13l11-6.5z' },                                                                                              // play: video
-					{ f: 0, d: 'M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z' }, // camera: shoots
-					{ f: 0, d: 'M20.5 12a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0zM16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0zM13 12a1 1 0 1 1-2 0 1 1 0 0 1 2 0z' }, // target: performance
-					{ f: 0, d: 'M17.5 10.5a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0zM15.5 15.5 20 20' },                                              // magnifier: SEO
-					{ f: 0, d: 'M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4.5l-3 15' },                                                                       // code: web
-					{ f: 0, d: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z' },                                             // bulb: strategy
-					{ f: 0, d: 'M12 3l6 9-6 9-6-9zM12 3v9M9.5 15h5' },                                                                             // nib: brand identity
-					{ f: 0, d: 'M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5zM3.5 7.5 12 12l8.5-4.5M12 12v9' }                                          // box: packaging
-				].map(function (o) { o.p = new Path2D(o.d); return o; });
-				var cv = document.createElement('canvas'), ctx = cv.getContext('2d'), DPR = Math.min(window.devicePixelRatio || 1, 2);
-				cv.className = 'wm-volt'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
-				var size = function () { cv.width = innerWidth * DPR; cv.height = innerHeight * DPR; };
-				size(); addEventListener('resize', size);
-				var party = false, bits = [], eraf = 0, elast = 0, acc = 0;
-				var spawn = function (x, y) {
-					var shape = Math.random(), a = -Math.PI / 2 + (Math.random() - .5) * 1.9, sp = 50 + Math.random() * 120;
-					bits.push({ x: x + (Math.random() - .5) * 18, y: y + (Math.random() - .5) * 10, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-						r: 13 + Math.random() * 7, c: COLS[(Math.random() * COLS.length) | 0], k: (Math.random() * ICONS.length) | 0,
-						rot: (Math.random() - .5) * .9, vr: (Math.random() - .5) * 1.2, sway: Math.random() * 6.28, life: 1, fade: .45 + Math.random() * .4 });
-				};
-				var star = function (r) { ctx.beginPath(); for (var i = 0; i < 10; i++) { var rr = i % 2 ? r * .45 : r, a = i * Math.PI / 5 - Math.PI / 2; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); };
-				var frame = function (now) {
-					var dt = elast ? Math.min(.05, (now - elast) / 1000) : .016; elast = now;
-					ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, innerWidth, innerHeight);
-					if (party) {
-						var dr = dot.getBoundingClientRect(); acc += dt * 13;
-						while (acc > 1) { spawn(dr.left + dr.width / 2, dr.top + dr.height / 2); acc--; }
-					}
-					for (var i = bits.length - 1; i >= 0; i--) {
-						var b = bits[i]; b.life -= dt * b.fade; if (b.life <= 0) { bits.splice(i, 1); continue; }
-						b.sway += dt * 3; b.vy += 22 * dt; b.vx *= .985; b.vy *= .985;
-						b.x += (b.vx + Math.sin(b.sway) * 14) * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
-						ctx.globalAlpha = Math.min(1, b.life * 1.6); ctx.fillStyle = b.c;
-						ctx.setTransform(DPR, 0, 0, DPR, b.x * DPR, b.y * DPR); ctx.rotate(b.rot);
-						var ic = ICONS[b.k], sc = b.r / 24; ctx.scale(sc, sc); ctx.translate(-12, -12);
-						if (ic.f) { ctx.fill(ic.p); } else { ctx.strokeStyle = b.c; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(ic.p); }
-					}
-					ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.globalAlpha = 1;
-					if (!party && !bits.length) { ctx.clearRect(0, 0, innerWidth, innerHeight); eraf = 0; elast = 0; return; }
-					eraf = requestAnimationFrame(frame);
-				};
-				var charge = function (on) { party = on; mark.classList.toggle('is-party', on); if (!eraf) eraf = requestAnimationFrame(frame); };
-
-				mark.addEventListener('pointerenter', function () { go(BASE); });
-				mark.addEventListener('pointerleave', function () { go(0); charge(false); });
-				if (dot) {
-					dot.style.cursor = 'pointer';
-					// fixed-size hit circle (the visible dot breathes, so hovering its edge used to flip the effect on and off);
-					// leaving waits a moment so a pointer resting on the edge doesn't flicker it
-					var offT = 0;
-					dot.addEventListener('pointerenter', function () { clearTimeout(offT); go(FAST); charge(true); });
-					dot.addEventListener('pointerleave', function () { clearTimeout(offT); offT = setTimeout(function () { go(mark.matches(':hover') ? BASE : 0); charge(false); }, 160); });
-				}
-			})();
-		</script>
 		</div>
 		<div class="strip" data-strip><div class="strip-nav" data-strip-nav role="group" aria-label="Browse the work"><button type="button" class="strip-nav__btn" data-strip-dir="-1" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="strip-nav__btn" data-strip-dir="1" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
 			<div class="strip__plane">

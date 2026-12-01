@@ -1828,3 +1828,5 @@ html[data-svc-theme="light"] body:has(.wu-mb) .wu-chrome .hd .hd__call { color: 
 /* Resources dropdown in light mode on this page: its links inherited the page's dark text on the dark panel */
 html[data-svc-theme="light"] body:has(.wu-mb) .wu-chrome .hd :is(.hd__drop, .hd__sub, .hd__dd) a { color: #c9c9ce !important; }
 @media (hover: hover) { html[data-svc-theme="light"] body:has(.wu-mb) .wu-chrome .hd :is(.hd__drop, .hd__sub, .hd__dd) a:hover { color: #fff !important; } }
+/* slightly wider (owner 2026-12-01): content 1312 -> 1440px */
+@media (min-width: 1024px) { html body .wu-mb { --container: 1568px; } body:has(.wu-mb) .hd { width: min(100% - 2 * var(--page-pad, 32px), 1440px) !important; } }

@@ -34,6 +34,9 @@ $wu_topic  = wiseup_post_topic();
 $wu_mins   = wiseup_read_minutes();
 $wu_recent = new WP_Query( array( 'post_type' => 'post', 'post_status' => 'publish', 'post__not_in' => array( $wu_id ), 'posts_per_page' => 5, 'ignore_sticky_posts' => true ) );
 $wu_cats   = get_categories( array( 'hide_empty' => true, 'exclude' => array( (int) get_option( 'default_category' ) ) ) );
+$wu_ap     = function_exists( 'wiseup_author_profile' ) ? wiseup_author_profile( (int) get_the_author_meta( 'ID' ) ) : array();
+$wu_aurl   = $wu_ap ? $wu_ap['url'] : get_author_posts_url( (int) get_the_author_meta( 'ID' ) );
+$wu_ov     = function_exists( 'wiseup_post_overview' ) ? wiseup_post_overview( $wu_id ) : null;
 $wu_arrow  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg>';
 ?>
 <div class="wiseup-home wiseup-in-theme wu-post">
@@ -43,9 +46,9 @@ $wu_arrow  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 			<a class="eyebrow bp-eyebrow" href="<?php echo esc_url( $wu_topic ? $wu_topic[1] : home_url( '/blog/' ) ); ?>"><span class="eyebrow__dot" aria-hidden="true"></span><?php echo esc_html( $wu_topic ? $wu_topic[0] : __( 'Blog', 'wiseup' ) ); ?></a>
 			<h1 class="bp-title" itemprop="headline"><?php the_title(); ?></h1>
 			<div class="bp-by">
-				<?php echo get_avatar( (int) get_the_author_meta( 'ID' ), 44, '', '', array( 'class' => 'bp-by__img' ) ); ?>
+				<a class="bp-by__ph" href="<?php echo esc_url( $wu_aurl ); ?>" tabindex="-1" aria-hidden="true"><?php echo get_avatar( (int) get_the_author_meta( 'ID' ), 88, '', '', array( 'class' => 'bp-by__img' ) ); ?></a>
 				<span class="bp-by__txt">
-					<span class="bp-by__name" itemprop="author"><?php echo esc_html( get_the_author() ); ?></span>
+					<span class="bp-by__name" itemprop="author"><a href="<?php echo esc_url( $wu_aurl ); ?>" rel="author"><?php echo esc_html( $wu_ap ? $wu_ap['name'] : get_the_author() ); ?></a><?php if ( ! empty( $wu_ap['role'] ) ) : ?><span class="bp-by__role"><?php echo esc_html( $wu_ap['role'] ); ?></span><?php endif; ?></span>
 					<span class="bp-by__meta"><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>" itemprop="datePublished"><?php echo esc_html( get_the_date() ); ?></time> · <?php echo esc_html( sprintf( _n( '%d min read', '%d mins read', $wu_mins, 'wiseup' ), $wu_mins ) ); ?></span>
 				</span>
 			</div>
@@ -57,10 +60,46 @@ $wu_arrow  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 		</figure>
 		<?php endif; ?>
 
+
 		<div class="bp-content entry-content" itemprop="articleBody"><?php the_content(); ?></div>
+
+		<?php if ( $wu_ap || get_the_author_meta( 'description' ) ) :
+			$wu_an    = $wu_ap ? $wu_ap['name'] : get_the_author();
+			$wu_intro = $wu_ap && ! empty( $wu_ap['intro'] ) ? $wu_ap['intro'] : get_the_author_meta( 'description' );
+		?>
+		<?php
+			$wu_ast = $wu_ap && ! empty( $wu_ap['stats'] ) ? array_slice( wiseup_author_pairs( $wu_ap['stats'], '|' ), 0, 2 ) : array();
+			$wu_apc = (int) count_user_posts( (int) get_the_author_meta( 'ID' ), 'post', true );
+		?>
+		<aside class="bp-author" aria-label="<?php esc_attr_e( 'About the author', 'wiseup' ); ?>">
+			<a class="bp-author__ph" href="<?php echo esc_url( $wu_aurl ); ?>" tabindex="-1" aria-hidden="true"><?php if ( ! empty( $wu_ap['photo_full'] ) ) : ?><img class="bp-author__img" src="<?php echo esc_url( $wu_ap['photo_full'] ); ?>" width="853" height="1280" alt="" loading="lazy" decoding="async"><?php else : echo get_avatar( (int) get_the_author_meta( 'ID' ), 480, '', '', array( 'class' => 'bp-author__img', 'loading' => 'lazy' ) ); endif; ?><?php if ( ! empty( $wu_ap['badge'] ) ) : ?><span class="bp-author__host"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><?php echo esc_html( $wu_ap['badge'] ); ?></span><?php endif; ?></a>
+			<div class="bp-author__body">
+				<div class="bp-author__top">
+					<div>
+						<p class="bp-author__by"><?php esc_html_e( 'Written by', 'wiseup' ); ?></p>
+						<p class="bp-author__name"><a href="<?php echo esc_url( $wu_aurl ); ?>" rel="author"><?php echo esc_html( $wu_an ); ?></a></p>
+						<?php if ( ! empty( $wu_ap['role'] ) ) : ?><p class="bp-author__role"><?php echo esc_html( $wu_ap['role'] ); ?></p><?php endif; ?>
+					</div>
+					<?php if ( ! empty( $wu_ap['linkedin'] ) ) : ?><a class="bp-author__in" href="<?php echo esc_url( $wu_ap['linkedin'] ); ?>" target="_blank" rel="noopener me" aria-label="<?php echo esc_attr( sprintf( __( '%s on LinkedIn', 'wiseup' ), $wu_an ) ); ?>"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></a><?php endif; ?>
+				</div>
+				<?php if ( $wu_intro ) : ?><p class="bp-author__intro"><?php echo esc_html( wp_trim_words( $wu_intro, 28 ) ); ?></p><?php endif; ?>
+				<div class="bp-author__foot">
+					<a class="b b--teal b--small" href="<?php echo esc_url( $wu_aurl ); ?>"><span class="b__label"><?php esc_html_e( 'View profile', 'wiseup' ); ?></span><span class="b__ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></span></a>
+				</div>
+			</div>
+		</aside>
+		<?php endif; ?>
 	</article>
 
 	<aside class="bp-side" aria-label="<?php esc_attr_e( 'Blog sidebar', 'wiseup' ); ?>">
+		<?php if ( $wu_ov ) : ?>
+		<section class="bp-aio bp-widget" aria-labelledby="bp-aio-k">
+			<p class="bp-aio__k" id="bp-aio-k"><?php esc_html_e( 'AI Overview', 'wiseup' ); ?></p>
+			<?php if ( $wu_ov['title'] ) : ?><p class="bp-aio__q"><?php echo esc_html( $wu_ov['title'] ); ?></p><?php endif; ?>
+			<?php if ( $wu_ov['summary'] ) : ?><p class="bp-aio__s"><?php echo esc_html( $wu_ov['summary'] ); ?></p><?php endif; ?>
+			<?php if ( $wu_ov['points'] ) : ?><ol class="bp-aio__pts"><?php foreach ( $wu_ov['points'] as $wu_i => $wu_pt ) echo '<li><span>' . esc_html( sprintf( '%02d', $wu_i + 1 ) ) . '</span>' . esc_html( $wu_pt ) . '</li>'; ?></ol><?php endif; ?>
+		</section>
+		<?php endif; ?>
 		<?php if ( $wu_recent->have_posts() ) : ?>
 		<section class="bp-widget" aria-labelledby="bp-recent-h">
 			<div class="bp-widget__head">

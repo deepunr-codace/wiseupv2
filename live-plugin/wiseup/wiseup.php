@@ -3,7 +3,7 @@
  * Plugin Name:       Wiseup
  * Plugin URI:        https://wiseup.in
  * Description:       WiseUp's own page templates (Home, About, Contact, Podcast) with their own header, footer, settings and enquiry form, independent of the active theme's styles.
- * Version:           1.3.150
+ * Version:           1.3.151
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Axilume
@@ -15,7 +15,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'WISEUP_VERSION', '1.3.150' );
+define( 'WISEUP_VERSION', '1.3.151' );
 define( 'WISEUP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'WISEUP_URL', plugin_dir_url( __FILE__ ) );
 define( 'WISEUP_ASSETS', WISEUP_URL . 'assets' );
@@ -27,6 +27,8 @@ require WISEUP_DIR . 'includes/leads.php';
 require WISEUP_DIR . 'includes/enquiry.php';
 require WISEUP_DIR . 'includes/landing.php';
 require WISEUP_DIR . 'includes/blog.php';
+require WISEUP_DIR . 'includes/blog-ai.php';
+require WISEUP_DIR . 'includes/authors.php';
 require WISEUP_DIR . 'includes/chrome.php';
 require WISEUP_DIR . 'includes/ard.php';
 require WISEUP_DIR . 'includes/case-studies.php';

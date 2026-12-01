@@ -50,7 +50,7 @@ add_filter( 'document_title_parts', function ( $parts ) {
 } );
 
 add_action( 'wp_head', function () {
-	if ( ! wiseup_is_blog_list() && ! is_singular( 'post' ) ) return;
+	if ( ! wiseup_is_blog_list() && ! is_singular( 'post' ) && ! is_author() ) return;
 	echo '<link rel="stylesheet" href="' . esc_url( WISEUP_URL . 'assets/css/blog.css?ver=' . filemtime( WISEUP_DIR . 'assets/css/blog.css' ) ) . "\">\n";
 	// description, only when no SEO plugin is doing it
 	if ( ! defined( 'WPSEO_VERSION' ) && ! defined( 'RANK_MATH_VERSION' ) && ! defined( 'AIOSEO_VERSION' ) ) {
@@ -70,6 +70,10 @@ add_action( 'wp_head', function () {
 			'mainEntityOfPage' => get_permalink(),
 		);
 		if ( $img ) $ld['image'] = $img;
+		$ov = function_exists( 'wiseup_post_overview' ) ? wiseup_post_overview( get_the_ID() ) : null;
+		if ( $ov && $ov['summary'] ) $ld['abstract'] = $ov['summary'];
+		$ap = function_exists( 'wiseup_author_profile' ) ? wiseup_author_profile( (int) get_post_field( 'post_author', get_the_ID() ) ) : array();
+		if ( $ap ) $ld['author'] = array_filter( array( '@type' => 'Person', 'name' => $ap['name'], 'url' => $ap['url'], 'jobTitle' => $ap['role'] ?? '', 'sameAs' => ! empty( $ap['linkedin'] ) ? array( $ap['linkedin'] ) : null ) );
 		echo '<script type="application/ld+json">' . wp_json_encode( $ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
 	}
 }, 7 );
@@ -104,6 +108,7 @@ function wiseup_blog_card( $big = false ) {
 				<?php if ( $topic ) : ?><span class="bl-tag"><?php echo esc_html( $topic[0] ); ?></span><?php endif; ?>
 				<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
 				<span><?php echo esc_html( sprintf( _n( '%d min read', '%d min read', wiseup_read_minutes(), 'wiseup' ), wiseup_read_minutes() ) ); ?></span>
+				<?php if ( ! is_author() ) : $wu_cp = function_exists( 'wiseup_author_profile' ) ? wiseup_author_profile( (int) get_the_author_meta( 'ID' ) ) : array(); ?><span class="bl-card__by"><?php echo get_avatar( (int) get_the_author_meta( 'ID' ), 48, '', '', array( 'loading' => 'lazy' ) ); ?><?php echo esc_html( $wu_cp ? $wu_cp['name'] : get_the_author() ); ?></span><?php endif; ?>
 			</div>
 			<h2 class="bl-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
 			<p class="bl-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), $big ? 38 : 22 ) ); ?></p>

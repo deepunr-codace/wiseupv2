@@ -1666,9 +1666,9 @@ wiseup_landing_open( 'wu-landing wu-smm-page' );
                         text-wrap: pretty;
                     }
                     /* 2026-10-31 layout pass: wider page, compact cards */
-                    #wu-smm .wu-inner { max-width: 1440px; }
-                    .wu-hero-fan { max-width: 1440px; }
-                    .wu-cta-box { max-width: 1440px; }
+                    #wu-smm .wu-inner { max-width: 1520px; } @media (min-width: 1024px) { body:has(#wu-smm) .hd { width: min(100% - 80px, 1440px) !important; } }
+                    .wu-hero-fan { max-width: 1520px; }
+                    .wu-cta-box { max-width: 1520px; }
 
                     /* strategy: 5 cards as 3 + 2, full width, no orphan */
                     .wu-strategy-quote { max-width: 900px; }

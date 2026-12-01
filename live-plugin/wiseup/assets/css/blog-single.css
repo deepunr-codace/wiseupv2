@@ -214,3 +214,142 @@ html, body.wu-post-page { background: #000; }
   .wu-post .bp-content .wp-block-columns { flex-wrap: wrap !important; }
 }
 @media (prefers-reduced-motion: reduce) { .wu-post * { transition: none !important; } }
+
+/* byline: author links + role */
+.wu-post .bp-by__ph { display: block; border-radius: 50%; }
+.wu-post .bp-by__name a { color: #fff; text-decoration: none; transition: color .2s; }
+.wu-post .bp-by__name a:hover { color: var(--lime); }
+.wu-post .bp-by__role { margin-left: 10px; padding-left: 10px; border-left: 1px solid rgb(255 255 255 / .2); font-weight: 400; color: var(--mute); }
+
+/* AI Overview (post meta, includes/blog-ai.php): an editorial "in brief" panel */
+.wu-post { --serif: Georgia, 'Times New Roman', serif; }
+.wu-post .bp-aio { margin-top: 36px; padding: 22px 0 6px; border-top: 3px solid var(--lime); border-bottom: 1px solid rgb(255 255 255 / .16); }
+.wu-post .bp-aio__k { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
+.wu-post .bp-aio__q { margin: 12px 0 0; font-size: clamp(22px, 2vw, 28px); font-weight: 500; line-height: 1.2; letter-spacing: -.03em; color: #fff; text-wrap: balance; }
+.wu-post .bp-aio__s { margin: 14px 0 0; font-family: var(--serif); font-size: clamp(18px, 1.5vw, 20.5px); line-height: 1.6; color: #e9e9ea; }
+.wu-post .bp-aio__pts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px; margin: 20px 0 0; padding: 0; list-style: none; }
+.wu-post .bp-aio__pts li { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding: 14px 0 16px; border-top: 1px solid rgb(255 255 255 / .12); font-size: 15px; line-height: 1.55; color: var(--soft); }
+.wu-post .bp-aio__pts li span { font-family: var(--serif); font-style: italic; color: var(--lime); }
+
+/* author card under the article: site design system (eyebrow pill, .card look, two-tone name / role, lime button) */
+.wu-post .bp-author { margin-top: clamp(56px, 6vw, 84px); }
+.wu-post .bp-author__k { margin: 0 0 16px; }
+.wu-post .bp-author__card { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: clamp(20px, 2.6vw, 32px); align-items: center; padding: clamp(16px, 1.8vw, 22px); border-radius: 28px; background: var(--card); box-shadow: inset 0 1px 0 rgb(255 255 255 / .04), 0 0 0 1px var(--line); }
+.wu-post .bp-author__ph { display: block; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; }
+.wu-post .bp-author__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.wu-post .bp-author__card:hover .bp-author__img { transform: scale(1.04); }
+.wu-post .bp-author__body { min-width: 0; padding-right: 8px; }
+.wu-post .bp-author__name { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 450; letter-spacing: -.045em; line-height: 1.05; }
+.wu-post .bp-author__name a { color: #fff; text-decoration: none; }
+.wu-post .bp-author__name a:hover { color: var(--lime); }
+.wu-post .bp-author__badge { display: inline-flex; align-items: center; padding: 5px 12px; border-radius: 999px; background: rgb(194 247 96 / .12); color: var(--lime); font-size: 12.5px; font-weight: 500; letter-spacing: 0; }
+.wu-post .bp-author__role { margin: 6px 0 0; font-size: clamp(17px, 1.4vw, 20px); letter-spacing: -.02em; color: var(--mute); }
+.wu-post .bp-author__intro { margin: 12px 0 0; font-size: 15px; line-height: 1.65; color: var(--soft); }
+.wu-post .bp-author__links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin: 18px 0 0; }
+.wu-post .bp-author__more { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; border-radius: 999px; background: var(--lime); color: var(--lime-ink); font-size: 14.5px; font-weight: 600; text-decoration: none; transition: transform .3s; }
+.wu-post .bp-author__more:hover { transform: translateY(-2px); }
+.wu-post .bp-author__in { font-size: 14.5px; font-weight: 500; color: var(--soft); text-decoration: none; }
+.wu-post .bp-author__in:hover { color: var(--lime); }
+@media (max-width: 640px) {
+  .wu-post .bp-author__card { grid-template-columns: minmax(0, 1fr); }
+  .wu-post .bp-author__ph { width: 132px; }
+  .wu-post .bp-by__role { display: block; margin: 2px 0 0; padding: 0; border: 0; }
+}
+
+
+
+
+@media (prefers-reduced-motion: reduce) { .wu-post .bp-author__img { transition: none; } }
+
+/* author box buttons are the site's .b buttons; keep their own colours inside the post styles */
+.wu-post .bp-author__links .b { text-decoration: none; }
+.wu-post .bp-author__links .b--teal, .wu-post .bp-author__links .b--teal .b__label { color: #11150a; }
+.wu-post .bp-author__links .b--night, .wu-post .bp-author__links .b--night .b__label { color: #f4f4f5; }
+/* author box: photo covers the whole left side of the card (owner: "photo left sidel cover ayit nikknm") */
+.wu-post .bp-author__card { grid-template-columns: 220px minmax(0, 1fr); gap: 0; align-items: stretch; padding: 0; overflow: hidden; }
+.wu-post .bp-author__ph { aspect-ratio: auto; height: 100%; min-height: 240px; border-radius: 0; }
+.wu-post .bp-author__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.wu-post .bp-author__body { padding: clamp(22px, 2.4vw, 30px) clamp(22px, 2.6vw, 34px); align-self: center; }
+@media (max-width: 640px) {
+  .wu-post .bp-author__card { grid-template-columns: minmax(0, 1fr); }
+  .wu-post .bp-author__ph { width: 100%; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+}
+/* "Written by" as a kicker over the name with a short lime rule; the podcast badge sits on the photo like a lower third */
+.wu-post .bp-author__by { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--mute); }
+.wu-post .bp-author__by::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: var(--lime); }
+.wu-post .bp-author__ph { position: relative; }
+.wu-post .bp-author__ph::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(0deg, rgba(0, 0, 0, .78), transparent); pointer-events: none; }
+.wu-post .bp-author__host { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; line-height: 1.3; color: #fff; }
+.wu-post .bp-author__host svg { flex: none; display: grid; width: 26px; height: 26px; padding: 6px; border-radius: 50%; background: var(--lime); color: var(--lime-ink); box-sizing: border-box; }
+
+/* ---------- author card, premium (2026-12-01): portrait panel + name block + facts row ---------- */
+.wu-post .bp-author { display: grid; grid-template-columns: 260px minmax(0, 1fr); margin-top: clamp(64px, 7vw, 96px); padding: 0; border-radius: 28px; overflow: hidden; text-align: left;
+  background: linear-gradient(180deg, #141416, #0d0d0f); box-shadow: inset 0 1px 0 rgb(255 255 255 / .05), 0 0 0 1px var(--line), 0 40px 80px -50px rgb(0 0 0 / .9); isolation: isolate; }
+.wu-post .bp-author::before { content: none; }
+.wu-post .bp-author__ph { position: relative; display: block; width: auto; height: 100%; min-height: 340px; border-radius: 0; box-shadow: none; overflow: hidden; }
+.wu-post .bp-author__img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; object-position: 50% 14%; transition: transform 1s cubic-bezier(.2, .8, .2, 1); }
+.wu-post .bp-author:hover .bp-author__img { transform: scale(1.04); }
+.wu-post .bp-author__ph::after { inset: 50% 0 0; background: linear-gradient(0deg, rgb(0 0 0 / .82), transparent); }
+.wu-post .bp-author__host { left: 18px; right: 18px; bottom: 18px; font-size: 11.5px; }
+.wu-post .bp-author__body { display: flex; flex-direction: column; gap: 18px; padding: clamp(26px, 3vw, 38px) clamp(26px, 3.2vw, 42px); align-self: stretch; }
+.wu-post .bp-author__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.wu-post .bp-author__by { margin: 0 0 12px; }
+.wu-post .bp-author__name { margin: 0; font-size: clamp(30px, 2.8vw, 40px); font-weight: 450; letter-spacing: -.045em; line-height: 1; }
+.wu-post .bp-author__role { margin: 8px 0 0; font-size: 16px; color: var(--mute); }
+.wu-post .bp-author__in { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; transition: background .3s, color .3s, box-shadow .3s; }
+.wu-post .bp-author__in:hover { background: #0a66c2; color: #fff; box-shadow: none; }
+.wu-post .bp-author__intro { margin: 0; max-width: 560px; font-size: 15.5px; line-height: 1.7; color: var(--soft); }
+.wu-post .bp-author__foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 28px; margin-top: auto; padding-top: 20px; border-top: 1px solid var(--line); }
+.wu-post .bp-author__stats { display: flex; flex-wrap: wrap; gap: 14px 32px; margin: 0; }
+.wu-post .bp-author__stats div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.wu-post .bp-author__stats dd { margin: 0; font-size: 26px; font-weight: 450; letter-spacing: -.04em; line-height: 1; color: #fff; }
+.wu-post .bp-author__stats dt { max-width: 150px; font-size: 12.5px; line-height: 1.35; color: var(--mute); }
+.wu-post .bp-author__foot .b--teal, .wu-post .bp-author__foot .b--teal .b__label { color: #11150a; text-decoration: none; }
+@media (max-width: 760px) {
+  .wu-post .bp-author { grid-template-columns: minmax(0, 1fr); }
+  .wu-post .bp-author__ph { height: auto; min-height: 0; aspect-ratio: 4 / 3.4; }
+}
+.wu-post .bp-author__stats { align-items: flex-start; }
+.wu-post .bp-author__stats div { flex-direction: column; }
+.wu-post .bp-author__stats dd { order: -1; }
+@media (max-width: 760px) {
+  .wu-post .bp-author__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; }
+  .wu-post .bp-author__stats dd { font-size: 22px; }
+  .wu-post .bp-author__stats dt { font-size: 11.5px; }
+}
+/* wider sidebar (owner: "sidebar too small width feel"): article up to 860px, sidebar 340-380px */
+@media (min-width: 1100px) {
+  .wu-post .bp-wrap { grid-template-columns: minmax(0, 860px) minmax(320px, 380px); gap: clamp(40px, 4.5vw, 80px); }
+  .wu-post .bp-widget { padding: 24px 24px 14px; border-radius: 22px; }
+  .wu-post .bp-widget__head h2 { font-size: 18px; }
+  .wu-post .bp-recent__a { grid-template-columns: 64px minmax(0, 1fr); gap: 14px; padding: 12px 0; }
+  .wu-post .bp-recent__img { width: 64px; height: 64px; border-radius: 12px; }
+  .wu-post .bp-recent__t { font-size: 14.5px; }
+  .wu-post .bp-cats a { font-size: 15px; padding: 12px 0; }
+}
+/* AI Overview in the sidebar (owner: "ai overview sidebarl mathi") */
+.wu-post .bp-side .bp-aio { margin: 0; padding: 22px 24px 8px; border-top: 0; border-bottom: 0; box-shadow: inset 0 3px 0 var(--lime); }
+.wu-post .bp-side .bp-aio__q { font-size: 18px; margin-top: 10px; }
+.wu-post .bp-side .bp-aio__s { font-family: inherit; font-size: 14.5px; line-height: 1.6; color: var(--soft); }
+.wu-post .bp-side .bp-aio__pts { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 14px; }
+.wu-post .bp-side .bp-aio__pts li { grid-template-columns: 28px minmax(0, 1fr); padding: 10px 0; font-size: 13.5px; }
+.wu-post .bp-side { max-height: none; }
+.wu-post .bp-side { position: static; } /* taller now with the AI Overview, so not sticky (its bottom would be unreachable) */
+/* sticky again (owner: "sidebar should be sticky"); if it is taller than the screen it scrolls on its own */
+@media (min-width: 1100px) {
+  .wu-post .bp-side { position: sticky; top: 110px; max-height: calc(100vh - 130px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .18) transparent; padding-right: 4px; }
+  .wu-post .bp-side::-webkit-scrollbar { width: 5px; }
+  .wu-post .bp-side::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .18); border-radius: 5px; }
+}
+.wu-post .bp-side .bp-aio { box-shadow: none; border: 0; } /* no lime top edge (owner: "overview card top border venda") */
+@media (min-width: 1100px) { .wu-post .bp-side { scrollbar-width: none; padding-right: 0; } .wu-post .bp-side::-webkit-scrollbar { display: none; } } /* no visible scrollbar (owner); it still scrolls with the wheel / trackpad */
+/* shorter author card, no stats (owner: "ithra height venda, stats venda") */
+.wu-post .bp-author { grid-template-columns: 200px minmax(0, 1fr); }
+.wu-post .bp-author__ph { min-height: 260px; }
+.wu-post .bp-author__body { gap: 14px; padding: 26px 32px; }
+.wu-post .bp-author__by { margin-bottom: 8px; }
+.wu-post .bp-author__name { font-size: clamp(26px, 2.3vw, 34px); }
+.wu-post .bp-author__intro { font-size: 15px; }
+.wu-post .bp-author__foot { padding-top: 0; border-top: 0; margin-top: 4px; }
+@media (max-width: 760px) { .wu-post .bp-author { grid-template-columns: minmax(0, 1fr); } .wu-post .bp-author__ph { min-height: 0; } }
+.wu-post .bp-author__host, .wu-post .bp-author__ph::after { display: none; } /* owner: podcast label on the photo not needed */

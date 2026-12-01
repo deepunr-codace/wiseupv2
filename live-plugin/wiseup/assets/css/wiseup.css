@@ -3225,3 +3225,37 @@ html body .grow .grow__stats li + li, html body .grow .grow__stats li:nth-child(
 html body .hd .hd__link:not(.is-current) .hd__dot, html body .menu a:not(.is-current) .hd__dot, html body .menu summary .hd__dot { display: none !important; }
 /* current-page LED removed too (2026-11-25, owner: "remove active led too"): no dots in the menu at all */
 html body .hd .hd__dot, html body .menu .hd__dot, html body:has(.wu-ev, #wu-smm) .wu-chrome .hd .hd__link.is-current .hd__dot { display: none !important; }
+/* hero wordmark: no dot animation, no hover effects (owner 2026-12-01) */
+.lunar__mark .wm__dot, :root[data-theme='light'] .lunar__mark .wm__dot { animation: none !important; }
+.lunar__mark .wm__l, .lunar__mark.is-party .wm__l, .lunar__mark.is-party .wm__dot { animation: none !important; transform: none !important; }
+.lunar__mark .wm__hit { display: none; }
+/* Services: a normal dropdown instead of the mega menu (owner 2026-12-01) */
+.hd__drop--svc { min-width: 290px; }
+.hd__drop--svc a { padding: 10px 16px; }
+.hd__drop--svc a:last-child { color: #fff; border-top: 1px solid rgb(255 255 255 / .08); border-radius: 0 0 14px 14px; margin-top: 4px; }
+/* Services mega menu back, plain (owner: "normal mega menu mathi"): no hanging ropes, no swing; panel opens just under the header */
+.hd__mega { padding-top: 14px !important; }
+.hd__mega .mega { transform: none !important; rotate: none !important; }
+.mega-rope, .hd__mega svg.mega-rope, .hd__rope { display: none !important; }
+/* ---------- Services mega menu, plain and professional (owner 2026-12-01: "make it normal, kindergarten pole") ----------
+   flat panel, a simple 3-column link list with hairlines, grey line icons, no tiles / glows / arrow discs, quiet feature column */
+html body .hd__mega .mega { padding: 22px !important; border-radius: 20px !important; background: #0e0e10 !important; box-shadow: 0 0 0 1px rgb(255 255 255 / .08), 0 30px 60px -20px rgb(0 0 0 / .8) !important; gap: 22px !important; }
+html body .hd__mega .mega__cols { gap: 0 24px !important; }
+html body .hd__mega .mega__grp { background: none !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; border-bottom: 1px solid rgb(255 255 255 / .07) !important; opacity: 1 !important; transform: none !important; }
+html body .hd__mega .mega__head { min-height: 0 !important; padding: 13px 6px !important; gap: 12px !important; border-radius: 10px !important; background: none !important; box-shadow: none !important; outline: none !important; transition: background .2s, color .2s !important; }
+html body .hd__mega .mega__head:hover, html body .hd__mega .mega__head:focus-visible { background: rgb(255 255 255 / .05) !important; }
+html body .hd__mega .mega__ico { width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; color: #8f8f96 !important; }
+html body .hd__mega .mega__ico svg { width: 18px !important; height: 18px !important; }
+html body .hd__mega .mega__txt b { font-size: 14.5px !important; font-weight: 500 !important; color: #e4e4e7 !important; }
+html body .hd__mega .mega__head:hover .mega__txt b, html body .hd__mega .mega__head:hover .mega__ico { color: #fff !important; }
+html body .hd__mega .mega__arrow { width: auto !important; height: auto !important; background: none !important; box-shadow: none !important; color: #5c5c63 !important; opacity: 0; transition: opacity .2s, color .2s !important; }
+html body .hd__mega .mega__head:hover .mega__arrow { opacity: 1; color: var(--lime, #beda52) !important; }
+html body .hd__mega .mega__feat { padding: 24px !important; border-radius: 14px !important; background: #151517 !important; box-shadow: none !important; opacity: 1 !important; transform: none !important; }
+html body .hd__mega .mega__feat::before, html body .hd__mega .mega__feat::after { display: none !important; }
+html body .hd__mega .mega__kick { padding: 0 !important; background: none !important; color: #8f8f96 !important; font-size: 11.5px !important; letter-spacing: .14em !important; }
+html body .hd__mega .mega__h { margin-top: 10px !important; font-size: 22px !important; font-weight: 500 !important; line-height: 1.2 !important; color: #fff !important; }
+html body .hd__mega .mega__360 { display: inline !important; font-size: inherit !important; color: #fff !important; }
+html body .hd__mega .mega__p { font-size: 14px !important; color: #a1a1aa !important; }
+html body .hd__mega .mega__plan { min-height: 44px !important; font-size: 14px !important; box-shadow: none !important; }
+html body .hd__mega .mega__grp { border-bottom: 0 !important; } /* no lines between the services (owner) */
+html body .hd__mega .mega__arrow { display: none !important; } /* no arrow on hover (owner) */

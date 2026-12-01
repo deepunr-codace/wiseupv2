@@ -184,3 +184,5 @@ html body .wu-ev .dm-hero__pill, html body .wu-ev .ev-hero .eyebrow { height: 32
   html body .wu-pm ul.pm-grid.pm-grid--why > li .pm-ic { background: #16161A !important; border: 1px solid rgba(255, 255, 255, .08) !important; color: #C5E048 !important; }
 }
 @media (max-width: 767px) { html body .wu-pm ul.pm-grid.pm-grid--why > li.is-on .pm-ic, html body .wu-pm ul.pm-grid.pm-grid--why > li:hover .pm-ic { background: #16161A !important; color: #C5E048 !important; } html body .wu-pm ul.pm-grid.pm-grid--why > li .pm-ic svg { color: #C5E048 !important; stroke: currentColor; } }
+/* service pages slightly wider (owner 2026-12-01: "slightly increase all service page max width"): content 1312 -> 1440px */
+@media (min-width: 1024px) { html body .wu-ev { --container: 1568px; } body:has(.wu-ev) .hd { width: min(100% - 2 * var(--page-pad, 32px), 1440px) !important; } }
