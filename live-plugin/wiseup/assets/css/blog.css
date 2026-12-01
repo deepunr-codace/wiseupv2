@@ -708,3 +708,13 @@ html.fx-js:not(.fx-still) .wu-fx .fx-hero--cut { height: 150svh; }
   html body .wu-fx .fx-story p, html body .wu-fx.fx-reading .fx-story p, html body .wu-fx .fx-introsec .fx-intro.fx-intro--big { text-align: left; }
 }
 @media (max-width: 1023px) { html body main.wu-fx .fx-introsec p.fx-intro.fx-intro--big, html body main.wu-fx .fx-story p { text-align: left !important; } }
+/* author hero: no scroll effect (owner 2026-12-01) - a plain 100svh hero, nothing moves while scrolling */
+html.fx-js .wu-fx .fx-hero--cut { height: 100svh !important; min-height: 620px; }
+html.fx-js .wu-fx .fx-hero--cut .fx-cut { position: relative !important; }
+html.fx-js .wu-fx .fx-hero--cut::before { display: none !important; }
+.wu-fx .fx-hero--cut .fx-cut__name span { transform: none !important; opacity: 1 !important; }
+.wu-fx .fx-hero--cut .fx-cut__img { transform: none !important; }
+.wu-fx .fx-hero--cut .fx-cut__l, .wu-fx .fx-hero--cut .fx-cut__r { transform: none !important; opacity: 1 !important; }
+.wu-fx .fx-hero--cut .fx-cut__name { z-index: 0 !important; }
+html.fx-js .wu-fx .fx-hero--cut::after { display: block !important; z-index: 1; } /* fade the hero into the page again */
+.wu-fx .fx-cut::after { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); } /* grain fades out at the bottom so the hero meets the page cleanly */
