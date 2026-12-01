@@ -199,12 +199,11 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 
 	<!-- 1. Hero -->
 	<section class="ev-hero dm-hero br-hero br-hero--scene" data-css-intro>
-		<?php $wu_hb = WISEUP_URL . 'assets/landing/img/br-hero-bucho-'; ?>
+		<?php $wu_hb = WISEUP_URL . 'assets/landing/img/br-hero-sign-'; ?>
 		<div class="br-hbg" data-br-hbg>
 			<div class="br-hbg__in">
-				<img class="br-hbg__a" src="<?php echo esc_url( $wu_hb . '1914.webp?v=3' ); ?>" srcset="<?php echo esc_url( $wu_hb . '1000.webp?v=3' ); ?> 1000w, <?php echo esc_url( $wu_hb . '1914.webp?v=3' ); ?> 1914w" sizes="(min-width: 768px) 100vw, 220vw" width="1914" height="822" alt="A young boy looking up at the Bucho logo painted on a wooden board at the restaurant entrance at night" fetchpriority="high" decoding="async">
+				<img class="br-hbg__a" src="<?php echo esc_url( $wu_hb . '1914.webp?v=1' ); ?>" srcset="<?php echo esc_url( $wu_hb . '1000.webp?v=1' ); ?> 1000w, <?php echo esc_url( $wu_hb . '1914.webp?v=1' ); ?> 1914w" sizes="(min-width: 768px) 100vw, 220vw" width="1914" height="822" alt="A young boy looking up at the WiseUp logo painted on a wooden signboard at night" fetchpriority="high" decoding="async">
 			</div>
-			<a class="br-hbg__tag" href="<?php echo esc_url( home_url( '/case-studies/smokehouse/' ) ); ?>"><i></i>Brand identity for Bucho Meat, by WiseUp</a>
 		</div>
 		<div class="wrap ev-hero__grid">
 			<div class="ev-hero__copy">
