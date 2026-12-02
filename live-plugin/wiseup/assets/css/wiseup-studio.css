@@ -751,3 +751,14 @@
 #wiseup-studio a.b .b__ico svg { stroke: currentColor; }
 /* the gradient only paints inside the box: give the last letter room (negative tracking pushes it past the edge) */
 #wiseup-studio .watermark-studio { padding: 0 .1em .06em; }
+
+/* type matched to the homepage system (owner, 2026-12-02: "fonts same allalo"): Inter throughout, regular weights,
+   homepage tracking (body -0.005em, headings -0.04em, stat figures Inter 400 -0.045em like .stats dd) */
+html body #wiseup-studio, html body #wiseup-studio :is(p, span, a, li, small, b, strong, em, h1, h2, h3, h4, .tag, .tagline) { font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+html body #wiseup-studio { font-weight: 400; letter-spacing: -0.005em; }
+html body #wiseup-studio :is(p, .bcard p, .need-row p, .shoot-card p, .srow .cap p, .stat span, .track .tag, .st-hero .tagline, .st-eyebrow) { font-weight: 400; letter-spacing: -0.005em; }
+html body #wiseup-studio :is(h2, h3, h4, .bcard h4) { font-weight: 450; letter-spacing: -0.04em; }
+html body #wiseup-studio .st-hero .tagline { letter-spacing: -0.02em; }
+html body #wiseup-studio .stat b { font-family: 'Inter', system-ui, sans-serif; font-weight: 400; letter-spacing: -0.045em; }
+html body #wiseup-studio .stat span { font-size: 14px; }
+html body #wiseup-studio .track .tag { letter-spacing: -0.01em; }

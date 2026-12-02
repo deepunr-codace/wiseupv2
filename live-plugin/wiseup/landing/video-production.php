@@ -111,30 +111,39 @@ $wu_ads = array(
 	array( 'Product Shoots', 'Product shoots give advertising and promotional campaigns the visuals they need. We photograph and film products with careful styling and presentation, creating images and videos for campaign launches, websites, marketplaces and brand communication.', array( 'Commercial product photography', 'Product videos', 'Product styling and presentation' ), $wu_vt( 'rattan' ) . $wu_vt( 'elanza' ) ),
 );
 
-// "Through Our Lens" (doc 6): [ category, html ].
-$wu_cats = array( 'All Work', 'Video Commercials', 'Product Shoots', 'Corporate Films', 'Product Photography', 'Corporate Photography', 'Event Photography' );
-$wu_work = array(
-	array( 'Video Commercials', $wu_vt( 'sathya1' ) ),
-	array( 'Corporate Films', $wu_vt( 'eallisto' ) ),
-	array( 'Product Shoots', $wu_vt( 'rattan' ) ),
-	array( 'Video Commercials', $wu_vt( 'campaign' ) ),
-	array( 'Event Photography', $wu_pt( 'partner' ) ),
-	array( 'Corporate Films', $wu_vt( 'codeace' ) ),
-	array( 'Product Photography', $wu_pt( 'gloveda' ) ),
-	array( 'Video Commercials', $wu_vt( 'sathya3' ) ),
-	array( 'Product Shoots', $wu_vt( 'elanza' ) ),
-	array( 'Corporate Photography', $wu_pt( 'team' ) ),
-	array( 'Video Commercials', $wu_vt( 'onam' ) ),
-	array( 'Event Photography', $wu_pt( 'trophy' ) ),
-	array( 'Corporate Films', $wu_vt( 'eallisto2' ) ),
-	array( 'Product Photography', $wu_pt( 'rattan' ) ),
-	array( 'Video Commercials', $wu_vt( 'sathya4' ) ),
-	array( 'Corporate Photography', $wu_pt( 'award' ) ),
-	array( 'Event Photography', $wu_pt( 'creator' ) ),
-	array( 'Video Commercials', $wu_vt( 'whatif' ) ),
-	array( 'Product Photography', $wu_pt( 'elanza' ) ),
-	array( 'Event Photography', $wu_pt( 'conf' ) ),
+// "Through Our Lens": only works from the portfolio page (owner, 2026-12-02), filters = its categories.
+// [ portfolio category, poster path, video path ] under wp-content/uploads/.
+$wu_cats = array( 'All Work', 'Concept Videos', 'Corporate Films', 'AI Videos', 'Presentation Videos', 'Product Films', 'Personal Branding', 'Motion Graphics Videos' );
+$wu_pf   = array(
+	array( 'Concept Videos', 'video-thumbs/00b93e7e5656872d7607140085ee9f4b.jpg', 'video-web/331cd9d5262300e0c4c9ef885ecc8952.mp4' ),
+	array( 'Corporate Films', 'video-thumbs/28e20c49933785539d7bbec1c6196b51.jpg', '2026/08/Eallisto-brand-film.mp4' ),
+	array( 'AI Videos', 'video-thumbs/132c9f3bd3fcce923465a37019efebce.jpg', 'video-web/81b249d83ab5dc424f119ee08cf48c0f.mp4' ),
+	array( 'Presentation Videos', 'video-thumbs/131c7dcbbdee91b52e3da0a865a3c39a.jpg', 'video-web/498e3d78be186018e8318ea2ec6f2f34.mp4' ),
+	array( 'Product Films', 'video-thumbs/72f4425855a9f233547301b04e19d6cd.jpg', 'video-web/5725f4bcbd730aea82a36d787edb91a9.mp4' ),
+	array( 'Personal Branding', 'video-thumbs/00dcc3f3e1835790c2b3062c0997c114.jpg', 'video-web/18bcde8c841c6e8b0ed856d1bf45ebca.mp4' ),
+	array( 'Motion Graphics Videos', 'video-thumbs/288a390110fb1154823ff15ab7925cf1.jpg', '2026/08/WhatsApp-Video-2026-07-28-at-5.34.53-PM-3.mp4' ),
+	array( 'Concept Videos', 'video-thumbs/0e09d8bb403696ce0b6b9cd05a761a81.jpg', 'video-web/eb2354b95c41a29202271d3f74a15636.mp4' ),
+	array( 'Corporate Films', 'video-thumbs/7e7eab07883d5ae3449885d5611dbc40.jpg', '2026/08/Eallisto-coperate.mp4' ),
+	array( 'AI Videos', 'video-thumbs/1e813e1656516099af53282fc00e6b1d.jpg', 'video-web/85e54fd88337d44d3c71090cd214816a.mp4' ),
+	array( 'Presentation Videos', 'video-thumbs/249595bfc4c54c2f981f300d7c1aa909.jpg', 'video-web/2127305e47d61a7743b34f3f921146ff.mp4' ),
+	array( 'Product Films', 'video-thumbs/b6b2a8dd9f4be0e24a2ef094a9e518b6.jpg', 'video-web/eaa6ad63dc9cb50a1953052984b85edc.mp4' ),
+	array( 'Personal Branding', 'video-thumbs/2d905c42de84cc939ecb3834524d5d79.jpg', 'video-web/03552662b78d18fe32af9f592ed46bc5.mp4' ),
+	array( 'Motion Graphics Videos', 'video-thumbs/5fdacc780303e0231e0a214c2c185e89.jpg', 'video-web/babff1525044b0722db2e4ce0c1ed78f.mp4' ),
+	array( 'Concept Videos', 'video-thumbs/38fe0fc8f9cda3aea099164c52a64187.jpg', 'video-web/d8b4c086e597e8fb885f46ca73bd486b.mp4' ),
+	array( 'Corporate Films', 'video-thumbs/fba3c7ac113ee1ff920b5107f601924a.jpg', 'video-web/39f4181908a50e58140a856b6c1cc095.mp4' ),
+	array( 'AI Videos', 'video-thumbs/28522ebef891b507848c78089a639503.jpg', 'video-web/ef1c68bad71da472d966a79e288ea6b5.mp4' ),
+	array( 'Presentation Videos', 'video-thumbs/38f76b0a1f537d769273c55c706445c8.jpg', 'video-web/45ea8e0b9aefe3345a7f28f5333f348c.mp4' ),
+	array( 'Personal Branding', 'video-thumbs/3b7f5fc442bccbe9518081ef9dced15d.jpg', '2026/08/Dr-1.-Reeja-Glowvedha.mp4' ),
+	array( 'Motion Graphics Videos', 'video-thumbs/6ccbb4478a18aa0fa26543bc735e8de4.jpg', '2026/08/WhatsApp-Video-2026-07-28-at-5.34.53-PM-2.mp4' ),
+	array( 'Concept Videos', 'video-thumbs/3b38199c580ffb3de8f90c6425338a16.jpg', 'video-web/ea74cc835ecc4f6205863dec392a3f0e.mp4' ),
+	array( 'AI Videos', 'video-thumbs/40b466752eb0c04adca9f98707dd7313.jpg', 'video-web/77b988d1a1bb74cdb5b396a3e959416e.mp4' ),
+	array( 'Presentation Videos', 'video-thumbs/3aed3408cbb89100a30cf13f4fc72c34.jpg', '2026/08/Pronunciation.mp4' ),
+	array( 'Personal Branding', 'video-thumbs/814780581077a5193f0b1f76a3c9e1c1.jpg', 'video-web/54298686f1b8905c70998d02d79115d8.mp4' ),
 );
+$wu_work = array();
+foreach ( $wu_pf as $wu_w ) {
+	$wu_work[] = array( $wu_w[0], '<button type="button" class="vp-t vp-t--t" data-vp-v="' . esc_url( $wu_up . $wu_w[2] ) . '" data-vp-p="' . esc_url( $wu_up . $wu_w[1] ) . '" aria-label="' . esc_attr( 'Play: ' . $wu_w[0] ) . '"><img src="' . esc_url( $wu_up . $wu_w[1] ) . '" alt="' . esc_attr( $wu_w[0] . ' by WiseUp Studio' ) . '" loading="lazy" decoding="async">' . $wu_play . '<span class="vp-t__cap"><b>' . esc_html( $wu_w[0] ) . '</b></span></button>' );
+}
 
 $wu_addr = wiseup_opt( 'contact_address' );
 $wu_map  = wiseup_opt( 'contact_map' );
@@ -152,6 +161,11 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<source media="(max-width: 767px)" srcset="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-m.webp' ); ?>">
 				<img src="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-1400.webp' ); ?>" srcset="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-800.webp' ); ?> 800w, <?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-1400.webp' ); ?> 1400w, <?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-2172.webp' ); ?> 2172w" sizes="100vw" width="2172" height="724" alt="" fetchpriority="high" decoding="async">
 			</picture>
+		</div>
+		<div class="vp-vf" aria-hidden="true">
+			<i class="vp-vf__c vp-vf__c--tl"></i><i class="vp-vf__c vp-vf__c--tr"></i><i class="vp-vf__c vp-vf__c--bl"></i><i class="vp-vf__c vp-vf__c--br"></i>
+			<span class="vp-vf__rec"><b></b>REC</span><span class="vp-vf__tc" data-vp-tc>00:00:00:00</span>
+			<i class="vp-vf__x"></i>
 		</div>
 		<div class="wrap ev-hero__grid">
 			<div class="ev-hero__copy">
@@ -179,7 +193,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 ) ); ?>
 
 	<!-- 2. Ideas take shape behind the lens -->
-	<section class="sec ev-sec" id="vp-lens">
+	<section class="sec ev-sec vp-s vp-s--lens" id="vp-lens">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -190,7 +204,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			</div>
 
 			<div class="vp-ch">
-				<div class="vp-ch__md vp-ch__md--3"><?php echo $wu_vt( 'eallisto' ) . $wu_vt( 'sathya1' ) . $wu_vt( 'codeace' ); // phpcs:ignore ?></div>
+				<div class="vp-ch__md vp-ch__md--3 vp-film"><?php echo $wu_vt( 'eallisto' ) . $wu_vt( 'sathya1' ) . $wu_vt( 'codeace' ); // phpcs:ignore ?></div>
 				<div class="vp-ch__tx">
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">01</span><h3 class="vp-h3">Video Production</h3></div>
 					<div class="vp-ch__bd">
@@ -201,7 +215,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			</div>
 
 			<div class="vp-ch">
-				<div class="vp-ch__md vp-ch__md--4"><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'partner' ) . $wu_pt( 'onam' ) . $wu_pt( 'trophy' ); // phpcs:ignore ?></div>
+				<div class="vp-ch__md vp-ch__md--4 vp-sheet"><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'partner' ) . $wu_pt( 'onam' ) . $wu_pt( 'trophy' ); // phpcs:ignore ?></div>
 				<div class="vp-ch__tx">
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">02</span><h3 class="vp-h3">Photography</h3></div>
 					<div class="vp-ch__bd">
@@ -214,7 +228,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 3. Made to move audiences -->
-	<section class="sec ev-sec" id="vp-ads">
+	<section class="sec ev-sec vp-s vp-s--screen" id="vp-ads">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -244,7 +258,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 4. Products deserve the spotlight -->
-	<section class="sec ev-sec" id="vp-products">
+	<section class="sec ev-sec vp-s vp-s--studio" id="vp-products">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -254,7 +268,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<div class="ev-intro"><p>A product photograph often makes the first impression before anyone touches the product. Our professional product photography gives attention to lighting, styling, composition and the small details that show quality, whether the images are for an e-commerce store, a lifestyle campaign or a commercial catalogue.</p></div>
 			</div>
 			<div class="vp-ch">
-				<div class="vp-ch__md vp-ch__md--prod"><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'gloveda' ) . $wu_pt( 'elanza' ); // phpcs:ignore ?></div>
+				<div class="vp-ch__md vp-ch__md--prod vp-podium"><span class="vp-360" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="vp360p" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#vp360p" textLength="285">360 PRODUCT PHOTOGRAPHY · 360 PRODUCT PHOTOGRAPHY ·</textPath></text></svg><b>360°</b></span><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'gloveda' ) . $wu_pt( 'elanza' ); // phpcs:ignore ?></div>
 				<div class="vp-ch__tx">
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">360°</span><h3 class="vp-h3">Product Photoshoots</h3></div>
 					<div class="vp-ch__bd">
@@ -267,7 +281,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 5. Capturing people, places and moments -->
-	<section class="sec ev-sec" id="vp-people">
+	<section class="sec ev-sec vp-s vp-s--people" id="vp-people">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -294,14 +308,14 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 6. Through our lens (portfolio with filters) -->
-	<section class="sec ev-sec" id="vp-work">
+	<section class="sec ev-sec vp-s vp-s--reel" id="vp-work">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
 					<?php echo $wu_eyebrow( 'Portfolio' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Through', 'Our Lens' ); // phpcs:ignore ?></h2>
 				</div>
-				<div class="ev-intro"><p>A selection of films and photographs from WiseUp Studio. Choose a category to browse; films play here and photographs open full size.</p></div>
+				<div class="ev-intro"><p>A selection of films from the WiseUp Studio portfolio. Choose a category to browse; each film plays right here.</p></div>
 			</div>
 			<div class="vp-filter" role="group" aria-label="Filter the portfolio">
 				<?php foreach ( $wu_cats as $wu_i => $c ) : ?><button type="button" data-vp-f="<?php echo esc_attr( 0 === $wu_i ? '*' : $c ); ?>" aria-pressed="<?php echo 0 === $wu_i ? 'true' : 'false'; ?>"><?php echo esc_html( $c ); ?></button><?php endforeach; ?>
@@ -316,9 +330,9 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	<?php wiseup_other_services( 'wiseup-video-production' ); ?>
 
 	<!-- 7. The next frame could be yours -->
-	<section class="sec ev-sec" id="enquire">
+	<section class="sec ev-sec vp-s vp-s--slate" id="enquire">
 		<div class="wrap">
-			<div class="ev-final">
+			<div class="ev-final vp-slate"><div class="vp-slate__bar" aria-hidden="true"></div>
 				<div class="ev-final__copy">
 					<?php echo $wu_eyebrow( 'Get started' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'The Next Frame', 'Could Be Yours' ); // phpcs:ignore ?></h2>
@@ -357,6 +371,8 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	// hero showreel: muted loop behind the copy, loaded after the page, paused off screen
 	var reel = document.querySelector('[data-vp-reel]');
+		var tc = document.querySelector('[data-vp-tc]');
+		if (tc && !rm) { var t0 = performance.now(), p2 = function (n) { return (n < 10 ? '0' : '') + n; }; (function tick() { var ms = performance.now() - t0, s2 = Math.floor(ms / 1000); tc.textContent = '00:' + p2(Math.floor(s2 / 60) % 60) + ':' + p2(s2 % 60) + ':' + p2(Math.floor((ms % 1000) / 40)); if (document.visibilityState !== 'hidden') requestAnimationFrame(tick); else document.addEventListener('visibilitychange', function v() { document.removeEventListener('visibilitychange', v); requestAnimationFrame(tick); }); })(); }
 	if (reel && !rm && !(navigator.connection && navigator.connection.saveData)) {
 		addEventListener('load', function () {
 			reel.src = reel.getAttribute('data-vp-reel');
@@ -401,6 +417,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 		b.addEventListener('click', function () {
 			var f = b.getAttribute('data-vp-f');
 			[].forEach.call(all, function (x) { x.setAttribute('aria-pressed', x === b); });
+			grid.classList.toggle('is-filtered', f !== '*');
 			[].forEach.call(grid.children, function (li) { li.hidden = f !== '*' && li.getAttribute('data-cat') !== f; });
 		});
 	});
