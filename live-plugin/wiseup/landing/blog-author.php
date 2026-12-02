@@ -35,7 +35,7 @@ wiseup_landing_open( 'wu-blog-page wu-author-page' );
 <div class="wiseup-home wiseup-in-theme">
 <main id="main" class="wu-blog wu-ak">
 	<section class="ak-hero">
-		<div class="wrap"><h1><?php echo esc_html( $wu_name ); ?></h1></div>
+		<div class="wrap"><h1>Chethana K</h1></div>
 	</section>
 
 	<div class="wrap ak-grid">
