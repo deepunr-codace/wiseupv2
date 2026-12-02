@@ -310,7 +310,9 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 			$wu_fpic = function ( $k, $lazy ) use ( $wu_fimg ) {
 				if ( empty( $wu_fimg[ $k ] ) ) return '';
 				$u = $wu_fimg[ $k ][0]; $w = $wu_fimg[ $k ][1];
-				return '<img src="' . esc_url( $u . $w[1] . '.webp' ) . '" srcset="' . esc_url( $u . $w[0] . '.webp' ) . ' ' . $w[0] . 'w, ' . esc_url( $u . $w[1] . '.webp' ) . ' ' . $w[1] . 'w" sizes="(min-width: 1100px) 44vw, 92vw" width="1000" height="1000" alt="" ' . ( $lazy ? 'loading="lazy" ' : '' ) . 'decoding="async">';
+				// ?v= file time so a replaced image (same name) is not served from an old cache
+				$v = function ( $n ) use ( $u ) { $p = WISEUP_DIR . 'assets/landing/img/' . basename( $u ) . $n . '.webp'; return $u . $n . '.webp' . ( file_exists( $p ) ? '?v=' . filemtime( $p ) : '' ); };
+				return '<img src="' . esc_url( $v( $w[1] ) ) . '" srcset="' . esc_url( $v( $w[0] ) ) . ' ' . $w[0] . 'w, ' . esc_url( $v( $w[1] ) ) . ' ' . $w[1] . 'w" sizes="(min-width: 1100px) 44vw, 92vw" width="1000" height="1000" alt="" ' . ( $lazy ? 'loading="lazy" ' : '' ) . 'decoding="async">';
 			};
 			?>
 			<div class="br-flow" data-br-flow>
@@ -324,7 +326,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 					</div>
 					<ol class="br-flow__rail">
 						<?php foreach ( $wu_services as $wu_k => $sv ) : ?>
-						<li class="<?php echo 0 === $wu_k ? 'is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>"><i class="br-flow__th"<?php if ( ! empty( $wu_fimg[ $wu_k ] ) ) echo ' style="--img:url(' . esc_url( $wu_fimg[ $wu_k ][0] . $wu_fimg[ $wu_k ][1][0] . '.webp' ) . ')"'; ?>><?php if ( empty( $wu_fimg[ $wu_k ] ) ) echo $wu_svg( $wu_icons[ $sv['icon'] ], 22, 1.5 ); // phpcs:ignore ?></i><b><?php echo sprintf( '%02d', $wu_k + 1 ); ?></b><span><?php echo esc_html( $sv['title'] ); ?></span></li>
+						<li class="<?php echo 0 === $wu_k ? 'is-on' : ''; ?>" data-i="<?php echo (int) $wu_k; ?>"><i class="br-flow__th"<?php if ( ! empty( $wu_fimg[ $wu_k ] ) ) echo ' style="--img:url(' . esc_url( $wu_fimg[ $wu_k ][0] . $wu_fimg[ $wu_k ][1][0] . '.webp?v=' . (int) @filemtime( WISEUP_DIR . 'assets/landing/img/' . basename( $wu_fimg[ $wu_k ][0] ) . $wu_fimg[ $wu_k ][1][0] . '.webp' ) ) . ')"'; ?>><?php if ( empty( $wu_fimg[ $wu_k ] ) ) echo $wu_svg( $wu_icons[ $sv['icon'] ], 22, 1.5 ); // phpcs:ignore ?></i><b><?php echo sprintf( '%02d', $wu_k + 1 ); ?></b><span><?php echo esc_html( $sv['title'] ); ?></span></li>
 						<?php endforeach; ?>
 					</ol>
 				</div>

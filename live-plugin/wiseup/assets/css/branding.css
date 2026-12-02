@@ -634,3 +634,4 @@ html body .wu-br .br-sc__card > h3 { font-size: clamp(26px, 2.5vw, 38px) !import
 	.wu-br .br-sc__card { grid-template-columns: minmax(0, 1fr); }
 	.wu-br .br-sc__card > *, .wu-br .br-sc__card > .br-sc__h, .wu-br .br-sc__card > h3, .wu-br .br-sc__card > .br-sc__b, .wu-br .br-sc__card > .br-sc__subs { grid-column: 1; grid-row: auto; }
 }
+
