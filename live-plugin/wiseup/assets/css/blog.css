@@ -718,3 +718,84 @@ html.fx-js .wu-fx .fx-hero--cut::before { display: none !important; }
 .wu-fx .fx-hero--cut .fx-cut__name { z-index: 0 !important; }
 html.fx-js .wu-fx .fx-hero--cut::after { display: block !important; z-index: 1; } /* fade the hero into the page again */
 .wu-fx .fx-cut::after { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); } /* grain fades out at the bottom so the hero meets the page cleanly */
+html body .wu-fx .fx-cut__title { width: min(100% - 2 * var(--gx), var(--maxw)) !important; } /* same width as the page content (owner) */
+.wu-fx .fx-intro--big.is-lit .fx-s, .wu-fx .fx-intro--big.is-lit .is-first { color: rgba(255, 255, 255, .28); }
+.wu-fx .fx-intro--big.is-lit .fx-w { transition: color .35s ease; }
+.wu-fx .fx-intro--big.is-lit .fx-w.on { color: #fff; }
+/* Watch on YouTube on the lime panel: no hover fill (the fill hid the white text) */
+.wu-fx .fx-det__grid .fx-pod .b::before { display: none !important; }
+.wu-fx .fx-det__grid .fx-pod .b:hover, .wu-fx .fx-det__grid .fx-pod .b:hover .b__label { background: #11150a; color: #fff !important; }
+
+/* ---------- author page, simple (2026-12-02) ---------- */
+.wu-as .as-hero { padding: clamp(130px, 11vw, 160px) 0 clamp(48px, 5vw, 72px); }
+.wu-as .as-hero__grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: clamp(32px, 4vw, 56px); align-items: center; }
+.wu-as .as-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 20px; }
+.wu-as .as-k { margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--lime); }
+.wu-as .as-name { margin: 10px 0 0; font-size: clamp(36px, 4vw, 56px); font-weight: 500; letter-spacing: -.04em; line-height: 1.05; color: #fff; }
+.wu-as .as-role { margin: 10px 0 0; font-size: 17px; color: rgba(255, 255, 255, .7); }
+.wu-as .as-intro { margin: 20px 0 0; max-width: 720px; font-size: 16.5px; line-height: 1.75; color: rgba(255, 255, 255, .8); }
+.wu-as .as-links { margin: 18px 0 0; }
+.wu-as .as-links a, .wu-as .as-dl a { color: var(--lime); text-decoration: underline; text-underline-offset: 4px; }
+.wu-as .as-sec { padding: clamp(48px, 5vw, 72px) 0; border-top: 1px solid rgba(255, 255, 255, .1); }
+.wu-as .as-h { margin: 0 0 24px; font-size: clamp(24px, 2.2vw, 32px); font-weight: 500; letter-spacing: -.03em; color: #fff; }
+.wu-as .as-text { max-width: 860px; }
+.wu-as .as-text p { margin: 0 0 1.1em; font-size: 16.5px; line-height: 1.8; color: rgba(255, 255, 255, .78); }
+.wu-as .as-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 72px); }
+.wu-as .as-list { margin: 0; padding: 0 0 0 20px; }
+.wu-as .as-list li { padding: 6px 0; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .82); }
+.wu-as .as-list li::marker { color: var(--lime); }
+.wu-as .as-dl { margin: 0; }
+.wu-as .as-dl div { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(0, 1.2fr); gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.wu-as .as-dl dt { font-size: 14px; color: rgba(255, 255, 255, .55); }
+.wu-as .as-dl dd { margin: 0; font-size: 15.5px; color: #fff; }
+@media (max-width: 899px) { .wu-as .as-hero__grid, .wu-as .as-two { grid-template-columns: minmax(0, 1fr); } .wu-as .as-photo { width: min(240px, 70%); } }
+@media (max-width: 599px) { .wu-as .as-dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+/* author page simple: text full width (owner, 2026-12-02) */
+.wu-as .as-text, .wu-as .as-intro { max-width: none; }
+
+/* ---------- author page, KPG-style layout (2026-12-02) ---------- */
+.wu-ak { padding-bottom: clamp(56px, 6vw, 96px); }
+.wu-ak .ak-hero { padding: clamp(150px, 13vw, 200px) 0 clamp(64px, 7vw, 110px); background: radial-gradient(120% 140% at 85% 0%, rgba(190, 218, 82, .12), transparent 55%), linear-gradient(180deg, #0b0c08, #050505); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.wu-ak .ak-hero h1 { margin: 0; font-size: clamp(40px, 4.6vw, 68px); font-weight: 500; letter-spacing: -.04em; line-height: 1.02; color: #fff; }
+.wu-ak .ak-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); gap: 28px; align-items: start; margin-top: clamp(32px, 4vw, 56px); }
+.wu-ak .ak-main, .wu-ak .ak-side { display: grid; gap: 28px; }
+.wu-ak .ak-side { position: sticky; top: 110px; }
+.wu-ak .ak-card { padding: clamp(22px, 2.4vw, 32px); border-radius: 22px; background: #111113; border: 1px solid rgba(255, 255, 255, .07); }
+.wu-ak .ak-prof { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: clamp(22px, 2.6vw, 34px); align-items: center; }
+.wu-ak .ak-photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%; border-radius: 14px; }
+.wu-ak .ak-role { margin: 0; font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); }
+.wu-ak .ak-badge { margin: 6px 0 0; font-size: 14.5px; color: rgba(255, 255, 255, .6); }
+.wu-ak .ak-intro { margin: 18px 0 0; font-size: 16px; line-height: 1.75; color: rgba(255, 255, 255, .8); }
+.wu-ak .ak-btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: var(--lime); color: #11150a !important; font-size: 15px; font-weight: 600; text-decoration: none; transition: background .25s; }
+.wu-ak .ak-btn:hover { background: #d8ec8a; }
+.wu-ak .ak-h { margin: 0 0 18px; font-size: clamp(22px, 1.8vw, 26px); font-weight: 500; letter-spacing: -.02em; color: #fff; }
+.wu-ak .ak-text p { margin: 0 0 1em; font-size: 16px; line-height: 1.8; color: rgba(255, 255, 255, .78); }
+.wu-ak .ak-text p:last-child { margin-bottom: 0; }
+.wu-ak .ak-posts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.wu-ak .ak-posts li { border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.wu-ak .ak-post { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px; align-items: start; padding: 14px 0; color: inherit; text-decoration: none; }
+.wu-ak .ak-post__img { display: block; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #1c1d20; }
+.wu-ak .ak-post__img img { width: 100%; height: 100%; object-fit: cover; }
+.wu-ak .ak-post__t { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; font-weight: 500; line-height: 1.4; color: #fff; transition: color .2s; }
+.wu-ak .ak-post:hover .ak-post__t { color: var(--lime); }
+.wu-ak .ak-post time { display: block; margin-top: 6px; font-size: 13px; color: rgba(255, 255, 255, .5); }
+.wu-ak .ak-glance { list-style: none; margin: 0; padding: 0; }
+.wu-ak .ak-glance li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: 15px; line-height: 1.6; color: rgba(255, 255, 255, .7); }
+.wu-ak .ak-glance li:last-child { border-bottom: 0; padding-bottom: 0; }
+.wu-ak .ak-glance li:first-child { padding-top: 0; }
+.wu-ak .ak-glance--tight li { padding: 10px 0; }
+.wu-ak .ak-glance b { font-weight: 600; color: #fff; }
+.wu-ak .ak-tick { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(190, 218, 82, .14); color: var(--lime); }
+@media (max-width: 1023px) { .wu-ak .ak-grid { grid-template-columns: minmax(0, 1fr); } .wu-ak .ak-side { position: static; } }
+@media (max-width: 699px) { .wu-ak .ak-prof { grid-template-columns: minmax(0, 1fr); } .wu-ak .ak-photo { width: min(220px, 70%); } .wu-ak .ak-posts { grid-template-columns: minmax(0, 1fr); } }
+/* author page: LinkedIn logo top-right of the profile card instead of a button */
+.wu-ak .ak-prof { position: relative; }
+.wu-ak .ak-li { position: absolute; top: 18px; right: 18px; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1); transition: background .25s, border-color .25s; }
+.wu-ak .ak-li:hover { background: rgba(10, 102, 194, .18); border-color: #0a66c2; }
+.wu-ak .ak-li svg { border-radius: 3px; }
+.wu-ak .ak-prof > div { padding-right: 40px; }
+@media (max-width: 699px) { .wu-ak .ak-prof > div { padding-right: 0; } }
+/* author page: hero name big and faint, like a watermark (owner, 2026-12-02) */
+.wu-ak .ak-hero { overflow: hidden; padding-bottom: clamp(36px, 4vw, 64px); }
+.wu-ak .ak-hero h1 { font-size: clamp(64px, 11.5vw, 190px); font-weight: 600; letter-spacing: -.055em; line-height: .9; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .05)); -webkit-background-clip: text; background-clip: text; }
+.wu-ak .ak-hero h1 { font-size: clamp(50px, 7.6vw, 124px); }
