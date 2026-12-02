@@ -3288,3 +3288,13 @@ html body .hd__mega .mega__plan { box-shadow: none !important; }
 /* mega menu hover = black row (owner) */
 html body .hd__mega .mega__head:hover, html body .hd__mega .mega__head:focus-visible { background: #000 !important; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .06) !important; }
 html body .hd__mega .mega__head:hover .mega__ico, html body .hd__mega .mega__head:focus-visible .mega__ico { background: linear-gradient(160deg, #1c1c1f 0%, #0c0c0d 100%) !important; }
+
+/* Footer contact column on phones, in the stylesheet every page loads (owner, 2026-12-02: the same fix lived only in
+   rhythm.css, which not every page loads, so some pages still showed the email and phone squeezed side by side). */
+@media (max-width: 767px) {
+	html .ft .ft__top .ft__follow ul.ft__contact.ft__contact { grid-template-columns: minmax(0, 1fr) !important; gap: 12px; }
+	html .ft .ft__top .ft__follow ul.ft__contact a { overflow-wrap: anywhere; word-break: normal; }
+	html .ft .ft__top .ft__follow .ft__social.ft__social { display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: 8px; }
+	html .ft .ft__top .ft__follow .ft__social .ft__soc.ft__soc { width: min(44px, calc((100vw - 2 * var(--gx, 20px) - 48px) / 7)) !important; height: auto !important; aspect-ratio: 1; flex: none; }
+	html .ft .ft__top .ft__follow .ft__social .ft__soc svg { width: 55%; height: 55%; }
+}
