@@ -97,7 +97,7 @@ $wu_pt = function ( $k, $cls = '' ) use ( $wu_ph, $wu_zoom ) {
 		. '<span class="vp-t__cap"><b>' . esc_html( $p[1] ) . '</b><small>' . esc_html( $p[2] ) . '</small></span></button>';
 };
 $wu_list = function ( $items ) {
-	$o = '<ul class="vp-pts">';
+	$o = '<ul class="vp-pts" role="list">';
 	foreach ( $items as $i ) $o .= '<li>' . esc_html( $i ) . '</li>';
 	return $o . '</ul>';
 };
@@ -148,8 +148,10 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	<!-- 1. Hero: the studio showreel plays behind the copy -->
 	<section class="ev-hero dm-hero vp-hero" data-css-intro>
 		<div class="vp-hbg" aria-hidden="true">
-			<img src="<?php echo esc_url( $wu_rl . '.webp' ); ?>" srcset="<?php echo esc_url( $wu_rl . '-800.webp' ); ?> 800w, <?php echo esc_url( $wu_rl . '.webp' ); ?> 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
-			<video muted loop playsinline preload="none" poster="<?php echo esc_url( $wu_rl . '.webp' ); ?>" data-vp-reel="<?php echo esc_url( $wu_rl . '.mp4' ); ?>"></video>
+			<picture>
+				<source media="(max-width: 767px)" srcset="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-m.webp' ); ?>">
+				<img src="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-1400.webp' ); ?>" srcset="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-800.webp' ); ?> 800w, <?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-1400.webp' ); ?> 1400w, <?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-2172.webp' ); ?> 2172w" sizes="100vw" width="2172" height="724" alt="" fetchpriority="high" decoding="async">
+			</picture>
 		</div>
 		<div class="wrap ev-hero__grid">
 			<div class="ev-hero__copy">
@@ -187,25 +189,25 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<div class="ev-intro"><p>Every visual starts as an idea. Our team turns that idea into films and photographs for brands, products, businesses and advertising campaigns, handling the concept, the shoot and the final edit under one roof, so the message stays clear from the first sketch to the finished frame.</p></div>
 			</div>
 
-			<div class="vp-row">
-				<div class="vp-row__tx">
-					<h3 class="vp-h3">Video Production</h3>
-					<p>Our video production studio handles each project from creative planning to final delivery. We shape the concept and script, plan the shoot, film on location or in the studio, and complete the edit, colour and sound. Our videography services cover corporate video production, brand films and the short videos that run across social media and advertising.</p>
-					<?php echo $wu_list( array( 'Corporate video production', 'Brand films and documentaries', 'Promotional videos', 'Product videos', 'Social media and advertising videos' ) ); // phpcs:ignore ?>
-				</div>
-				<div class="vp-row__md vp-trio">
-					<?php echo $wu_vt( 'eallisto', 'vp-trio__big' ) . $wu_vt( 'sathya1' ) . $wu_vt( 'codeace' ); // phpcs:ignore ?>
+			<div class="vp-ch">
+				<div class="vp-ch__md vp-ch__md--3"><?php echo $wu_vt( 'eallisto' ) . $wu_vt( 'sathya1' ) . $wu_vt( 'codeace' ); // phpcs:ignore ?></div>
+				<div class="vp-ch__tx">
+					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">01</span><h3 class="vp-h3">Video Production</h3></div>
+					<div class="vp-ch__bd">
+						<p>Our video production studio handles each project from creative planning to final delivery. We shape the concept and script, plan the shoot, film on location or in the studio, and complete the edit, colour and sound. Our videography services cover corporate video production, brand films and the short videos that run across social media and advertising.</p>
+						<?php echo $wu_list( array( 'Corporate video production', 'Brand films and documentaries', 'Promotional videos', 'Product videos', 'Social media and advertising videos' ) ); // phpcs:ignore ?>
+					</div>
 				</div>
 			</div>
 
-			<div class="vp-row vp-row--rev">
-				<div class="vp-row__tx">
-					<h3 class="vp-h3">Photography</h3>
-					<p>Our photography services create the images businesses use to present their products, people and campaigns. From product catalogues to corporate portraits and event coverage, we plan each shoot around where the photographs will be used. Alongside our video work, WiseUp offers complete photography and videography services, with photography solutions that keep a brand looking consistent across every platform.</p>
-					<?php echo $wu_list( array( 'Product photography', 'Corporate photography', 'Event photography', 'Creative photography', 'Advertising photography' ) ); // phpcs:ignore ?>
-				</div>
-				<div class="vp-row__md vp-mosaic">
-					<?php echo $wu_pt( 'rattan' ) . $wu_pt( 'partner' ) . $wu_pt( 'gloveda' ) . $wu_pt( 'onam' ) . $wu_pt( 'trophy' ); // phpcs:ignore ?>
+			<div class="vp-ch">
+				<div class="vp-ch__md vp-ch__md--4"><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'partner' ) . $wu_pt( 'onam' ) . $wu_pt( 'trophy' ); // phpcs:ignore ?></div>
+				<div class="vp-ch__tx">
+					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">02</span><h3 class="vp-h3">Photography</h3></div>
+					<div class="vp-ch__bd">
+						<p>Our photography services create the images businesses use to present their products, people and campaigns. From product catalogues to corporate portraits and event coverage, we plan each shoot around where the photographs will be used. Alongside our video work, WiseUp offers complete photography and videography services, with photography solutions that keep a brand looking consistent across every platform.</p>
+						<?php echo $wu_list( array( 'Product photography', 'Corporate photography', 'Event photography', 'Creative photography', 'Advertising photography' ) ); // phpcs:ignore ?>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -224,7 +226,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			<div class="vp-tabs" data-vp-tabs>
 				<div class="vp-tabs__nav" role="tablist" aria-label="Commercial production">
 					<?php foreach ( $wu_ads as $wu_i => $a ) : ?>
-					<button type="button" role="tab" id="vp-tab-<?php echo (int) $wu_i; ?>" aria-controls="vp-pan-<?php echo (int) $wu_i; ?>" aria-selected="<?php echo 0 === $wu_i ? 'true' : 'false'; ?>"<?php echo 0 === $wu_i ? '' : ' tabindex="-1"'; ?>><?php echo esc_html( $a[0] ); ?></button>
+					<button type="button" role="tab" id="vp-tab-<?php echo (int) $wu_i; ?>" aria-controls="vp-pan-<?php echo (int) $wu_i; ?>" aria-selected="<?php echo 0 === $wu_i ? 'true' : 'false'; ?>"<?php echo 0 === $wu_i ? '' : ' tabindex="-1"'; ?>><span class="vp-n" aria-hidden="true"><?php echo esc_html( sprintf( '%02d', $wu_i + 1 ) ); ?></span><?php echo esc_html( $a[0] ); ?></button>
 					<?php endforeach; ?>
 				</div>
 				<?php foreach ( $wu_ads as $wu_i => $a ) : ?>
@@ -244,16 +246,21 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	<!-- 4. Products deserve the spotlight -->
 	<section class="sec ev-sec" id="vp-products">
 		<div class="wrap">
-			<div class="vp-row">
-				<div class="vp-row__tx">
+			<div class="ev-head">
+				<div class="sh">
 					<?php echo $wu_eyebrow( 'Product photography' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Products Deserve', 'the Spotlight' ); // phpcs:ignore ?></h2>
-					<p class="vp-lead">A product photograph often makes the first impression before anyone touches the product. Our professional product photography gives attention to lighting, styling, composition and the small details that show quality, whether the images are for an e-commerce store, a lifestyle campaign or a commercial catalogue.</p>
-					<p>As a product photography agency, our product photography services cover clean e-commerce images, lifestyle setups, creative concepts and 360 product photography that lets customers view a product from every angle. For businesses looking for product photography in Calicut, our team handles each product photoshoot in Calicut from styling to final retouching.</p>
-					<?php echo $wu_list( array( 'E-commerce product photography', 'Lifestyle product photography', 'Creative product photography', '360 product photography', 'Commercial product photoshoots' ) ); // phpcs:ignore ?>
 				</div>
-				<div class="vp-row__md vp-prod">
-					<?php echo $wu_pt( 'rattan' ) . $wu_pt( 'elanza' ) . $wu_pt( 'gloveda', 'vp-prod__wide' ); // phpcs:ignore ?>
+				<div class="ev-intro"><p>A product photograph often makes the first impression before anyone touches the product. Our professional product photography gives attention to lighting, styling, composition and the small details that show quality, whether the images are for an e-commerce store, a lifestyle campaign or a commercial catalogue.</p></div>
+			</div>
+			<div class="vp-ch">
+				<div class="vp-ch__md vp-ch__md--prod"><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'gloveda' ) . $wu_pt( 'elanza' ); // phpcs:ignore ?></div>
+				<div class="vp-ch__tx">
+					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">360°</span><h3 class="vp-h3">Product Photoshoots</h3></div>
+					<div class="vp-ch__bd">
+						<p>As a product photography agency, our product photography services cover clean e-commerce images, lifestyle setups, creative concepts and 360 product photography that lets customers view a product from every angle. For businesses looking for product photography in Calicut, our team handles each product photoshoot in Calicut from styling to final retouching.</p>
+						<?php echo $wu_list( array( 'E-commerce product photography', 'Lifestyle product photography', 'Creative product photography', '360 product photography', 'Commercial product photoshoots' ) ); // phpcs:ignore ?>
+					</div>
 				</div>
 			</div>
 		</div>
@@ -272,13 +279,13 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			<div class="vp-duo">
 				<div class="vp-duo__col">
 					<div class="vp-duo__md"><?php echo $wu_pt( 'team' ) . $wu_pt( 'award' ); // phpcs:ignore ?></div>
-					<h3 class="vp-h3">Corporate Photography</h3>
+					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">01</span><h3 class="vp-h3">Corporate Photography</h3></div>
 					<p>Professional corporate photos help a business present the people behind it. Executive portraits, headshots, team photographs and workplace images give websites, company profiles and LinkedIn pages a consistent and credible face.</p>
 					<?php echo $wu_list( array( 'Corporate photos', 'Executive portraits', 'Professional headshots', 'Team photography', 'Office and workplace photography', 'Corporate event photography' ) ); // phpcs:ignore ?>
 				</div>
 				<div class="vp-duo__col">
 					<div class="vp-duo__md"><?php echo $wu_pt( 'trophy' ) . $wu_pt( 'creator' ); // phpcs:ignore ?></div>
-					<h3 class="vp-h3">Event Photography</h3>
+					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">02</span><h3 class="vp-h3">Event Photography</h3></div>
 					<p>Our event coverage follows the moments that matter, from keynote speeches and product reveals to audience reactions and brand activations, delivering photographs that record the event and keep working for the brand long after it ends.</p>
 					<?php echo $wu_list( array( 'Corporate events', 'Conferences', 'Product launches', 'Brand activations', 'Business gatherings' ) ); // phpcs:ignore ?>
 				</div>

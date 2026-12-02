@@ -25,10 +25,10 @@ function wiseup_chrome_on() {
 	// the plugin's own templates and the landing pages print their own header and footer already
 	if ( function_exists( 'wiseup_page_slug' ) && wiseup_page_slug() ) return $on;
 	if ( function_exists( 'wiseup_landing_for' ) && wiseup_landing_for( $id ) ) return $on;
-	if ( get_post_meta( $id, '_wiseup_chrome', true ) ) return ( $on = true );
-	$slugs = array_filter( array_map( 'trim', explode( ',', (string) wiseup_opt( 'chrome_pages' ) ) ) );
-	$post  = get_post( $id );
-	return ( $on = $post && in_array( $post->post_name, $slugs, true ) );
+	// every other page gets the WiseUp header & footer by default (owner, 2026-12-02: "default page create cheyyumbo old
+	// header footer varunnu"); a page can opt out with "Use the theme's header & footer" in its editor
+	if ( get_post_meta( $id, '_wiseup_chrome_off', true ) ) return $on;
+	return ( $on = (bool) apply_filters( 'wiseup_chrome_default_pages', true, $id ) );
 }
 
 add_action( 'wp_head', function () {
@@ -43,6 +43,7 @@ add_action( 'wp_head', function () {
 		// wiseup.css's .wrap (centred content width) also matches Kadence's main.wrap and boxed the whole page to 1360px
 		. ".wu-has-chrome main.wrap.kt-clear{width:auto;max-width:none;margin-left:0;margin-right:0}"
 		. "body.single-case-studies.wu-has-chrome #wrapper{background:linear-gradient(#000 0 0) top/100% 104px no-repeat,#fff}@media(max-width:899px){body.single-case-studies.wu-has-chrome #wrapper{background-size:100% 84px}}"
+		. "body.page.wu-has-chrome #wrapper{padding-top:104px}@media(max-width:899px){body.page.wu-has-chrome #wrapper{padding-top:84px}}"
 		. "body.single-case-studies.wu-has-chrome #wrapper{padding-top:104px}@media(max-width:899px){body.single-case-studies.wu-has-chrome #wrapper{padding-top:84px}}"
 		// the theme styles every <button>/<a>: keep the header's own type and colours
 		. ".wu-chrome .hd__link,.wu-chrome .hd__link--parent{font-size:14px;font-weight:500;line-height:1.71;color:#999;background:none;letter-spacing:normal;text-transform:none}"
@@ -118,18 +119,18 @@ add_action( 'wp_footer', function () {
 add_action( 'add_meta_boxes_page', function () {
 	add_meta_box( 'wiseup-chrome', __( 'WiseUp header & footer', 'wiseup' ), function ( $post ) {
 		wp_nonce_field( 'wiseup_chrome', 'wiseup_chrome_nonce' );
-		printf( '<label><input type="checkbox" name="wiseup_chrome" value="1" %s> %s</label><p class="description">%s</p>',
-			checked( (bool) get_post_meta( $post->ID, '_wiseup_chrome', true ), true, false ),
-			esc_html__( 'Use the WiseUp header & footer on this page', 'wiseup' ),
-			esc_html__( 'For pages built with the theme. Switch the theme\'s own header and footer off for this page to avoid two of each.', 'wiseup' ) );
+		printf( '<label><input type="checkbox" name="wiseup_chrome_off" value="1" %s> %s</label><p class="description">%s</p>',
+			checked( (bool) get_post_meta( $post->ID, '_wiseup_chrome_off', true ), true, false ),
+			esc_html__( 'Use the theme\'s own header & footer on this page', 'wiseup' ),
+			esc_html__( 'Pages on the default template get the WiseUp header and footer. Tick this to keep the theme\'s instead.', 'wiseup' ) );
 	}, 'page', 'side' );
 } );
 add_action( 'save_post_page', function ( $id ) {
 	if ( ! isset( $_POST['wiseup_chrome_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['wiseup_chrome_nonce'] ) ), 'wiseup_chrome' ) ) return;
 	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 	if ( ! current_user_can( 'edit_page', $id ) ) return;
-	if ( ! empty( $_POST['wiseup_chrome'] ) ) update_post_meta( $id, '_wiseup_chrome', 1 );
-	else delete_post_meta( $id, '_wiseup_chrome' );
+	if ( ! empty( $_POST['wiseup_chrome_off'] ) ) update_post_meta( $id, '_wiseup_chrome_off', 1 );
+	else delete_post_meta( $id, '_wiseup_chrome_off' );
 } );
 
 // Alt text for images in these pages' own custom HTML that have none (owner, 2026-11-04): Wiso and the contact icons.

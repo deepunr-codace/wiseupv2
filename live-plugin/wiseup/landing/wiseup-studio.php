@@ -7,10 +7,6 @@
 defined( 'ABSPATH' ) || exit;
 
 add_action( 'wp_head', function () {
-	echo '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "
-";
-	echo '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300;0,400;0,500;0,600;1,500;1,600&amp;display=swap">' . "
-";
 	echo '<link rel="stylesheet" href="' . esc_url( WISEUP_URL . 'assets/css/wiseup-studio.css?ver=' . filemtime( WISEUP_DIR . 'assets/css/wiseup-studio.css' ) ) . "\">
 ";
 }, 7 );
@@ -19,6 +15,11 @@ add_action( 'wp_head', function () {
 add_filter( 'wiseup_header_always_docked', '__return_true' );
 
 wiseup_landing_isolate();
+// homepage-style motion on this page's own sections (owner, 2026-12-02): assets/js/studio-motion.js
+add_action( 'wp_head', function () {
+	echo "<script>(function(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;var d=document.documentElement;d.classList.add('wu-motion');setTimeout(function(){if(!window.__wuEvMotion)d.classList.remove('wu-motion');},3000);})();</script>\n";
+	echo "<style>.wu-motion #wiseup-studio .watermark-studio{visibility:hidden}#wiseup-studio .stm-line{padding-bottom:.08em;margin-bottom:-.08em}</style>\n";
+}, 1 );
 wiseup_landing_open( 'wu-landing wu-studio-page' );
 ?>
 <main id="main">
@@ -29,7 +30,7 @@ wiseup_landing_open( 'wu-landing wu-studio-page' );
         <div class="inner">
             <h1 class="watermark-studio"><span class="wu-sr">WiseUp </span>Studio</h1>
             <p class="tagline">We Shoot Every Frame Your Brand Needs</p>
-            <a href="#" data-lead-open data-lead-source="wiseup-studio" class="btn btn-light btn-lg st-book">Book Your Slot Now</a>
+            <a href="#" data-lead-open data-lead-source="wiseup-studio" class="b b--teal st-book"><span class="b__label">Book Your Slot Now</span><span class="b__ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></span></a>
         </div>
     </section>
 
@@ -335,7 +336,7 @@ wiseup_landing_open( 'wu-landing wu-studio-page' );
             <h2>What Do You Need Us To <span class="blue">Shoot?</span></h2>
             <div class="need-row">
                 <p>Tell us your brand, your campaign, your deadline. We'll bring the studio to you.</p>
-                <a href="#" data-lead-open data-lead-source="wiseup-studio" class="btn btn-dark btn-lg">Start a Project</a>
+                <a href="#" data-lead-open data-lead-source="wiseup-studio" class="b b--night"><span class="b__label">Start a Project</span><span class="b__ico"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg></span></a>
             </div>
         </div>
     </section>
@@ -344,4 +345,7 @@ wiseup_landing_open( 'wu-landing wu-studio-page' );
 <?php
 $wu_lead_source = 'wiseup-studio';
 include WISEUP_DIR . 'landing/lead-popup.php';
+foreach ( array( 'vendor/gsap.min.js', 'vendor/ScrollTrigger.min.js', 'vendor/SplitText.min.js', 'vendor/lenis.min.js', 'studio-motion.js' ) as $wu_js ) {
+	echo '<script src="' . esc_url( WISEUP_URL . 'assets/js/' . $wu_js . '?ver=' . filemtime( WISEUP_DIR . 'assets/js/' . $wu_js ) ) . '"></script>' . "\n";
+}
 wiseup_landing_close( 'wiseup-studio' );
