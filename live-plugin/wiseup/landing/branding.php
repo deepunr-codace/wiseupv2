@@ -444,7 +444,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 			<div class="ev-head">
 				<div class="sh">
 					<?php echo $wu_eyebrow( 'Projects' ); // phpcs:ignore ?>
-					<h2 class="sh__h"><?php echo $wu_h( 'Branding Projects That', 'Bring Ideas to Life' ); // phpcs:ignore ?></h2>
+					<h2 class="sh__h"><?php echo $wu_h( 'Featured', 'Branding Projects' ); // phpcs:ignore ?></h2>
 				</div>
 				<div class="ev-intro"><p>A brand identity becomes meaningful when its elements work together across real applications. Our branding projects showcase how creative direction translates into logos, packaging, corporate materials and other brand assets.</p></div>
 			</div>

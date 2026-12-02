@@ -8,6 +8,7 @@ defined( 'ABSPATH' ) || exit;
 
 $wu_podcast = 'podcast' === $wu_slug;
 $wu_social  = wiseup_opt( $wu_podcast ? 'social_podcast' : 'social' );
+if ( ! $wu_podcast && empty( $wu_social['facebook'] ) ) $wu_social['facebook'] = 'https://www.facebook.com/p/Branding-With-Wiseup-61575869744139/'; // owner, 2026-12-02
 if ( ! $wu_podcast && empty( $wu_social['youtube'] ) ) $wu_social['youtube'] = 'https://www.youtube.com/@Brandingwithwiseup'; // owner, 2026-11-03
 $wu_follow  = wiseup_opt( $wu_podcast ? 'follow_text_podcast' : 'follow_text' );
 // Agency footer: every service from the homepage list, each pointing at that section (same list as Footer.astro).

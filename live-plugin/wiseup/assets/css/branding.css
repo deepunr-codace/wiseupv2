@@ -547,3 +547,90 @@
 @media (min-width: 1100px) {
   .wu-br .br-hero--scene .ev-hero__h .sh__a, .wu-br .br-hero--scene .ev-hero__h .sh__b { display: block; white-space: nowrap; }
 }
+
+/* Services as a card carousel, no images (owner, 2026-12-02) */
+.wu-br .br-sc { position: relative; }
+.wu-br .br-sc__nav { position: static; justify-content: flex-end; margin-bottom: 20px; }
+.wu-br .br-sc__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding-bottom: 4px; align-items: stretch; }
+.wu-br .br-sc__track::-webkit-scrollbar { display: none; }
+.wu-br .br-sc__card { flex: 0 0 min(560px, 86%); scroll-snap-align: start; display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border-radius: 24px; background: #111113; border: 1px solid rgba(255, 255, 255, .07); }
+.wu-br .br-sc__h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.wu-br .br-sc__i { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: rgba(190, 218, 82, .12); color: #beda52; }
+.wu-br .br-sc__n { font-size: 14px; font-weight: 600; letter-spacing: .1em; color: rgba(255, 255, 255, .4); }
+.wu-br .br-sc__card h3 { margin: 0 0 14px; font-size: clamp(24px, 2.1vw, 30px); font-weight: 500; letter-spacing: -.03em; color: #fff; }
+.wu-br .br-sc__b p { margin: 0 0 12px; font-size: 16px; line-height: 1.7; color: rgba(255, 255, 255, .78); }
+.wu-br .br-sc__list h4 { margin: 14px 0 8px; font-size: 14px; font-weight: 600; color: #fff; }
+.wu-br .br-sc__list ul { margin: 0; padding-left: 18px; color: rgba(255, 255, 255, .78); font-size: 15px; line-height: 1.8; }
+.wu-br .br-sc__list li::marker { color: #beda52; }
+.wu-br .br-sc__subs { margin-top: auto; padding-top: 18px; display: grid; gap: 0; }
+.wu-br .br-sc__subs .br-sub { border-top: 1px solid rgba(255, 255, 255, .08); }
+@media (max-width: 599px) { .wu-br .br-sc__card { flex-basis: 88%; } }
+.wu-br .br-sc .br-sub summary { display: flex; align-items: center; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; }
+.wu-br .br-sc .br-sub summary::-webkit-details-marker { display: none; }
+.wu-br .br-sc .br-sub__i { display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px; border-radius: 10px; background: rgba(190, 218, 82, .1); color: #beda52; }
+.wu-br .br-sc .br-sub__i svg { width: 18px; height: 18px; }
+.wu-br .br-sc .br-sub h4 { flex: 1; margin: 0; font-size: 17px; font-weight: 500; color: #fff; }
+.wu-br .br-sc .br-sub__x { position: relative; flex: 0 0 28px; width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .2); }
+.wu-br .br-sc .br-sub__x::before, .wu-br .br-sc .br-sub__x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.6px; margin: -.8px 0 0 -5.5px; background: #fff; transition: transform .3s; }
+.wu-br .br-sc .br-sub__x::after { transform: rotate(90deg); }
+.wu-br .br-sc .br-sub[open] .br-sub__x::after { transform: rotate(0); }
+.wu-br .br-sc .br-sub__b { padding: 0 0 14px 46px; }
+.wu-br .br-sc .br-sub__b p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: rgba(255, 255, 255, .75); }
+.wu-br .br-sc .br-sub__x::before { transform: none !important; }
+.wu-br .br-sc .br-sub__x::after { transform: rotate(90deg) !important; }
+.wu-br .br-sc .br-sub[open] .br-sub__x::after { transform: rotate(0deg) !important; }
+/* the base .br-sub__x already turns the bar with `rotate`; no extra transform on top */
+.wu-br .br-sc .br-sub__x::before, .wu-br .br-sc .br-sub__x::after, .wu-br .br-sc .br-sub[open] .br-sub__x::after { transform: none !important; }
+/* then (owner): no carousel, horizontal cards two per row: icon on the left, text on the right */
+.wu-br .br-sc__nav { display: none !important; }
+.wu-br .br-sc__track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; overflow: visible; scroll-snap-type: none; }
+.wu-br .br-sc__card { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 22px; align-content: start; }
+.wu-br .br-sc__card > * { grid-column: 2; }
+.wu-br .br-sc__card > .br-sc__h { grid-column: 1; grid-row: 1 / span 4; align-self: start; display: block; margin: 0; }
+.wu-br .br-sc__n { display: none; }
+.wu-br .br-sc__card h3 { margin-top: 10px; }
+.wu-br .br-sc__subs { margin-top: 8px; }
+@media (max-width: 1023px) { .wu-br .br-sc__track { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 599px) { .wu-br .br-sc__card { grid-template-columns: minmax(0, 1fr); } .wu-br .br-sc__card > * , .wu-br .br-sc__card > .br-sc__h { grid-column: 1; grid-row: auto; } .wu-br .br-sc__card > .br-sc__h { margin-bottom: 16px; } }
+/* then (owner: "standard premium list"): an editorial list, one service per row. Left: number, icon, title; right: the text
+   and the sub-parts. Hairlines between rows, no boxes. */
+.wu-br .br-sc__track { display: block; border-top: 1px solid rgba(255, 255, 255, .1); }
+.wu-br .br-sc__card { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(32px, 5vw, 96px); padding: clamp(36px, 4vw, 56px) 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .1); border-radius: 0; background: none; }
+.wu-br .br-sc__card > * { grid-column: 2; }
+.wu-br .br-sc__card > .br-sc__h { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 16px; margin: 0; }
+.wu-br .br-sc__card > h3 { grid-column: 1; grid-row: 2; margin: 22px 0 0; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; }
+.wu-br .br-sc__card > .br-sc__b { grid-row: 1 / span 2; }
+.wu-br .br-sc__card > .br-sc__subs { grid-row: 3; }
+.wu-br .br-sc__n { display: block; order: -1; font-size: 15px; font-weight: 600; letter-spacing: .08em; color: #beda52; }
+.wu-br .br-sc__i { width: 52px; height: 52px; border-radius: 14px; }
+.wu-br .br-sc__b p { font-size: 16.5px; }
+.wu-br .br-sc__b p:first-child { font-size: clamp(17px, 1.3vw, 19px); color: rgba(255, 255, 255, .92); }
+.wu-br .br-sc__list ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+.wu-br .br-sc__subs { margin-top: 18px; padding-top: 0; }
+.wu-br .br-sc .br-sub summary { padding: 16px 0; }
+.wu-br .br-sc .br-sub__i { align-self: center; }
+.wu-br .br-sc__card:hover > h3 { color: #beda52; }
+.wu-br .br-sc__card > h3 { transition: color .3s; }
+@media (max-width: 899px) {
+	.wu-br .br-sc__card { grid-template-columns: minmax(0, 1fr); }
+	.wu-br .br-sc__card > *, .wu-br .br-sc__card > .br-sc__h, .wu-br .br-sc__card > h3, .wu-br .br-sc__card > .br-sc__b, .wu-br .br-sc__card > .br-sc__subs { grid-column: 1; grid-row: auto; }
+	.wu-br .br-sc__card > h3 { margin: 16px 0 14px; }
+	.wu-br .br-sc__list ul { grid-template-columns: minmax(0, 1fr); }
+}
+.wu-br .br-sc__card > .br-sc__h { justify-content: flex-start; }
+html body .wu-br .br-sc__card > h3 { font-size: clamp(26px, 2.5vw, 38px) !important; font-weight: 500 !important; letter-spacing: -.035em; line-height: 1.1 !important; }
+.wu-br .br-sc__card > .br-sc__b, .wu-br .br-sc__card > .br-sc__subs { max-width: 760px; }
+/* then (owner: "cards horizontal carousel"): wide horizontal cards (icon + title on the left, text on the right) in a
+   sideways carousel with the arrows. */
+.wu-br .br-sc__nav { display: flex !important; }
+.wu-br .br-sc__track { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; border-top: 0; padding-bottom: 4px; }
+.wu-br .br-sc__card { flex: 0 0 min(880px, 86%); scroll-snap-align: start; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: clamp(28px, 3.4vw, 56px); padding: clamp(28px, 3vw, 44px); border: 1px solid rgba(255, 255, 255, .08); border-radius: 26px; background: linear-gradient(160deg, #141416, #0c0c0e); align-content: start; }
+.wu-br .br-sc__card > .br-sc__b, .wu-br .br-sc__card > .br-sc__subs { max-width: none; }
+.wu-br .br-sc__card > h3 { align-self: start; }
+.wu-br .br-sc__card > .br-sc__h, .wu-br .br-sc__card > h3 { grid-column: 1; }
+.wu-br .br-sc__card > h3 { grid-row: 2 / span 2; }
+@media (max-width: 899px) { .wu-br .br-sc__card { flex-basis: 88%; } .wu-br .br-sc__card > h3 { grid-row: auto; } }
+@media (max-width: 899px) {
+	.wu-br .br-sc__card { grid-template-columns: minmax(0, 1fr); }
+	.wu-br .br-sc__card > *, .wu-br .br-sc__card > .br-sc__h, .wu-br .br-sc__card > h3, .wu-br .br-sc__card > .br-sc__b, .wu-br .br-sc__card > .br-sc__subs { grid-column: 1; grid-row: auto; }
+}

@@ -353,3 +353,11 @@ html, body.wu-post-page { background: #000; }
 .wu-post .bp-author__foot { padding-top: 0; border-top: 0; margin-top: 4px; }
 @media (max-width: 760px) { .wu-post .bp-author { grid-template-columns: minmax(0, 1fr); } .wu-post .bp-author__ph { min-height: 0; } }
 .wu-post .bp-author__host, .wu-post .bp-author__ph::after { display: none; } /* owner: podcast label on the photo not needed */
+/* author box: photo sits inside the card with its own rounded frame, not cut by the card edge (owner, 2026-12-02) */
+.wu-post .bp-author { grid-template-columns: 220px minmax(0, 1fr); align-items: center; }
+.wu-post .bp-author__ph { align-self: stretch; height: auto; min-height: 0; margin: 16px 0 16px 16px; border-radius: 18px; aspect-ratio: auto; }
+.wu-post .bp-author__img { object-position: 50% 12%; }
+@media (max-width: 760px) {
+	.wu-post .bp-author { grid-template-columns: minmax(0, 1fr); }
+	.wu-post .bp-author__ph { margin: 14px 14px 0; aspect-ratio: 4 / 4.2; }
+}

@@ -103,6 +103,7 @@ function wiseup_lead_sources() {
 		'media-buying' => __( 'Media buying page', 'wiseup' ),
 		'branding' => __( 'Branding page', 'wiseup' ),
 		'web-development' => __( 'Web development page', 'wiseup' ),
+		'video-production' => __( 'Video production page', 'wiseup' ),
 		'portfolio'    => __( 'Portfolio page', 'wiseup' ),
 	);
 }

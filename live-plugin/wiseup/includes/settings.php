@@ -12,6 +12,7 @@ function wiseup_networks() {
 	return array(
 		'whatsapp'  => 'WhatsApp',
 		'instagram' => 'Instagram',
+		'facebook'  => 'Facebook',
 		'linkedin'  => 'LinkedIn',
 		'behance'   => 'Behance',
 		'pinterest' => 'Pinterest',
@@ -60,6 +61,7 @@ function wiseup_os_default_items() {
 		array( 'id' => 'branding', 'mode' => 'auto', 'title' => 'Branding', 'text' => 'Brand identity, logo, packaging and print, shaped by strategy and design.', 'url' => '', 'icon' => 'brand', 'tpl' => 'wiseup-branding', 'live' => '' ),
 		array( 'id' => 'media-buying', 'mode' => 'auto', 'title' => 'Media Buying', 'text' => 'Outdoor, print and theatre placements planned and bought across Kerala.', 'url' => '', 'icon' => 'mb', 'tpl' => 'wiseup-media-buying', 'live' => 'https://wiseup.in/services/media-buying-agency/' ),
 		array( 'id' => 'web-development', 'mode' => 'auto', 'title' => 'Website Development', 'text' => 'Business websites, online stores and landing pages, designed and built around how your customers use them.', 'url' => '', 'icon' => 'web', 'tpl' => 'wiseup-web-development', 'live' => '' ),
+		array( 'id' => 'video-production', 'mode' => 'auto', 'title' => 'Video Production & Photography', 'text' => 'Commercial films, corporate videos, product shoots and photography from WiseUp Studio.', 'url' => '', 'icon' => 'video', 'tpl' => 'wiseup-video-production', 'live' => '' ),
 		array( 'id' => 'event-branding', 'mode' => 'auto', 'title' => 'Event Branding', 'text' => 'One identity for your event, from the invitation to the stage backdrop.', 'url' => '', 'icon' => 'ev', 'tpl' => 'wiseup-event-branding', 'live' => 'https://wiseup.in/services/event-branding-agency-in-kerala/' ),
 	);
 }
@@ -103,6 +105,7 @@ function wiseup_defaults() {
 		'social'              => array(
 			'whatsapp'  => 'https://wa.me/916282434503',
 			'instagram' => 'https://www.instagram.com/branding_with_wiseup/',
+			'facebook'  => 'https://www.facebook.com/p/Branding-With-Wiseup-61575869744139/',
 			'linkedin'  => 'https://www.linkedin.com/company/wiseup-marketing-agency/',
 			'behance'   => 'https://www.behance.net/brandingwithwiseup',
 			'pinterest' => 'https://in.pinterest.com/brandingwithwiseup/',
@@ -112,6 +115,7 @@ function wiseup_defaults() {
 		'social_podcast'      => array(
 			'whatsapp'  => 'https://wa.me/916282434503',
 			'instagram' => 'https://www.instagram.com/wiseuppod/',
+			'facebook'  => '',
 			'linkedin'  => 'https://www.linkedin.com/company/wiseup-marketing-agency/',
 			'behance'   => '',
 			'pinterest' => '',

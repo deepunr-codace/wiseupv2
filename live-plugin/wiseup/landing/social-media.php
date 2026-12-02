@@ -1820,6 +1820,17 @@ wiseup_landing_open( 'wu-landing wu-smm-page' );
                     #wu-smm .wu-plat.is-open .wu-plat-desc { margin-top: 0; }
                     #wu-smm-hero h1.wu-hero-pill { display: inline-flex; align-items: center; gap: 10px; margin: 0 auto clamp(18px, 2vw, 28px); padding: 9px 20px 9px 12px; border-radius: 999px; background: rgba(0, 0, 0, .55); border: 1px solid rgba(255, 255, 255, .14); backdrop-filter: blur(10px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06); font-size: 13.5px; font-weight: 500; letter-spacing: .01em; line-height: 1.2; color: #fff; text-align: center; }
                     .wu-hero-copy { text-align: center; }
+                    /* phones: no empty screen under the hero copy; the work images show as a small fan (owner, 2026-12-02) */
+                    @media (max-width: 860px) {
+                        #wu-smm-hero { min-height: 0; padding-bottom: 56px; gap: 36px; }
+                        #wu-smm-hero .wu-hero-fan { display: flex; justify-content: center; align-items: flex-start; gap: 0; max-width: 460px; }
+                        #wu-smm-hero .wu-hero-fan > div { flex: 0 0 36% !important; margin-top: 0 !important; }
+                        #wu-smm-hero .wu-hero-fan > div:first-child, #wu-smm-hero .wu-hero-fan > div:last-child { display: none; }
+                        #wu-smm-hero .wu-hero-fan > div:nth-child(2) { margin: 22px -6% 0 0 !important; z-index: 1; }
+                        #wu-smm-hero .wu-hero-fan > div:nth-child(3) { z-index: 2; }
+                        #wu-smm-hero .wu-hero-fan > div:nth-child(4) { margin: 22px 0 0 -6% !important; z-index: 1; }
+                        #wu-smm-hero .wu-hero-fan img { border-radius: 14px; }
+                    }
                     /* CONTENT: the five formats as they look on a feed (phone) with an expanding list beside it */
                     .wu-cf2 { --dur: 7s; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr); gap: clamp(32px, 5vw, 88px); align-items: start; margin-top: clamp(36px, 4vw, 64px); }
                     .wu-cf2-stage { position: relative; display: grid; place-items: center; padding: clamp(10px, 2vw, 30px) 0; }
