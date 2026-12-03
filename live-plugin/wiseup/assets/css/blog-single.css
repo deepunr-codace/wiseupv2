@@ -361,3 +361,6 @@ html, body.wu-post-page { background: #000; }
 	.wu-post .bp-author { grid-template-columns: minmax(0, 1fr); }
 	.wu-post .bp-author__ph { margin: 14px 14px 0; aspect-ratio: 4 / 4.2; }
 }
+
+/* No sidebar widgets (no AI Overview, no other posts, no categories): the article takes the full width */
+html body .wu-post .bp-wrap.bp-wrap--full { grid-template-columns: minmax(0, 1fr); }

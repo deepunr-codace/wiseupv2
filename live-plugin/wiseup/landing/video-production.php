@@ -123,22 +123,6 @@ $wu_pf   = array(
 	array( 'Personal Branding', 'video-thumbs/00dcc3f3e1835790c2b3062c0997c114.jpg', 'video-web/18bcde8c841c6e8b0ed856d1bf45ebca.mp4' ),
 	array( 'Motion Graphics Videos', 'video-thumbs/288a390110fb1154823ff15ab7925cf1.jpg', '2026/08/WhatsApp-Video-2026-07-28-at-5.34.53-PM-3.mp4' ),
 	array( 'Concept Videos', 'video-thumbs/0e09d8bb403696ce0b6b9cd05a761a81.jpg', 'video-web/eb2354b95c41a29202271d3f74a15636.mp4' ),
-	array( 'Corporate Films', 'video-thumbs/7e7eab07883d5ae3449885d5611dbc40.jpg', '2026/08/Eallisto-coperate.mp4' ),
-	array( 'AI Videos', 'video-thumbs/1e813e1656516099af53282fc00e6b1d.jpg', 'video-web/85e54fd88337d44d3c71090cd214816a.mp4' ),
-	array( 'Presentation Videos', 'video-thumbs/249595bfc4c54c2f981f300d7c1aa909.jpg', 'video-web/2127305e47d61a7743b34f3f921146ff.mp4' ),
-	array( 'Product Films', 'video-thumbs/b6b2a8dd9f4be0e24a2ef094a9e518b6.jpg', 'video-web/eaa6ad63dc9cb50a1953052984b85edc.mp4' ),
-	array( 'Personal Branding', 'video-thumbs/2d905c42de84cc939ecb3834524d5d79.jpg', 'video-web/03552662b78d18fe32af9f592ed46bc5.mp4' ),
-	array( 'Motion Graphics Videos', 'video-thumbs/5fdacc780303e0231e0a214c2c185e89.jpg', 'video-web/babff1525044b0722db2e4ce0c1ed78f.mp4' ),
-	array( 'Concept Videos', 'video-thumbs/38fe0fc8f9cda3aea099164c52a64187.jpg', 'video-web/d8b4c086e597e8fb885f46ca73bd486b.mp4' ),
-	array( 'Corporate Films', 'video-thumbs/fba3c7ac113ee1ff920b5107f601924a.jpg', 'video-web/39f4181908a50e58140a856b6c1cc095.mp4' ),
-	array( 'AI Videos', 'video-thumbs/28522ebef891b507848c78089a639503.jpg', 'video-web/ef1c68bad71da472d966a79e288ea6b5.mp4' ),
-	array( 'Presentation Videos', 'video-thumbs/38f76b0a1f537d769273c55c706445c8.jpg', 'video-web/45ea8e0b9aefe3345a7f28f5333f348c.mp4' ),
-	array( 'Personal Branding', 'video-thumbs/3b7f5fc442bccbe9518081ef9dced15d.jpg', '2026/08/Dr-1.-Reeja-Glowvedha.mp4' ),
-	array( 'Motion Graphics Videos', 'video-thumbs/6ccbb4478a18aa0fa26543bc735e8de4.jpg', '2026/08/WhatsApp-Video-2026-07-28-at-5.34.53-PM-2.mp4' ),
-	array( 'Concept Videos', 'video-thumbs/3b38199c580ffb3de8f90c6425338a16.jpg', 'video-web/ea74cc835ecc4f6205863dec392a3f0e.mp4' ),
-	array( 'AI Videos', 'video-thumbs/40b466752eb0c04adca9f98707dd7313.jpg', 'video-web/77b988d1a1bb74cdb5b396a3e959416e.mp4' ),
-	array( 'Presentation Videos', 'video-thumbs/3aed3408cbb89100a30cf13f4fc72c34.jpg', '2026/08/Pronunciation.mp4' ),
-	array( 'Personal Branding', 'video-thumbs/814780581077a5193f0b1f76a3c9e1c1.jpg', 'video-web/54298686f1b8905c70998d02d79115d8.mp4' ),
 );
 $wu_work = array();
 foreach ( $wu_pf as $wu_w ) {
@@ -161,11 +145,6 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<source media="(max-width: 767px)" srcset="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-m.webp' ); ?>">
 				<img src="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-1400.webp' ); ?>" srcset="<?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-800.webp' ); ?> 800w, <?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-1400.webp' ); ?> 1400w, <?php echo esc_url( WISEUP_URL . 'assets/landing/img/vp-hero-gear-2172.webp' ); ?> 2172w" sizes="100vw" width="2172" height="724" alt="" fetchpriority="high" decoding="async">
 			</picture>
-		</div>
-		<div class="vp-vf" aria-hidden="true">
-			<i class="vp-vf__c vp-vf__c--tl"></i><i class="vp-vf__c vp-vf__c--tr"></i><i class="vp-vf__c vp-vf__c--bl"></i><i class="vp-vf__c vp-vf__c--br"></i>
-			<span class="vp-vf__rec"><b></b>REC</span><span class="vp-vf__tc" data-vp-tc>00:00:00:00</span>
-			<i class="vp-vf__x"></i>
 		</div>
 		<div class="wrap ev-hero__grid">
 			<div class="ev-hero__copy">
@@ -315,10 +294,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_eyebrow( 'Portfolio' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Through', 'Our Lens' ); // phpcs:ignore ?></h2>
 				</div>
-				<div class="ev-intro"><p>A selection of films from the WiseUp Studio portfolio. Choose a category to browse; each film plays right here.</p></div>
-			</div>
-			<div class="vp-filter" role="group" aria-label="Filter the portfolio">
-				<?php foreach ( $wu_cats as $wu_i => $c ) : ?><button type="button" data-vp-f="<?php echo esc_attr( 0 === $wu_i ? '*' : $c ); ?>" aria-pressed="<?php echo 0 === $wu_i ? 'true' : 'false'; ?>"><?php echo esc_html( $c ); ?></button><?php endforeach; ?>
+				<div class="ev-intro"><p>A selection of films from the WiseUp Studio portfolio. Each one plays right here.</p></div>
 			</div>
 			<ul class="vp-grid" data-vp-grid>
 				<?php foreach ( $wu_work as $w ) : ?><li data-cat="<?php echo esc_attr( $w[0] ); ?>"><?php echo $w[1]; // phpcs:ignore ?></li><?php endforeach; ?>
@@ -371,8 +347,6 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 	// hero showreel: muted loop behind the copy, loaded after the page, paused off screen
 	var reel = document.querySelector('[data-vp-reel]');
-		var tc = document.querySelector('[data-vp-tc]');
-		if (tc && !rm) { var t0 = performance.now(), p2 = function (n) { return (n < 10 ? '0' : '') + n; }; (function tick() { var ms = performance.now() - t0, s2 = Math.floor(ms / 1000); tc.textContent = '00:' + p2(Math.floor(s2 / 60) % 60) + ':' + p2(s2 % 60) + ':' + p2(Math.floor((ms % 1000) / 40)); if (document.visibilityState !== 'hidden') requestAnimationFrame(tick); else document.addEventListener('visibilitychange', function v() { document.removeEventListener('visibilitychange', v); requestAnimationFrame(tick); }); })(); }
 	if (reel && !rm && !(navigator.connection && navigator.connection.saveData)) {
 		addEventListener('load', function () {
 			reel.src = reel.getAttribute('data-vp-reel');
@@ -380,6 +354,8 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			new IntersectionObserver(function (en) { if (en[0].isIntersecting) { var p = reel.play(); if (p && p.catch) p.catch(function () {}); } else reel.pause(); }).observe(reel);
 		});
 	}
+	// chapter figures fill in as they scroll into view
+	if ('IntersectionObserver' in window) { var hio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); hio.unobserve(e.target); } }); }, { rootMargin: '0px 0px -20% 0px' }); document.querySelectorAll('.wu-vp .vp-ch__hd').forEach(function (h) { hio.observe(h); }); } else document.querySelectorAll('.wu-vp .vp-ch__hd').forEach(function (h) { h.classList.add('is-in'); });
 	// one viewer for films and photographs
 	var lb = document.querySelector('[data-vp-lb]'), box = lb.querySelector('.vp-lb__in'), last;
 	function close() { box.innerHTML = ''; if (lb.open) lb.close(); document.documentElement.classList.remove('vp-lb-open'); if (last) last.focus(); }
