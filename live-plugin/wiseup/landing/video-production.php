@@ -54,10 +54,10 @@ $wu_zoom     = '<span class="vp-play vp-play--zoom" aria-hidden="true"><svg widt
 // Films and frames from the WiseUp portfolio: key => [ poster path, video path (empty = photo), title, label, shape ].
 $wu_up = 'https://wiseup.in/wp-content/uploads/';
 $wu_m  = array(
-	'eallisto'  => array( 'video-thumbs/28e20c49933785539d7bbec1c6196b51.jpg', '2026/08/Eallisto-brand-film.mp4', 'Eallisto Energies', 'Brand film', 'w' ),
+	'eallisto'  => array( 'video-thumbs/28e20c49933785539d7bbec1c6196b51.jpg', '2026/08/Eallisto-brand-film.mp4', 'Eallisto Energies', 'Brand film', 'w', WISEUP_URL . 'assets/landing/img/vp-post-eallisto.webp' ),
 	'eallisto2' => array( 'video-thumbs/7e7eab07883d5ae3449885d5611dbc40.jpg', '2026/08/Eallisto-coperate.mp4', 'Eallisto Energies', 'Corporate film', 'w' ),
-	'codeace'   => array( 'video-thumbs/fba3c7ac113ee1ff920b5107f601924a.jpg', 'video-web/39f4181908a50e58140a856b6c1cc095.mp4', 'CodeAce', 'Corporate film', 'w' ),
-	'sathya1'   => array( 'video-thumbs/7459b0bedb4113009e68082254dc346a.jpg', 'video-web/967f61550e8b7d9cea0a6a0be66c0a45.mp4', 'Sathya', 'Commercial film', 'w' ),
+	'codeace'   => array( 'video-thumbs/fba3c7ac113ee1ff920b5107f601924a.jpg', 'video-web/39f4181908a50e58140a856b6c1cc095.mp4', 'CodeAce', 'Corporate film', 'w', WISEUP_URL . 'assets/landing/img/vp-post-codeace.webp' ),
+	'sathya1'   => array( 'video-thumbs/7459b0bedb4113009e68082254dc346a.jpg', 'video-web/967f61550e8b7d9cea0a6a0be66c0a45.mp4', 'Sathya', 'Commercial film', 'w', WISEUP_URL . 'assets/landing/img/vp-post-sathya.webp' ),
 	'sathya2'   => array( 'video-thumbs/672cd6656411fb18093001bb81566758.jpg', 'video-web/43b6a9684fdbdb8806335bc3a83b9e35.mp4', 'Sathya', 'Commercial film', 'w' ),
 	'sathya3'   => array( 'video-thumbs/cc4cddadd834a2d5970c9d31d9a7897c.jpg', 'video-web/907fdc086de795fe276a478d493d8190.mp4', 'Sathya', 'Commercial film', 'w' ),
 	'sathya4'   => array( 'video-thumbs/69732f7f6205864a7f1daa7afb50ab4c.jpg', 'video-web/5f26cf2e1f18c94e10c5dbc73454ac29.mp4', 'Sathya', 'Commercial film', 'w' ),
@@ -86,8 +86,9 @@ $wu_ph = array(
 // A film tile (opens the player) and a photo tile (opens the viewer).
 $wu_vt = function ( $k, $cls = '' ) use ( $wu_m, $wu_up, $wu_play ) {
 	$v = $wu_m[ $k ];
-	return '<button type="button" class="vp-t vp-t--' . $v[4] . ( $cls ? ' ' . $cls : '' ) . '" data-vp-v="' . esc_url( $wu_up . $v[1] ) . '" data-vp-p="' . esc_url( $wu_up . $v[0] ) . '" aria-label="' . esc_attr( 'Play: ' . $v[2] . ', ' . strtolower( $v[3] ) ) . '">'
-		. '<img src="' . esc_url( $wu_up . $v[0] ) . '" alt="' . esc_attr( $v[2] . ' ' . strtolower( $v[3] ) . ' by WiseUp Studio' ) . '" loading="lazy" decoding="async">' . $wu_play
+	$wu_po = isset( $v[5] ) ? $v[5] : $wu_up . $v[0]; // a clean poster frame (no burnt-in title) when one exists
+	return '<button type="button" class="vp-t vp-t--' . $v[4] . ( $cls ? ' ' . $cls : '' ) . '" data-vp-v="' . esc_url( $wu_up . $v[1] ) . '" data-vp-p="' . esc_url( $wu_po ) . '" aria-label="' . esc_attr( 'Play: ' . $v[2] . ', ' . strtolower( $v[3] ) ) . '">'
+		. '<img src="' . esc_url( $wu_po ) . '" alt="' . esc_attr( $v[2] . ' ' . strtolower( $v[3] ) . ' by WiseUp Studio' ) . '" loading="lazy" decoding="async">' . $wu_play
 		. '<span class="vp-t__cap"><b>' . esc_html( $v[2] ) . '</b><small>' . esc_html( $v[3] ) . '</small></span></button>';
 };
 $wu_pt = function ( $k, $cls = '' ) use ( $wu_ph, $wu_zoom ) {
@@ -148,7 +149,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 		</div>
 		<div class="wrap ev-hero__grid">
 			<div class="ev-hero__copy">
-				<h1 class="eyebrow dm-hero__pill"><span class="eyebrow__dot" aria-hidden="true"></span>WiseUp Studio: Video Production &amp; Photography</h1>
+				<h1 class="eyebrow dm-hero__pill"><span class="eyebrow__dot" aria-hidden="true"></span>Video Production &amp; Photography</h1>
 				<h2 class="ev-hero__h"><span class="sh__a">Every Frame Tells a Story.</span> <span class="sh__b">Make Yours Unforgettable.</span></h2>
 				<p class="ev-hero__p">WiseUp Studio is the video production company and photography studio behind WiseUp's campaigns. From commercial films and product shoots to corporate videos and brand photography, we plan, shoot and edit visual content that gives businesses something worth watching. Every project starts with an idea, and every frame is built to carry it.</p>
 				<div class="ev-btns">
@@ -172,7 +173,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 ) ); ?>
 
 	<!-- 2. Ideas take shape behind the lens -->
-	<section class="sec ev-sec vp-s vp-s--lens" id="vp-lens">
+	<section class="sec ev-sec vp-s vp-bg vp-s--lens" id="vp-lens" style="--vp-bg:url('<?php echo esc_url( WISEUP_URL . 'assets/studio/explainer-training.webp' ); ?>')">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -207,7 +208,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 3. Made to move audiences -->
-	<section class="sec ev-sec vp-s vp-s--screen" id="vp-ads">
+	<section class="sec ev-sec vp-s vp-bg vp-s--screen" id="vp-ads" style="--vp-bg:url('<?php echo esc_url( WISEUP_URL . 'assets/studio/tvc.webp' ); ?>')">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -237,7 +238,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 4. Products deserve the spotlight -->
-	<section class="sec ev-sec vp-s vp-s--studio" id="vp-products">
+	<section class="sec ev-sec vp-s vp-bg vp-s--studio" id="vp-products" style="--vp-bg:url('<?php echo esc_url( WISEUP_URL . 'assets/studio/product-shoots.webp' ); ?>')">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -260,7 +261,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 5. Capturing people, places and moments -->
-	<section class="sec ev-sec vp-s vp-s--people" id="vp-people">
+	<section class="sec ev-sec vp-s vp-bg vp-s--people" id="vp-people" style="--vp-bg:url('<?php echo esc_url( WISEUP_URL . 'assets/studio/event-coverage.webp' ); ?>')">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -287,7 +288,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	</section>
 
 	<!-- 6. Through our lens (portfolio with filters) -->
-	<section class="sec ev-sec vp-s vp-s--reel" id="vp-work">
+	<section class="sec ev-sec vp-s vp-bg vp-s--reel" id="vp-work" style="--vp-bg:url('<?php echo esc_url( WISEUP_URL . 'assets/studio/corporate.webp' ); ?>')">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
@@ -345,6 +346,54 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 <script>
 (function () {
 	var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	/* hover preview: on a mouse, hovering a film tile plays that film silently inside the tile; leaving pauses it */
+	(function () {
+		if (rm || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+		[].slice.call(document.querySelectorAll('.vp-t[data-vp-v]')).forEach(function (t) {
+			var v = null, timer = 0;
+			t.addEventListener('pointerenter', function () {
+				clearTimeout(timer);
+				timer = setTimeout(function () {
+					if (!v) {
+						v = document.createElement('video');
+						v.className = 'vp-t__hv'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+						v.setAttribute('aria-hidden', 'true'); v.src = t.getAttribute('data-vp-v');
+						v.addEventListener('playing', function () { t.classList.add('is-hv'); });
+						t.insertBefore(v, t.firstChild.nextSibling);
+					}
+					var p = v.play(); if (p && p.catch) p.catch(function () {});
+				}, 120);
+			});
+			t.addEventListener('pointerleave', function () {
+				clearTimeout(timer);
+				t.classList.remove('is-hv');
+				if (v) v.pause();
+			});
+		});
+	})();
+	/* parallax on the full-bleed section photos: the photo layer moves at about a third of the scroll speed */
+	(function () {
+		if (rm) return;
+		var bgs = [].slice.call(document.querySelectorAll('section.vp-bg')), on = [], ticking = false;
+		if (!bgs.length) return;
+		function run() {
+			ticking = false;
+			var vh = innerHeight;
+			on.forEach(function (el) {
+				var r = el.getBoundingClientRect();
+				var p = (r.top + r.height / 2 - vh / 2) / (vh + r.height); /* -0.5 .. 0.5 while on screen */
+				var y = p * -0.16 * (vh + r.height), m = r.height * 0.16; y = Math.max(-m, Math.min(m, y)); el.style.setProperty('--vp-py', y.toFixed(1) + 'px');
+			});
+		}
+		function kick() { if (!ticking) { ticking = true; requestAnimationFrame(run); } }
+		var io = new IntersectionObserver(function (es) {
+			es.forEach(function (e) { var i = on.indexOf(e.target); if (e.isIntersecting && i < 0) on.push(e.target); if (!e.isIntersecting && i > -1) on.splice(i, 1); });
+			kick();
+		}, { rootMargin: '20% 0px' });
+		bgs.forEach(function (el) { el.classList.add('is-px'); io.observe(el); });
+		addEventListener('scroll', kick, { passive: true });
+		addEventListener('resize', kick);
+	})();
 	// hero showreel: muted loop behind the copy, loaded after the page, paused off screen
 	var reel = document.querySelector('[data-vp-reel]');
 	if (reel && !rm && !(navigator.connection && navigator.connection.saveData)) {

@@ -86,8 +86,8 @@
 		cards.forEach(function (c) { g.fromTo(c, { backgroundPosition: '50% 40%' }, { backgroundPosition: '50% 60%', ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } }); });
 	}
 
-	// magnetic buttons (mouse only)
-	if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+	// magnetic buttons: off (owner 2026-12-03)
+	if (false && matchMedia('(hover: hover) and (pointer: fine)').matches) {
 		$('.b').forEach(function (b) {
 			var x = g.quickTo(b, 'x', { duration: 0.5, ease: 'power3' }), y = g.quickTo(b, 'y', { duration: 0.5, ease: 'power3' });
 			b.addEventListener('pointermove', function (e) { var r = b.getBoundingClientRect(); x((e.clientX - r.left - r.width / 2) * 0.25); y((e.clientY - r.top - r.height / 2) * 0.35); });

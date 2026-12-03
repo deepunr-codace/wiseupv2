@@ -529,3 +529,270 @@ html body .wu-vp .vp-s--studio .vp-pts li::before { background: #5e7414 !importa
 @media (max-width: 599px) { html body .wu-vp .vp-pts li { white-space: normal; font-size: 13px !important; } }
 html body .wu-vp .vp-pts li + li::before { content: "" !important; display: block !important; position: static !important; width: 6px !important; height: 6px !important; margin: 0 !important; border-radius: 50%; background: var(--lime, #beda52) !important; box-shadow: 0 0 0 3px rgba(190, 218, 82, .15); }
 html body .wu-vp .vp-s--studio .vp-pts li + li::before { background: #5e7414 !important; box-shadow: 0 0 0 3px rgba(94, 116, 20, .14); }
+
+/* Full-bleed background photos (studio page images), 2026-12-03.
+   The photo sits behind the whole section, darkened and faded at its top and bottom into the section ground,
+   so the content keeps its contrast. Light Products section: the photo under a pale wash. */
+html body .wu-vp section.vp-bg { position: relative; isolation: isolate; overflow: clip; }
+html body .wu-vp section.vp-bg::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--vp-bg) center / cover no-repeat; opacity: .5; filter: saturate(.85); }
+html body .wu-vp section.vp-bg::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .5) 22%, rgba(0, 0, 0, .58) 78%, #000 100%); }
+html body .wu-vp section.vp-bg.vp-s--screen { background: #000 !important; }
+html body .wu-vp section.vp-bg.vp-s--screen::before { opacity: .6; }
+html body .wu-vp section.vp-bg.vp-s--studio::before { opacity: .5; filter: grayscale(1) contrast(.9); }
+html body .wu-vp section.vp-bg.vp-s--studio::after { background: linear-gradient(180deg, #f1efe9 0%, rgba(241, 239, 233, .72) 24%, rgba(241, 239, 233, .78) 76%, #f1efe9 100%); }
+@media (max-width: 767px) { html body .wu-vp section.vp-bg::before { opacity: .34; } html body .wu-vp section.vp-bg.vp-s--studio::before { opacity: .38; } }
+/* Parallax: the photo layer is taller than the section and is moved by the page script (--vp-py) */
+html body .wu-vp section.vp-bg.is-px::before { inset: -18% 0; transform: translate3d(0, var(--vp-py, 0px), 0); will-change: transform; }
+
+/* ===== UX pass (2026-12-03, owner: "ellam fix cheyyu") ===== */
+/* 1. Play button moves to the tile's bottom-right corner so it never covers a poster's title or a face */
+html body .wu-vp .vp-t .vp-play { top: auto; left: auto; right: 16px; bottom: 16px; margin: 0; width: 48px; height: 48px; }
+html body .wu-vp .vp-pan__md > .vp-t:first-child .vp-play { width: 60px; height: 60px; margin: 0; right: 20px; bottom: 20px; }
+@media (max-width: 767px) { html body .wu-vp .vp-t .vp-play { width: 40px; height: 40px; right: 12px; bottom: 12px; } }
+/* 9. one resting look for every play button; lime only on hover / focus */
+html body .wu-vp .vp-t .vp-play { background: rgba(0, 0, 0, .45); border-color: rgba(255, 255, 255, .5); color: #fff; }
+/* 3. film strip: no sprocket band, just the films on an even row */
+html body .wu-vp .vp-film { padding: 0 !important; background: none !important; border-radius: 0; gap: var(--vp-gap) !important; }
+html body .wu-vp .vp-film::before, html body .wu-vp .vp-film::after { content: none !important; display: none !important; }
+html body .wu-vp .vp-film .vp-t { border-radius: 14px; }
+/* 4. background photo: darker and softly blurred where the text sits (left to right gradient on top of the edge fades) */
+html body .wu-vp section.vp-bg:not(.vp-s--studio)::after { background: linear-gradient(90deg, rgba(0, 0, 0, .55) 0%, rgba(0, 0, 0, .35) 45%, rgba(0, 0, 0, .6) 100%), linear-gradient(180deg, #000 0%, rgba(0, 0, 0, .55) 20%, rgba(0, 0, 0, .65) 80%, #000 100%); }
+html body .wu-vp section.vp-bg::before { filter: saturate(.85) blur(3px); }
+html body .wu-vp section.vp-bg.vp-s--studio::before { filter: grayscale(1) contrast(.9) blur(3px); }
+/* 6. chapter headings clearly smaller than the section headings */
+html body .wu-vp .ev-sec h3.vp-h3, html body .wu-vp .vp-h3 { font-size: clamp(24px, 2vw, 32px) !important; line-height: 1.12; letter-spacing: -.03em; }
+/* 7. no first-line highlight (the line break moved with the width); one calm colour for the whole paragraph */
+html body .wu-vp .vp-ch__bd > p::first-line, html body .wu-vp .vp-pan__tx > p::first-line, html body .wu-vp .vp-duo__col > p::first-line { color: inherit; }
+html body .wu-vp .vp-ch__bd > p, html body .wu-vp .vp-pan__tx > p, html body .wu-vp .vp-duo__col > p { color: rgba(255, 255, 255, .8) !important; }
+html body .wu-vp .vp-s--studio .vp-ch__bd > p::first-line { color: inherit; }
+html body .wu-vp .vp-s--studio .vp-ch__bd > p { color: #4a4740 !important; }
+/* 8. pills: an even grid looked like form fields, so they stay as wrapping chips, but in a narrower column so the rows read as a short list */
+html body .wu-vp .vp-ch__bd .vp-pts, html body .wu-vp .vp-duo__col .vp-pts { max-width: 640px; }
+/* 10. spacing: more room between the section head and its first chapter than inside a chapter */
+html body .wu-vp .ev-head { margin-bottom: clamp(56px, 6vw, 96px) !important; }
+html body .wu-vp .vp-ch__tx { margin-top: clamp(28px, 2.6vw, 40px); }
+/* Hover preview video inside film tiles (2026-12-03): sits over the poster, under the caption and play button */
+html body .wu-vp .vp-t__hv { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .45s ease; pointer-events: none; }
+html body .wu-vp .vp-t.is-hv .vp-t__hv { opacity: 1; }
+html body .wu-vp .vp-t .vp-t__cap { z-index: 2; }
+
+/* ===== Chapter text, type and spacing pass (2026-12-03, owner: "fix it" after the UX critique) =====
+   One 8px spacing scale, body text at the site's 17px with a ~64ch measure, the heading twice the body size,
+   no decorative underline (the pill dots are the only lime accent), quieter pills. */
+html body .wu-vp .vp-ch__tx { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: 32px clamp(32px, 5vw, 96px); }
+html body .wu-vp .vp-ch__hd { gap: 0 !important; }
+html body .wu-vp .vp-ch__hd .vp-h3::after { content: none !important; display: none !important; }
+html body .wu-vp .ev-sec h3.vp-h3, html body .wu-vp .vp-h3 { font-size: clamp(26px, 2.4vw, 34px) !important; line-height: 1.15 !important; font-weight: 500; letter-spacing: -.03em; margin: 0 !important; }
+/* the heading's cap line meets the paragraph's first line (offset = half the paragraph's leading) */
+html body .wu-vp .vp-ch__tx > .vp-ch__hd, html body .wu-vp .vp-ch__tx .vp-ch__hd { padding-top: 2px !important; }
+html body .wu-vp .vp-ch__bd { max-width: 64ch; }
+html body .wu-vp .vp-ch__bd > p, html body .wu-vp .vp-duo__col > p { font-size: 17px !important; line-height: 1.7 !important; max-width: 64ch; margin: 0; }
+html body .wu-vp .vp-ch__bd .vp-pts, html body .wu-vp .vp-duo__col .vp-pts { max-width: none; margin-top: 24px !important; gap: 8px !important; }
+html body .wu-vp .vp-pts li { font-weight: 500 !important; font-size: 13.5px !important; color: rgba(255, 255, 255, .72) !important; padding: 8px 14px 8px 12px !important; gap: 8px; }
+html body .wu-vp .vp-s--studio .vp-pts li { color: #4a4740 !important; }
+html body .wu-vp .vp-ch + .vp-ch { margin-top: 96px; }
+@media (max-width: 1023px) { html body .wu-vp .vp-ch__tx { grid-template-columns: minmax(0, 1fr); gap: 16px; } html body .wu-vp .vp-ch + .vp-ch { margin-top: 72px; } }
+
+/* ===== Art direction pass (2026-12-03, owner: "fix" after the artist critique) ===== */
+/* 1. a lead film: the first film is large on the left, the other two stack beside it */
+@media (min-width: 900px) {
+	html body .wu-vp .vp-film { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+	html body .wu-vp .vp-film > .vp-t:first-child { grid-row: 1 / span 2; aspect-ratio: auto; height: 100%; }
+	html body .wu-vp .vp-film > .vp-t:not(:first-child) { aspect-ratio: 16 / 10; }
+	html body .wu-vp .vp-film > .vp-t:first-child .vp-t__cap b { font-size: clamp(18px, 1.5vw, 24px); }
+	html body .wu-vp .vp-film > .vp-t:first-child .vp-play { width: 60px; height: 60px; right: 22px; bottom: 22px; }
+}
+/* 2-3. the chapter text uses the section head's own columns, so the intro and the body paragraph start on one line */
+@media (min-width: 900px) {
+	html body .wu-vp .vp-ch__tx { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) !important; column-gap: var(--gutter, clamp(32px, 5vw, 96px)) !important; }
+}
+/* 4-5. background photos read as photos: no blur, a little clearer, and in black and white so they sit with the B&W film row */
+html body .wu-vp section.vp-bg::before { filter: grayscale(1) contrast(1.05) !important; opacity: .55; }
+html body .wu-vp section.vp-bg.vp-s--screen::before { opacity: .6; }
+html body .wu-vp section.vp-bg.vp-s--studio::before { filter: grayscale(1) contrast(.9) !important; opacity: .45; }
+@media (max-width: 767px) { html body .wu-vp section.vp-bg::before { opacity: .38; } }
+/* 8. tone steps: heading white, body 82%, section intro 64%, pills 60% */
+html body .wu-vp .vp-ch__bd > p, html body .wu-vp .vp-duo__col > p { color: rgba(255, 255, 255, .82) !important; }
+html body .wu-vp .vp-s:not(.vp-s--studio) .ev-intro p { color: rgba(255, 255, 255, .64) !important; }
+html body .wu-vp .vp-s:not(.vp-s--studio) .vp-pts li { color: rgba(255, 255, 255, .6) !important; }
+/* 9-10. tighter break under the section head; less dead space between chapters */
+html body .wu-vp .ev-head { margin-bottom: clamp(48px, 4.5vw, 72px) !important; }
+html body .wu-vp .vp-ch + .vp-ch { margin-top: 80px; }
+/* phones: the two small films keep their play button out of the caption (top-right, smaller) */
+@media (max-width: 899px) { html body .wu-vp .vp-film > .vp-t:not(:first-child) .vp-play { width: 32px; height: 32px; top: 10px; right: 10px; bottom: auto; } html body .wu-vp .vp-film > .vp-t:not(:first-child) .vp-play svg { width: 14px; height: 14px; } }
+/* lead film smaller (owner: "looks very big"): fixed row heights, a less dominant lead column */
+@media (min-width: 900px) {
+	html body .wu-vp .vp-film { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: repeat(2, clamp(150px, 12vw, 230px)); }
+	html body .wu-vp .vp-film > .vp-t:not(:first-child) { aspect-ratio: auto; height: 100%; }
+}
+
+/* ===== Chapter text, plan 1 (2026-12-03): heading + services list on the left, paragraph on the right =====
+   The body wrapper is dissolved (display: contents) so the paragraph and the list become grid items of the chapter text.
+   Services are a plain vertical list with hairlines and a small lime dot, no pills. Not used in the Corporate / Event duo. */
+@media (min-width: 900px) {
+	html body .wu-vp .vp-ch > .vp-ch__tx { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr) !important; grid-template-areas: "hd p" "ul p"; grid-template-rows: auto 1fr; row-gap: 32px !important; }
+	html body .wu-vp .vp-ch > .vp-ch__tx > .vp-ch__hd { grid-area: hd; }
+	html body .wu-vp .vp-ch > .vp-ch__tx > .vp-ch__bd { display: contents; }
+	html body .wu-vp .vp-ch > .vp-ch__tx .vp-ch__bd > p { grid-area: p; align-self: start; }
+	html body .wu-vp .vp-ch > .vp-ch__tx .vp-ch__bd > .vp-pts { grid-area: ul; align-self: start; margin-top: 0 !important; }
+}
+html body .wu-vp .vp-ch > .vp-ch__tx .vp-ch__bd > p { font-size: clamp(17px, 1.3vw, 19.5px) !important; line-height: 1.65 !important; }
+html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 0 !important; max-width: 420px !important; border-top: 1px solid rgba(255, 255, 255, .12) !important; }
+html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts li { display: flex !important; align-items: center; gap: 14px; padding: 14px 0 !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 0 !important; background: none !important; font-size: 15px !important; font-weight: 500 !important; color: rgba(255, 255, 255, .78) !important; white-space: normal; transition: color .25s, padding-left .35s cubic-bezier(.2, .8, .2, 1); }
+html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts li::before { flex: none; width: 6px !important; height: 6px !important; box-shadow: none !important; }
+html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts li:hover { color: #fff !important; padding-left: 6px !important; border-color: rgba(255, 255, 255, .12) !important; }
+/* white Products section */
+html body .wu-vp .vp-s--studio .vp-ch > .vp-ch__tx .vp-pts { border-top-color: rgba(0, 0, 0, .14) !important; }
+html body .wu-vp .vp-s--studio .vp-ch > .vp-ch__tx .vp-pts li { border-bottom-color: rgba(0, 0, 0, .14) !important; color: #3a3833 !important; }
+html body .wu-vp .vp-s--studio .vp-ch > .vp-ch__tx .vp-pts li:hover { color: #111 !important; }
+@media (max-width: 899px) { html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts { max-width: none !important; margin-top: 24px !important; } }
+
+/* One description size across the page (2026-12-03, owner: "same font size for all descriptions") */
+html body .wu-vp main p:not(.eyebrow):not(#_):not(#__),
+html body .wu-vp .ev-sec p:not(.eyebrow):not(#_):not(#__),
+html body .wu-vp .vp-hero p:not(.eyebrow):not(#_):not(#__) { font-size: 17px !important; line-height: 1.7 !important; }
+
+/* Match the other service pages (2026-12-03): descriptions 16px (15.5px phones), hero heading ~60px */
+html body .wu-vp main p:not(.eyebrow):not(#_):not(#__),
+html body .wu-vp .ev-sec p:not(.eyebrow):not(#_):not(#__),
+html body .wu-vp .vp-hero p:not(.eyebrow):not(#_):not(#__) { font-size: 16px !important; line-height: 1.7 !important; }
+@media (max-width: 767px) {
+	html body .wu-vp main p:not(.eyebrow):not(#_):not(#__),
+	html body .wu-vp .ev-sec p:not(.eyebrow):not(#_):not(#__),
+	html body .wu-vp .vp-hero p:not(.eyebrow):not(#_):not(#__) { font-size: 15.5px !important; }
+}
+@media (min-width: 768px) { html body .wu-vp .vp-hero .ev-hero__h:not(#_):not(#__) { font-size: min(3.75rem, 4.8vw) !important; } }
+/* list text = paragraph text size (owner: "same font size ano") */
+html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts li:not(#_):not(#__) { font-size: 16px !important; }
+@media (max-width: 767px) { html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts li:not(#_):not(#__) { font-size: 15.5px !important; } }
+
+/* ===== Phone pass (2026-12-03) ===== */
+@media (max-width: 767px) {
+	/* header edges line up with the page's 20px gutter */
+	body:has(.wu-vp) .hd { width: calc(100% - 40px) !important; padding-inline: 0 !important; }
+	/* hero: first sentence stays on one line, same size; the second wraps by sense */
+	html body .wu-vp .vp-hero .ev-hero__h:not(#_):not(#__) { letter-spacing: -.045em !important; line-height: 1.12 !important; }
+	html body .wu-vp .vp-hero .ev-hero__h .sh__a, html body .wu-vp .vp-hero .ev-hero__h .sh__b { display: block; text-wrap: balance; }
+	/* both hero buttons in one row */
+	html body .wu-vp .vp-hero .ev-btns { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px !important; width: 100%; margin-top: 24px !important; }
+	html body .wu-vp .vp-hero .ev-btns > * { width: 100% !important; justify-content: center !important; margin: 0 !important; min-height: 52px; padding-inline: 8px !important; }
+	html body .wu-vp .vp-hero .ev-btns .b__label { font-size: 13.5px !important; white-space: nowrap; }
+	html body .wu-vp .vp-hero .ev-btns .b__ico { display: none !important; }
+	html body .wu-vp .vp-hero p:not(.eyebrow):not(#_):not(#__) { margin-top: 18px !important; }
+	/* one spacing rhythm: heading > text 16px, head > content 32px, chapter > chapter 48px */
+	html body .wu-vp .ev-head { row-gap: 16px !important; margin-bottom: 32px !important; }
+	html body .wu-vp .ev-head .sh, html body .wu-vp .ev-head .ev-intro { margin: 0 !important; padding: 0 !important; }
+	html body .wu-vp .ev-head .eyebrow { margin-bottom: 16px !important; }
+	html body .wu-vp .vp-ch + .vp-ch { margin-top: 48px !important; padding-top: 48px !important; }
+	html body .wu-vp .vp-ch__tx { margin-top: 24px !important; gap: 14px !important; padding-top: 0 !important; border-top: 0 !important; }
+	html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts { margin-top: 8px !important; }
+	/* even photo grids: no stagger */
+	html body .wu-vp .vp-s--people .vp-duo__md { padding-bottom: 0 !important; }
+	html body .wu-vp .vp-s--people .vp-duo__md .vp-t:nth-child(2) { transform: none !important; }
+	html body .wu-vp .vp-s--people .vp-duo { row-gap: 48px !important; }
+	html body .wu-vp .vp-s--people .vp-duo__col { display: block !important; }
+	html body .wu-vp .vp-s--people .vp-ch__hd { margin-top: 24px; }
+	html body .wu-vp .vp-ch__md--prod { grid-template-columns: 1fr 1fr !important; align-items: stretch !important; }
+	html body .wu-vp .vp-ch__md--prod .vp-t { height: auto !important; aspect-ratio: 4 / 5 !important; margin: 0 !important; transform: none !important; }
+	html body .wu-vp .vp-ch__md--prod .vp-t:first-of-type { grid-column: 1 / -1; aspect-ratio: 4 / 3 !important; }
+	html body .wu-vp .vp-360 { display: none !important; }
+	/* corporate / event: same list as the other chapters */
+	html body .wu-vp .vp-duo__col .vp-pts { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 0 !important; margin-top: 20px !important; border-top: 1px solid rgba(255, 255, 255, .12) !important; }
+	html body .wu-vp .vp-duo__col .vp-pts li:not(#_):not(#__) { padding: 13px 0 !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 0 !important; background: none !important; font-size: 15.5px !important; gap: 14px; white-space: normal; }
+	/* portfolio: play button top-right so it never covers a caption */
+	html body .wu-vp #vp-work .vp-t .vp-play { top: 10px !important; right: 10px !important; bottom: auto !important; width: 34px !important; height: 34px !important; }
+	/* closing box: smaller address text, no squeezed arrow */
+	html body .wu-vp #enquire .ev-ct__t { font-size: 15px !important; line-height: 1.5 !important; white-space: normal !important; }
+	html body .wu-vp #enquire .ev-ct:last-child .ev-ct__go { display: none !important; }
+}
+/* phones: every section and chapter heading one size (owner: "headings okke same font size") */
+@media (max-width: 767px) {
+	html body .wu-vp .sh__h:not(#_):not(#__), html body .wu-vp .ev-sec h3.vp-h3:not(#_):not(#__), html body .wu-vp .vp-h3:not(#_):not(#__), html body .wu-vp #enquire .sh__h:not(#_):not(#__) { font-size: 24px !important; line-height: 1.18 !important; letter-spacing: -.03em !important; font-weight: 500 !important; }
+	html body .wu-vp .sh__h .sh__a, html body .wu-vp .sh__h .sh__b { font-size: inherit !important; }
+}
+@media (max-width: 767px) {
+	/* heading to intro: 16px */
+	html body .wu-vp .ev-head .sh:not(#_):not(#__) { margin: 0 !important; }
+	/* Commercials tab list = same list style as the chapters */
+	html body .wu-vp .vp-pan__tx .vp-pts { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 0 !important; margin-top: 20px !important; border-top: 1px solid rgba(255, 255, 255, .12) !important; }
+	html body .wu-vp .vp-pan__tx .vp-pts li:not(#_):not(#__) { padding: 13px 0 !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .12) !important; border-radius: 0 !important; background: none !important; font-size: 15.5px !important; gap: 14px; white-space: normal; }
+	/* Other services head on the same 20px edge */
+	body:has(.wu-vp) .wu-os .wu-os__head:not(#_):not(#__) { flex-direction: column !important; align-items: flex-start !important; padding-inline: 0 !important; }
+}
+
+/* ===== Phone spacing scale (2026-12-03): 16 / 24 / 32, 64 between blocks ===== */
+@media (max-width: 767px) {
+	/* hero */
+	html body .wu-vp .vp-hero .dm-hero__pill:not(#_):not(#__) { margin: 0 0 24px !important; }
+	html body .wu-vp .vp-hero .ev-hero__h:not(#_):not(#__) { margin: 0 !important; }
+	html body .wu-vp .vp-hero p.ev-hero__p:not(#_):not(#__):not(#___) { margin: 24px 0 0 !important; }
+	html body .wu-vp .vp-hero .ev-btns:not(#_):not(#__) { margin-top: 32px !important; }
+	html body .wu-vp section.vp-hero:not(#_):not(#__) { padding-bottom: 32px !important; }
+	/* sections */
+	html body .wu-vp section.ev-sec:not(#_):not(#__) { padding-block: 32px !important; }
+	html body .wu-vp .ev-head .sh:not(#_):not(#__) { gap: 16px !important; }
+	html body .wu-vp .ev-head .eyebrow:not(#_):not(#__) { margin: 0 !important; }
+	html body .wu-vp .ev-head:not(#_):not(#__) { row-gap: 16px !important; margin-bottom: 32px !important; }
+	/* chapters */
+	html body .wu-vp .vp-ch + .vp-ch:not(#_):not(#__) { margin-top: 32px !important; padding-top: 32px !important; }
+	html body .wu-vp .vp-ch__tx:not(#_):not(#__) { margin-top: 24px !important; gap: 16px !important; }
+	html body .wu-vp .vp-ch > .vp-ch__tx .vp-pts:not(#_):not(#__), html body .wu-vp .vp-duo__col .vp-pts:not(#_):not(#__), html body .wu-vp .vp-pan__tx .vp-pts:not(#_):not(#__) { margin-top: 8px !important; }
+	html body .wu-vp .vp-duo__col > p:not(#_):not(#__) { margin-top: 16px !important; }
+}
+
+/* ===== Day mode: a real light theme (2026-12-03). Hero and the closing box stay dark islands. ===== */
+html[data-svc-theme="light"] body .wu-vp { --vp-line: rgba(0, 0, 0, .12); --vp-ink2: #4a4740; }
+html[data-svc-theme="light"] body .wu-vp section.vp-s.vp-bg { background: #ffffff !important; color: #141414; }
+html[data-svc-theme="light"] body .wu-vp section.vp-s--screen.vp-bg, html[data-svc-theme="light"] body .wu-vp section.vp-s--reel.vp-bg { background: #f4f3ef !important; }
+html[data-svc-theme="light"] body .wu-vp section.vp-s--studio.vp-bg { background: #ece9e2 !important; }
+/* background photos: a very soft grey print on the light ground, fading to the section colour at its edges */
+html[data-svc-theme="light"] body .wu-vp section.vp-bg::before { opacity: .1 !important; filter: grayscale(1) contrast(.9) !important; }
+html[data-svc-theme="light"] body .wu-vp section.vp-bg::after { background: linear-gradient(180deg, #fff 0%, rgba(255, 255, 255, .5) 22%, rgba(255, 255, 255, .55) 78%, #fff 100%) !important; }
+html[data-svc-theme="light"] body .wu-vp section.vp-s--screen.vp-bg::after, html[data-svc-theme="light"] body .wu-vp section.vp-s--reel.vp-bg::after { background: linear-gradient(180deg, #f4f3ef 0%, rgba(244, 243, 239, .5) 22%, rgba(244, 243, 239, .55) 78%, #f4f3ef 100%) !important; }
+html[data-svc-theme="light"] body .wu-vp section.vp-s--studio.vp-bg::after { background: linear-gradient(180deg, #ece9e2 0%, rgba(236, 233, 226, .5) 22%, rgba(236, 233, 226, .55) 78%, #ece9e2 100%) !important; }
+html[data-svc-theme="light"] body .wu-vp section + section.ev-sec { border-top-color: rgba(0, 0, 0, .08) !important; }
+/* text */
+html[data-svc-theme="light"] body .wu-vp .vp-s .sh__h .sh__a, html[data-svc-theme="light"] body .wu-vp .vp-s .vp-h3 { color: #111 !important; -webkit-text-fill-color: #111; }
+html[data-svc-theme="light"] body .wu-vp .vp-s .sh__h .sh__b { color: #8a8780 !important; -webkit-text-fill-color: #8a8780; }
+html[data-svc-theme="light"] body .wu-vp .vp-s:not(.vp-s--slate) .ev-intro p:not(#_):not(#__), html[data-svc-theme="light"] body .wu-vp .vp-s .vp-ch__bd > p:not(#_):not(#__), html[data-svc-theme="light"] body .wu-vp .vp-s .vp-pan__tx > p:not(#_):not(#__), html[data-svc-theme="light"] body .wu-vp .vp-s .vp-duo__col > p:not(#_):not(#__) { color: #4a4740 !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s:not(.vp-s--slate) .eyebrow { background: #111 !important; color: #fff !important; border-color: #111 !important; }
+/* lists and pills */
+html[data-svc-theme="light"] body .wu-vp .vp-s .vp-pts li:not(#_):not(#__) { color: #3a3833 !important; background: rgba(255, 255, 255, .6) !important; border-color: rgba(0, 0, 0, .14) !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s .vp-ch > .vp-ch__tx .vp-pts li:not(#_):not(#__) { background: none !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s .vp-pts { border-top-color: rgba(0, 0, 0, .14) !important; }
+@media (max-width: 767px) { html[data-svc-theme="light"] body .wu-vp .vp-s .vp-duo__col .vp-pts li:not(#_):not(#__), html[data-svc-theme="light"] body .wu-vp .vp-s .vp-pan__tx .vp-pts li:not(#_):not(#__) { background: none !important; } }
+html[data-svc-theme="light"] body .wu-vp .vp-s .vp-pts li::before { background: #5e7414 !important; box-shadow: none !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-ch + .vp-ch { border-top-color: rgba(0, 0, 0, .1) !important; }
+/* commercials tabs */
+html[data-svc-theme="light"] body .wu-vp .vp-s--screen [role="tab"] { color: #8a8780 !important; border-color: rgba(0, 0, 0, .12) !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s--screen [role="tab"][aria-selected="true"] { color: #111 !important; }
+@media (max-width: 1023px) { html[data-svc-theme="light"] body .wu-vp .vp-s--screen [role="tab"][aria-selected="true"] { background: #111 !important; color: #fff !important; } }
+/* portfolio button */
+html[data-svc-theme="light"] body .wu-vp .vp-s--reel .b--night { background: #111 !important; color: #fff !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s--reel .b--night .b__label, html[data-svc-theme="light"] body .wu-vp .vp-s--reel .b--night .b__ico { color: #fff !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s--reel .vp-more { color: #111; }
+/* media tiles keep their white captions over the photos */
+html[data-svc-theme="light"] body .wu-vp .vp-t, html[data-svc-theme="light"] body .wu-vp .vp-t__cap, html[data-svc-theme="light"] body .wu-vp .vp-t__cap b, html[data-svc-theme="light"] body .wu-vp .vp-t__cap small { color: #fff !important; }
+/* closing box is a dark island: keep its heading white */
+html[data-svc-theme="light"] body .wu-vp #enquire .sh__h .sh__a:not(#_):not(#__), html[data-svc-theme="light"] body .wu-vp #enquire h2:not(#_):not(#__) { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+html[data-svc-theme="light"] body .wu-vp #enquire .sh__h .sh__b:not(#_):not(#__) { color: #9a9aa2 !important; -webkit-text-fill-color: #9a9aa2 !important; }
+
+/* phones: smaller pills (owner: "pills valippm kooduthl") */
+@media (max-width: 767px) {
+	html body .wu-vp .eyebrow:not(#_):not(#__):not(#___) { font-size: 11px !important; line-height: 1.4 !important; padding: 6px 12px 6px 11px !important; gap: 7px !important; letter-spacing: .12em !important; min-height: 0 !important; height: auto !important; }
+	html body .wu-vp .eyebrow .eyebrow__dot:not(#_) { width: 6px !important; height: 6px !important; }
+	html body .wu-vp .vp-tabs__nav button:not(#_):not(#__) { font-size: 13px !important; padding: 8px 14px !important; min-height: 36px !important; }
+}
+
+/* phones: the hero photo fades fully into black before the pill (owner: the pill sat on the photo's edge) */
+@media (max-width: 767px) {
+	html body .wu-vp .vp-hbg { overflow: hidden; }
+	html body .wu-vp .vp-hbg::after { background: linear-gradient(180deg, rgba(0, 0, 0, .6) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0) 52%, rgba(0, 0, 0, .75) 80%, #000 98%) !important; }
+	html body .wu-vp .vp-hero .ev-hero__grid:not(#_) { margin-top: 8px !important; }
+}
+/* Products section: no background photo (owner, 2026-12-03) */
+html body .wu-vp section.vp-s--studio.vp-bg::before, html body .wu-vp section.vp-s--studio.vp-bg::after { content: none !important; display: none !important; }
+/* People section: no background photo either (owner, 2026-12-03) */
+html body .wu-vp section.vp-s--people.vp-bg::before, html body .wu-vp section.vp-s--people.vp-bg::after { content: none !important; display: none !important; }
+/* Commercials section: no background photo either (owner, 2026-12-03) */
+html body .wu-vp section.vp-s--screen.vp-bg::before, html body .wu-vp section.vp-s--screen.vp-bg::after { content: none !important; display: none !important; }

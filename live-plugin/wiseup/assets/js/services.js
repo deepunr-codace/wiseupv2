@@ -117,7 +117,7 @@
 	if (heroWrap) gsap.to(heroWrap, { y: -70, ease: 'none', scrollTrigger: { trigger: '.sv-hero', start: 'top top', end: 'bottom top', scrub: true } });
 
 	// ---------- pointer: card tilt + spotlight, magnetic buttons (mouse only) ----------
-	if (finePointer) {
+	if (false && finePointer) { // magnetic buttons off (owner 2026-12-03)
 		// cards have no hover effect of their own (owner request); only the buttons react
 		page.querySelectorAll('.sv-btn, .sv-link').forEach(function (b) {
 			var xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: SOFT }), yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: SOFT });

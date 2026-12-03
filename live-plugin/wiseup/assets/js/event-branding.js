@@ -205,8 +205,8 @@
 		onceIn(pnl, function () { tw.play(); });
 	});
 
-	// ---------- magnetic buttons (mouse only) ----------
-	if (finePointer) {
+	// ---------- magnetic buttons: off (owner 2026-12-03, no movement on hover) ----------
+	if (false && finePointer) {
 		$$('.b, .ev-qnav').forEach(function (b) {
 			var xTo = gsap.quickTo(b, 'x', { duration: 0.5, ease: SOFT }), yTo = gsap.quickTo(b, 'y', { duration: 0.5, ease: SOFT });
 			b.addEventListener('pointermove', function (e) {

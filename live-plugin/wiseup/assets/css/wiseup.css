@@ -3298,3 +3298,6 @@ html body .hd__mega .mega__head:hover .mega__ico, html body .hd__mega .mega__hea
 	html .ft .ft__top .ft__follow .ft__social .ft__soc.ft__soc { width: min(44px, calc((100vw - 2 * var(--gx, 20px) - 48px) / 7)) !important; height: auto !important; aspect-ratio: 1; flex: none; }
 	html .ft .ft__top .ft__follow .ft__social .ft__soc svg { width: 55%; height: 55%; }
 }
+
+/* Day mode footer logo (2026-12-03): solid black instead of an invert (invert turned the lime "Branding" purple) */
+:root[data-theme='light'] .ft__brand img:not(#_) { filter: brightness(0) !important; }
