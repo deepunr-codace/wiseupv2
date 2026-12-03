@@ -37,11 +37,10 @@ $wu_cats   = get_categories( array( 'hide_empty' => true, 'exclude' => array( (i
 $wu_ap     = function_exists( 'wiseup_author_profile' ) ? wiseup_author_profile( (int) get_the_author_meta( 'ID' ) ) : array();
 $wu_aurl   = $wu_ap ? $wu_ap['url'] : get_author_posts_url( (int) get_the_author_meta( 'ID' ) );
 $wu_ov     = function_exists( 'wiseup_post_overview' ) ? wiseup_post_overview( $wu_id ) : null;
-$wu_side   = $wu_ov || $wu_recent->have_posts() || $wu_cats;
 $wu_arrow  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5"/></svg>';
 ?>
 <div class="wiseup-home wiseup-in-theme wu-post">
-<main id="main" class="bp-wrap wrap<?php echo $wu_side ? '' : ' bp-wrap--full'; ?>">
+<main id="main" class="bp-wrap wrap">
 	<article class="bp" itemscope itemtype="https://schema.org/BlogPosting">
 		<header class="bp-head">
 			<a class="eyebrow bp-eyebrow" href="<?php echo esc_url( $wu_topic ? $wu_topic[1] : home_url( '/blog/' ) ); ?>"><span class="eyebrow__dot" aria-hidden="true"></span><?php echo esc_html( $wu_topic ? $wu_topic[0] : __( 'Blog', 'wiseup' ) ); ?></a>
@@ -92,7 +91,6 @@ $wu_arrow  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 		<?php endif; ?>
 	</article>
 
-	<?php if ( $wu_side ) : ?>
 	<aside class="bp-side" aria-label="<?php esc_attr_e( 'Blog sidebar', 'wiseup' ); ?>">
 		<?php if ( $wu_ov ) : ?>
 		<section class="bp-aio bp-widget" aria-labelledby="bp-aio-k">
@@ -130,7 +128,6 @@ $wu_arrow  = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke
 		</section>
 		<?php endif; ?>
 	</aside>
-	<?php endif; ?>
 </main>
 </div>
 <?php
