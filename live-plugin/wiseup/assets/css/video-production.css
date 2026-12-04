@@ -1145,3 +1145,10 @@ html body .wu-vp .vp-s--people .vpe__after:not(#_):not(#__) { margin: 28px 0 0; 
 	html body .wu-vp .vpx-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--lens .vpx-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--people .vpx-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--studio .vp-ch__hd .vp-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-pan__tx .vp-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-ch__hd .vp-h3:not(#_):not(#__):not(#___) { font-size: 28px !important; line-height: 1.12 !important; }
 	html body .wu-vp .vpx-h4:not(#_):not(#__):not(#___), html body .wu-vp .vpx-lead:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--people .vpe__lead:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--studio .vpx-lead:not(#_):not(#__):not(#___) { font-size: 22px !important; line-height: 1.2 !important; }
 }
+/* v1.3.176: hero background film (owner: try the Jatayu AI video as the hero background, the current photograph as its poster, 2026-12-04) */
+.wu-vp .vp-hbg__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; opacity: 0; transition: opacity 1.4s ease; z-index: 1; }
+.wu-vp .vp-hbg__v.is-on { opacity: 1; }
+.wu-vp .vp-hbg::after { z-index: 2; }
+
+/* v1.3.177: black overlay on the hero background (owner, 2026-12-04) */
+.wu-vp .vp-hbg::before { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, .5); pointer-events: none; }

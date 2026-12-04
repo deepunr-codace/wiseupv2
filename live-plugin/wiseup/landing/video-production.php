@@ -168,17 +168,21 @@ $wu_tile = function ( $kind, $key, $label ) use ( $wu_m, $wu_ph, $wu_up, $wu_pla
 };
 $wu_pf = array(
 	array( 'Video Commercials', 'Commercial Film', 'v', 'sathya1' ),
-	array( 'Product Photography', 'Product Photography', 'p', 'gloveda' ),
-	array( 'Corporate Photography', 'Corporate Photography', 'p', 'team' ),
 	array( 'Video Commercials', 'Digital Advertisement', 'v', 'ai1' ),
+	array( 'Product Photography', 'Product Photography', 'p', 'gloveda' ),
+	array( 'Corporate Photography', 'Corporate Photography', 'p', 'st_corp' ),
+	array( 'Video Commercials', 'Digital Advertisement', 'v', 'ai' ),
 	array( 'Product Shoots', 'Product Shoot', 'p', 'st_ugc' ),
 	array( 'Event Photography', 'Event Photography', 'p', 'partner' ),
 	array( 'Corporate Films', 'Corporate Film', 'v', 'codeace' ),
+	array( 'Video Commercials', 'Digital Advertisement', 'v', 'ai3' ),
 	array( 'Product Photography', 'Product Photography', 'p', 'st_product' ),
-	array( 'Video Commercials', 'Commercial Film', 'v', 'sathya3' ),
 	array( 'Corporate Photography', 'Corporate Photography', 'p', 'award' ),
 	array( 'Corporate Films', 'Corporate Film', 'v', 'eallisto' ),
+	array( 'Video Commercials', 'Digital Advertisement', 'v', 'ai4' ),
+	array( 'Video Commercials', 'Commercial Film', 'v', 'sathya3' ),
 	array( 'Event Photography', 'Event Photography', 'p', 'trophy' ),
+	array( 'Event Photography', 'Event Photography', 'p', 'st_event' ),
 );
 $wu_work = array();
 foreach ( $wu_pf as $wu_w ) $wu_work[] = array( $wu_w[0], $wu_tile( $wu_w[2], $wu_w[3], $wu_w[1] ) );
@@ -321,7 +325,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_arrows( 'video projects' ); // phpcs:ignore ?>
 				</div>
 				<ul class="vpx-track vpx-track--v" role="list" data-vpx-track>
-					<?php foreach ( array( 'eallisto', 'sathya1', 'codeace', 'ai', 'eallisto2', 'sathya2', 'ai4', 'sathya3', 'sathya4', 'ai5' ) as $wu_k ) : ?><li><?php echo $wu_vt( $wu_k ); // phpcs:ignore ?></li><?php endforeach; ?>
+					<?php foreach ( array( 'ai4', 'eallisto', 'sathya1', 'codeace', 'ai', 'eallisto2', 'sathya2', 'sathya3', 'sathya4', 'ai5' ) as $wu_k ) : ?><li><?php echo $wu_vt( $wu_k ); // phpcs:ignore ?></li><?php endforeach; ?>
 				</ul>
 			</div>
 
@@ -415,12 +419,12 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			</div>
 			<div class="vpe" data-vpe>
 				<div class="vpe__stage">
-					<div class="vpe__set is-on" data-set="0"><?php echo $wu_pt( 'st_corp' ) . $wu_pt( 'st_brand' ); // phpcs:ignore ?></div>
-					<div class="vpe__set" data-set="1"><?php echo $wu_pt( 'st_event' ) . $wu_pt( 'st_reels' ); // phpcs:ignore ?></div>
+					<div class="vpe__set is-on" data-set="0"><?php echo $wu_pt( 'partner' ) . $wu_pt( 'award' ); // phpcs:ignore ?></div>
+					<div class="vpe__set" data-set="1"><?php echo $wu_pt( 'trophy' ) . $wu_pt( 'creator' ); // phpcs:ignore ?></div>
 				</div>
 				<div class="vpe__col">
 				<article class="vpe__blk" data-set="0">
-					<div class="vpe__mob"><?php echo $wu_pt( 'st_corp' ) . $wu_pt( 'st_brand' ); // phpcs:ignore ?></div>
+					<div class="vpe__mob"><?php echo $wu_pt( 'partner' ) . $wu_pt( 'award' ); // phpcs:ignore ?></div>
 					<h3 class="vpx-h3 vpe__h">Corporate Photography</h3>
 					<p class="vpe__p">Professional photographs give businesses a consistent visual identity across websites, company profiles, presentations and marketing materials. WiseUp Studio creates corporate photos that highlight the people, workspaces and professional culture behind a brand.</p>
 					<h4 class="vpx-lead vpe__lead">Corporate photography coverage includes:</h4>
@@ -428,7 +432,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<p class="vpe__after">From individual executive portraits to complete workplace shoots, each session is planned to reflect the organisation's professional image and communication needs.</p>
 				</article>
 				<article class="vpe__blk" data-set="1">
-					<div class="vpe__mob"><?php echo $wu_pt( 'st_event' ) . $wu_pt( 'st_reels' ); // phpcs:ignore ?></div>
+					<div class="vpe__mob"><?php echo $wu_pt( 'trophy' ) . $wu_pt( 'creator' ); // phpcs:ignore ?></div>
 					<h3 class="vpx-h3 vpe__h">Event Photography</h3>
 					<p class="vpe__p">Important business occasions deserve to be captured with attention to detail. WiseUp Studio provides event photography coverage for corporate gatherings, conferences, launches and brand activations, documenting the people, activities and moments that make each occasion memorable.</p>
 					<h4 class="vpx-lead vpe__lead">Event photography coverage includes:</h4>
