@@ -520,7 +520,7 @@ function wiseup_other_services( $current = '' ) {
 .wu-os *{box-sizing:border-box}
 .wu-os__in{width:min(100% - 2 * clamp(20px,3.4vw,56px),1480px);margin-inline:auto}
 .wu-os__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,3.2vw,48px)}
-.wu-os__eb{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:8px 16px 8px 12px;border-radius:99px;background:#0e0e10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.wu-os__head .eyebrow{margin:0 0 18px}.wu-os__eb{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:8px 16px 8px 12px;border-radius:99px;background:#0e0e10;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff}
 .wu-os__eb i{width:7px;height:7px;border-radius:50%;background:#beda52}
 .wu-os__h{margin:0;font-size:clamp(30px,3.6vw,52px);font-weight:500;line-height:1.05;letter-spacing:-.04em;color:#fff;text-wrap:balance}
 .wu-os__h span{display:block;color:#9a9aa2}
@@ -557,7 +557,7 @@ html body section.wu-os .wu-os__card{flex:0 0 calc((100% - 2 * var(--os-g)) / 3)
 	}
 	$arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 	echo '<section class="wu-os" id="other-services" aria-labelledby="wu-os-h" data-wu-os><div class="wu-os__in" role="region" aria-roledescription="carousel" aria-label="' . esc_attr( $s['os_heading'] . ' ' . $s['os_heading2'] ) . '">';
-	echo '<div class="wu-os__head"><div><p class="wu-os__eb"><i aria-hidden="true"></i>' . esc_html( $s['os_eyebrow'] ) . '</p><h2 class="wu-os__h" id="wu-os-h">' . esc_html( $s['os_heading'] ) . ( $s['os_heading2'] ? ' <span>' . esc_html( $s['os_heading2'] ) . '</span>' : '' ) . '</h2></div>';
+	echo '<div class="wu-os__head"><div><p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>' . esc_html( $s['os_eyebrow'] ) . '</p><h2 class="wu-os__h" id="wu-os-h">' . esc_html( $s['os_heading'] ) . ( $s['os_heading2'] ? ' <span>' . esc_html( $s['os_heading2'] ) . '</span>' : '' ) . '</h2></div>';
 	echo '<div class="wu-os__nav"><button type="button" class="wu-os__btn" data-os-prev aria-label="Previous services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" class="wu-os__btn" data-os-next aria-label="Next services">' . $arrow . '</button></div></div>'; // phpcs:ignore
 	echo '<ul class="wu-os__track" data-os-track>';
 	foreach ( $cards as $c ) {

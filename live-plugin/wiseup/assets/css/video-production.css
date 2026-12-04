@@ -1126,3 +1126,22 @@ html body .wu-vp .vp-s--people .vpe__after:not(#_):not(#__) { margin: 28px 0 0; 
 }
 @media (max-width: 559px) { .wu-vp .vpe__items { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .wu-vp .vpe__set, .wu-vp .vpe__set .vp-t { transition: none; } }
+
+/* v1.3.172: phone heading scale (owner: sizes wrong in many sections, 2026-12-04). h2 and chapter h3 = 24px; sub-headings (h4) = 20px, one size everywhere. */
+@media (max-width: 767px) {
+	html body .wu-vp .vpx-h4:not(#_):not(#__):not(#___) { font-size: 20px !important; line-height: 1.2 !important; font-weight: 500 !important; letter-spacing: -.02em !important; }
+	html body .wu-vp .vpx-lead:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--people .vpe__lead:not(#_):not(#__):not(#___) { font-size: 20px !important; line-height: 1.2 !important; }
+	html body .wu-vp .vp-pan__tx .vp-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-ch__hd .vp-h3:not(#_):not(#__):not(#___) { font-size: 24px !important; line-height: 1.18 !important; }
+}
+/* v1.3.172: phone hero photo melts into the black instead of ending on a hard edge (owner: blend, 2026-12-04) */
+@media (max-width: 767px) {
+	html body .wu-vp .vp-hbg:not(#_):not(#__) { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 52%, rgba(0, 0, 0, .55) 74%, transparent 100%); mask-image: linear-gradient(180deg, #000 0, #000 52%, rgba(0, 0, 0, .55) 74%, transparent 100%); }
+}
+/* v1.3.173: phone heading scale raised (owner: 24px is too small, 2026-12-04). Hero 36 > section 32 > chapter 28 > sub-heading 22. */
+@media (max-width: 767px) {
+	html body .wu-vp .ev-hero__h:not(#_):not(#__):not(#___), html body .wu-vp .ev-hero__h .sh__a:not(#_):not(#__):not(#___), html body .wu-vp .ev-hero__h .sh__b:not(#_):not(#__):not(#___) { font-size: 36px !important; line-height: 1.08 !important; }
+	html body .wu-vp .sh__h:not(#_):not(#__):not(#___), html body .wu-vp #enquire .sh__h:not(#_):not(#__):not(#___) { font-size: 32px !important; line-height: 1.1 !important; letter-spacing: -.035em !important; }
+	html body .wu-vp .sh__h .sh__a:not(#_):not(#__):not(#___), html body .wu-vp .sh__h .sh__b:not(#_):not(#__):not(#___) { font-size: inherit !important; }
+	html body .wu-vp .vpx-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--lens .vpx-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--people .vpx-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--studio .vp-ch__hd .vp-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-pan__tx .vp-h3:not(#_):not(#__):not(#___), html body .wu-vp .vp-ch__hd .vp-h3:not(#_):not(#__):not(#___) { font-size: 28px !important; line-height: 1.12 !important; }
+	html body .wu-vp .vpx-h4:not(#_):not(#__):not(#___), html body .wu-vp .vpx-lead:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--people .vpe__lead:not(#_):not(#__):not(#___), html body .wu-vp .vp-s--studio .vpx-lead:not(#_):not(#__):not(#___) { font-size: 22px !important; line-height: 1.2 !important; }
+}
