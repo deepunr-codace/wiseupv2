@@ -491,7 +491,13 @@ function wiseup_other_services( $current = '' ) {
 	// same id, so a service that is live on wiseup.in still shows (live had Performance and Event Branding missing, 2026-11-24)
 	$defs = array();
 	foreach ( wiseup_os_default_items() as $d ) $defs[ $d['id'] ] = $d;
-	foreach ( (array) $s['os_items'] as $it ) {
+	// a service that exists in the built-in list but not in the saved one (added after the list was saved) is appended, so every
+	// live service page shows up; hide it in Wiseup, Other services if it should not (2026-12-04)
+	$os_items = (array) $s['os_items'];
+	$have = array();
+	foreach ( $os_items as $it ) if ( ! empty( $it['id'] ) ) $have[ $it['id'] ] = true;
+	foreach ( $defs as $d_id => $d ) if ( ! isset( $have[ $d_id ] ) ) $os_items[] = $d;
+	foreach ( $os_items as $it ) {
 		$id = isset( $it['id'] ) ? $it['id'] : '';
 		if ( $id && isset( $defs[ $id ] ) ) foreach ( array( 'tpl', 'live' ) as $f ) { if ( empty( $it[ $f ] ) && ! empty( $defs[ $id ][ $f ] ) ) $it[ $f ] = $defs[ $id ][ $f ]; }
 		$mode = isset( $it['mode'] ) ? $it['mode'] : 'auto';

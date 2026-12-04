@@ -43,7 +43,7 @@ $wu_services = array(
 	array( 'SEO (Search Engine Optimization)', 'search', array( 'SEO Strategy & Keyword Research', 'On-Page SEO', 'Technical SEO', 'Local SEO', 'AI SEO' ), 'https://wiseup.in/services/seo-company-in-kerala/', 'SEO Services', 'seo' ),
 	array( 'Performance Marketing (PPC)', 'target', array( 'Google Ads', 'Meta Ads' ), 'https://wiseup.in/services/performance-marketing-agency-in-kerala/', 'Performance Marketing', 'ppc' ),
 	array( 'Video Production & Photography', 'video', array( 'Corporate Films', 'Presentation (PPT)', 'Concept Videos', 'CGI Videos', 'AI Videos' ), '', 'Video & Photography', 'video' ),
-	array( 'Brand Solutions', 'signature', array( 'Logo Design', 'Corporate Identity', 'Consultancy', 'Product Packaging', 'Signage', 'Print Production' ), '', 'Brand Strategy & Identity', 'brand-solutions' ),
+	array( 'Brand Solutions', 'signature', array( 'Logo Design', 'Corporate Identity', 'Consultancy', 'Product Packaging', 'Signage', 'Print Production' ), 'https://wiseup.in/services/branding-agency-in-kerala/', 'Brand Strategy & Identity', 'brand-solutions' ),
 	array( 'Strategic Campaigns', 'megaphone', array( 'OOH Campaigns', 'Print Campaigns', 'Digital Campaigns', 'Video Campaigns', 'Radio Campaigns' ), '', 'Campaigns & Media Buying', 'campaigns' ),
 	array( 'Strategic Planning', 'target', array( 'Market Research', 'Promotional Plans' ), '', 'Brand Strategy & Identity', 'strategic-planning' ),
 	array( 'Media & Release', 'megaphone', array( 'Media Buying', 'Media Planning', 'Media Monitoring', 'Print Media Release' ), 'https://wiseup.in/services/media-buying-agency/', 'Campaigns & Media Buying', 'media' ),
