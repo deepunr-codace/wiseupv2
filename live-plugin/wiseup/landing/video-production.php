@@ -70,6 +70,19 @@ $wu_m  = array(
 );
 // Photographs: key => [ url, title, label, shape ].
 $wu_ph = array(
+	'elv_a'     => array( WISEUP_URL . 'assets/landing/img/vp-elevexa-a.webp', 'Elevexa 2025, CodeAce', 'Corporate photography', 't' ),
+	'elv_b'     => array( WISEUP_URL . 'assets/landing/img/vp-elevexa-b.webp', 'Elevexa 2025, CodeAce', 'Corporate photography', 't' ),
+	'elv_c'     => array( WISEUP_URL . 'assets/landing/img/vp-elevexa-c.webp', 'Elevexa 2025, CodeAce', 'Event photography', 't' ),
+	'bootland'  => array( WISEUP_URL . 'assets/landing/img/ev-hb-bootland-1400.webp', 'Bootland Footwear & Lifestyle Retail Expo', 'Event photography', 'w' ),
+	'st_product' => array( WISEUP_URL . 'assets/studio/product-shoots.webp', 'Product Shoots & Films', 'WiseUp Studio', 'w' ),
+	'st_reels' => array( WISEUP_URL . 'assets/studio/reels.webp', 'Reels & Short-Form', 'WiseUp Studio', 'w' ),
+	'st_tvc' => array( WISEUP_URL . 'assets/studio/tvc.webp', 'TVCs & Ad Films', 'WiseUp Studio', 'w' ),
+	'st_corp' => array( WISEUP_URL . 'assets/studio/corporate.webp', 'Corporate Videos', 'WiseUp Studio', 'w' ),
+	'st_pod' => array( WISEUP_URL . 'assets/studio/podcasts.webp', 'Podcasts & Interviews', 'WiseUp Studio', 'w' ),
+	'st_event' => array( WISEUP_URL . 'assets/studio/event-coverage.webp', 'Event & Live Coverage', 'WiseUp Studio', 'w' ),
+	'st_brand' => array( WISEUP_URL . 'assets/studio/brand-documentaries.webp', 'Brand Documentaries', 'WiseUp Studio', 'w' ),
+	'st_expl' => array( WISEUP_URL . 'assets/studio/explainer-training.webp', 'Explainer & Training Videos', 'WiseUp Studio', 'w' ),
+	'st_ugc' => array( WISEUP_URL . 'assets/studio/ugc-unboxing.webp', 'UGC & Unboxing Content', 'WiseUp Studio', 'w' ),
 	'rattan'    => array( $wu_up . 'video-thumbs/72f4425855a9f233547301b04e19d6cd.jpg', 'Rattan chair', 'Product photography', 't' ),
 	'elanza'    => array( $wu_up . 'video-thumbs/b6b2a8dd9f4be0e24a2ef094a9e518b6.jpg', 'Elanza dining set', 'Product photography', 't' ),
 	'gloveda'   => array( WISEUP_URL . 'assets/landing/img/case-gloveda.webp', 'Gloveda', 'Product photography', 'w' ),
@@ -101,10 +114,29 @@ $wu_list = function ( $items, $desc = false ) {
 	if ( ! $items ) return '';
 	$o = '<ul class="vp-pts' . ( $desc ? ' vp-pts--d' : '' ) . '" role="list">';
 	foreach ( $items as $i ) {
-		if ( $desc && false !== strpos( $i, ': ' ) ) { $p = explode( ': ', $i, 2 ); $o .= '<li><span><strong>' . esc_html( $p[0] ) . ':</strong> ' . esc_html( $p[1] ) . '</span></li>'; }
+		if ( $desc && false !== strpos( $i, ': ' ) ) { $p = explode( ': ', $i, 2 ); $o .= '<li><strong>' . esc_html( $p[0] ) . ':</strong><span>' . esc_html( $p[1] ) . '</span></li>'; }
 		else $o .= '<li>' . esc_html( $i ) . '</li>';
 	}
 	return $o . '</ul>';
+};
+
+// Index list (2026-12-04): each service in the list drives the picture beside it. $keys: 'v:film key' or 'p:photo key'.
+$wu_idx = function ( $items, $keys ) use ( $wu_m, $wu_ph, $wu_up ) {
+	$o = '<ul class="vp-pts vp-pts--d vp-idx" role="list" data-vp-idx>';
+	$stage = '';
+	foreach ( $items as $n => $i ) {
+		list( $kind, $k ) = explode( ':', $keys[ $n ] );
+		if ( 'v' === $kind ) { $v = $wu_m[ $k ]; $po = isset( $v[5] ) ? $v[5] : $wu_up . $v[0]; $vd = $wu_up . $v[1]; $nm = $v[2]; }
+		else { $po = $wu_ph[ $k ][0]; $vd = ''; $nm = $wu_ph[ $k ][1]; }
+		if ( 0 === $n ) {
+			$stage = $vd
+				? '<div class="vp-idx__stage" aria-hidden="true"><video class="vp-idx__m" muted loop playsinline preload="none" poster="' . esc_url( $po ) . '" data-src="' . esc_url( $vd ) . '"></video></div>'
+				: '<div class="vp-idx__stage vp-idx__stage--ph" aria-hidden="true"><img class="vp-idx__m" src="' . esc_url( $po ) . '" alt="" loading="lazy" decoding="async"></div>';
+		}
+		$p  = explode( ': ', $i, 2 );
+		$o .= '<li tabindex="0"' . ( 0 === $n ? ' class="is-on"' : '' ) . ' data-p="' . esc_url( $po ) . '" data-v="' . esc_url( $vd ) . '"><strong>' . esc_html( $p[0] ) . '<i class="vp-c" aria-hidden="true">:</i></strong><span>' . esc_html( $p[1] ) . '</span></li>';
+	}
+	return $o . '</ul>' . $stage;
 };
 
 // "Made to Move Audiences" (doc 3): [ title, text, points, media html ].
@@ -233,37 +265,76 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	'links'  => array( array( 'Video & photo', '#vp-lens' ), array( 'Commercials', '#vp-ads' ), array( 'Products', '#vp-products' ), array( 'Portfolio', '#vp-work' ) ),
 ) ); ?>
 
-	<!-- 2. Ideas take shape behind the lens -->
-	<section class="sec ev-sec vp-s vp-bg vp-s--lens" id="vp-lens" aria-labelledby="vp-lens-h" style="--vp-bg:url('<?php echo esc_url( WISEUP_URL . 'assets/studio/explainer-training.webp' ); ?>')">
+	<!-- 2. Ideas take shape behind the lens (layout follows the owner's mock-up, 2026-12-04) -->
+	<?php
+	$wu_ic = function ( $d, $cls = '' ) { return '<svg class="vpx-ic' . ( $cls ? ' ' . $cls : '' ) . '" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="' . esc_attr( $d ) . '"/></svg>'; };
+	$wu_cols = function ( $its, $cls = '' ) use ( $wu_ic ) {
+		$o = '<ul class="vpx-cols' . ( $cls ? ' ' . $cls : '' ) . '" role="list">';
+		foreach ( $its as $it ) $o .= '<li>' . $wu_ic( $it[2] ) . '<strong>' . esc_html( $it[0] ) . '<i class="vp-c" aria-hidden="true">:</i></strong><span>' . esc_html( $it[1] ) . '</span></li>';
+		return $o . '</ul>';
+	};
+	$wu_arrows = function ( $label ) {
+		$a = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+		return '<div class="vpx-arrows"><button type="button" class="vpx-prev" data-vpx-dir="-1" aria-label="Previous ' . esc_attr( $label ) . '"><span style="display:inline-flex;transform:scaleX(-1)">' . $a . '</span></button><button type="button" class="vpx-next" data-vpx-dir="1" aria-label="Next ' . esc_attr( $label ) . '">' . $a . '</button></div>';
+	};
+	$wu_vid_items = array(
+				array( 'Corporate Video Production', 'Professional videos introducing businesses, their people, services and capabilities.', 'M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z' ),
+				array( 'Brand Films and Documentaries', 'Story-driven productions that communicate brand values, identity and experiences.', 'M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z' ),
+				array( 'Promotional Videos', 'Engaging visual content highlighting products, services and business offerings.', 'M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z' ),
+				array( 'Product Videos', 'Detailed product presentations showcasing features, functionality and design.', 'M20 2H4c-1 0-2 .9-2 2v3.01c0 .72.43 1.34 1 1.69V20c0 1.1 1.1 2 2 2h14c.9 0 2-.9 2-2V8.7c.57-.35 1-.97 1-1.69V4c0-1.1-1-2-2-2zm-5 12H9v-2h6v2zm5-7H4V4h16v3z' ),
+				array( 'Social Media and Advertising Videos', 'Platform-ready video content created for brand promotions and marketing campaigns.', 'M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12zm-5-6l-7 4V7z' ) );
+	$wu_pho_items = array(
+				array( 'Product Photography', 'Detailed product visuals for catalogues, websites and advertising.', 'M18 6h-2c0-2.21-1.79-4-4-4S8 3.79 8 6H6c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-8 4c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2zm2-6c1.1 0 2 .9 2 2h-4c0-1.1.9-2 2-2zm4 6c0 .55-.45 1-1 1s-1-.45-1-1V8h2v2z' ),
+				array( 'Corporate Photography', 'Professional portraits, team photographs and workplace visuals.', 'M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.52 2.61-.91 4.24-.91zM4 13c1.1 0 2-.9 2-2 0-1.1-.9-2-2-2s-2 .9-2 2c0 1.1.9 2 2 2zm1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58C.48 14.9 0 15.62 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29zM20 13c1.1 0 2-.9 2-2 0-1.1-.9-2-2-2s-2 .9-2 2c0 1.1.9 2 2 2zm4 3.43c0-.81-.48-1.53-1.22-1.85-.85-.37-1.79-.58-2.78-.58-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24v-1.57zM12 6c1.66 0 3 1.34 3 3 0 1.66-1.34 3-3 3s-3-1.34-3-3c0-1.66 1.34-3 3-3z' ),
+				array( 'Event Photography', 'Coverage of conferences, launches, business gatherings and brand events.', 'M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z' ),
+				array( 'Creative Photography', 'Concept-driven images that bring brand ideas and visual campaigns to life.', 'M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z' ),
+				array( 'Advertising Photography', 'Campaign-focused photographs for promotions, marketing materials and brand communication.', 'M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z' ) );
+	?>
+	<section class="sec ev-sec vp-s vp-s--lens" id="vp-lens" aria-labelledby="vp-lens-h">
 		<div class="wrap">
 			<div class="ev-head">
 				<div class="sh">
-					<?php echo $wu_eyebrow( 'What we create' ); // phpcs:ignore ?>
+					<?php echo $wu_eyebrow( 'WiseUp Studio' ); // phpcs:ignore ?>
 					<h2 class="sh__h" id="vp-lens-h"><?php echo $wu_h( 'Ideas Take Shape', 'Behind the Lens' ); // phpcs:ignore ?></h2>
 				</div>
 				<div class="ev-intro"><p>From the first creative concept to the final frame, WiseUp Studio develops visual content that gives brands a distinctive presence. Combining creative direction, production expertise and technical execution, the studio creates engaging visuals for businesses, products and advertising campaigns.</p></div>
 			</div>
 
-			<div class="vp-ch">
-				<div class="vp-ch__md vp-ch__md--3 vp-film"><?php echo $wu_vt( 'eallisto' ) . $wu_vt( 'sathya1' ) . $wu_vt( 'codeace' ); // phpcs:ignore ?></div>
-				<div class="vp-ch__tx">
-					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">01</span><h3 class="vp-h3">Video Production</h3></div>
-					<div class="vp-ch__bd">
-						<p>From concept development and scripting to shooting, editing and final delivery, WiseUp Studio handles every stage of video creation. The videography services cover brand films, promotional content and commercial productions, with each project shaped around its communication goals.<span class="vp-p2">As a creative video production studio, the team specialises in:</span></p>
-						<?php echo $wu_list( array( 'Corporate Video Production: Professional videos introducing businesses, their people, services and capabilities.', 'Brand Films and Documentaries: Story-driven productions that communicate brand values, identity and experiences.', 'Promotional Videos: Engaging visual content highlighting products, services and business offerings.', 'Product Videos: Detailed product presentations showcasing features, functionality and design.', 'Social Media and Advertising Videos: Platform-ready video content created for brand promotions and marketing campaigns.' ), true ); // phpcs:ignore ?>
-					</div>
+			<figure class="vpx-banner"><img src="<?php echo esc_url( WISEUP_URL . 'assets/studio/explainer-training.webp' ); ?>" alt="A film camera on set during a WiseUp Studio shoot" width="1600" height="700" loading="lazy" decoding="async"></figure>
+
+			<div class="vpx-ch">
+				<div class="vpx-ch__hd">
+					<h3 class="vpx-h3"><?php echo $wu_ic( 'M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z', 'vpx-ic--lg' ); // phpcs:ignore ?>Video Production</h3>
+					<p>From concept development and scripting to shooting, editing and final delivery, WiseUp Studio handles every stage of video creation. The videography services cover brand films, promotional content and commercial productions, with each project shaped around its communication goals.</p>
 				</div>
+				<h4 class="vpx-lead">As a creative video production studio, the team specialises in:</h4>
+				<?php echo $wu_cols( $wu_vid_items ); // phpcs:ignore ?>
+				<div class="vpx-row">
+					<h4 class="vpx-h4">Portfolio</h4>
+					<?php echo $wu_arrows( 'video projects' ); // phpcs:ignore ?>
+				</div>
+				<ul class="vpx-track vpx-track--v" role="list" data-vpx-track>
+					<?php foreach ( array( 'rattan', 'eallisto', 'sathya1', 'codeace', 'onam', 'elanza' ) as $wu_k ) : ?><li><?php echo $wu_vt( $wu_k ); // phpcs:ignore ?></li><?php endforeach; ?>
+				</ul>
 			</div>
 
-			<div class="vp-ch">
-				<div class="vp-ch__md vp-ch__md--4 vp-sheet"><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'partner' ) . $wu_pt( 'onam' ) . $wu_pt( 'trophy' ); // phpcs:ignore ?></div>
-				<div class="vp-ch__tx">
-					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">02</span><h3 class="vp-h3">Photography</h3></div>
-					<div class="vp-ch__bd">
-						<p>Strong visuals help brands communicate their identity, showcase products and create memorable impressions. WiseUp Studio delivers photography services for commercial, corporate and promotional requirements, combining creative concepts with thoughtful composition to produce purposeful visual content.<span class="vp-p2">The studio develops tailored photography solutions for different industries and brand requirements, including:</span></p>
-						<?php echo $wu_list( array( 'Product Photography: Detailed product visuals for catalogues, websites and advertising.', 'Corporate Photography: Professional portraits, team photographs and workplace visuals.', 'Event Photography: Coverage of conferences, launches, business gatherings and brand events.', 'Creative Photography: Concept-driven images that bring brand ideas and visual campaigns to life.', 'Advertising Photography: Campaign-focused photographs for promotions, marketing materials and brand communication.' ), true ); // phpcs:ignore ?>
-						<p class="vp-after">With integrated photography and videography services, brands can maintain a consistent visual direction across different media.<span class="vp-p2"><?php echo $wu_btn( 'wiseup studio', 'night', 'href="https://wiseup.in/wiseup-studio/"' ); // phpcs:ignore ?></span></p>
-					</div>
+			<div class="vpx-ch">
+				<div class="vpx-ch__hd">
+					<h3 class="vpx-h3"><?php echo $wu_ic( 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z', 'vpx-ic--lg' ); // phpcs:ignore ?>Photography</h3>
+					<p>Strong visuals help brands communicate their identity, showcase products and create memorable impressions. WiseUp Studio delivers photography services for commercial, corporate and promotional requirements, combining creative concepts with thoughtful composition to produce purposeful visual content.</p>
+				</div>
+				<h4 class="vpx-lead">The studio develops tailored photography solutions for different industries and brand requirements, including:</h4>
+				<?php echo $wu_cols( $wu_pho_items ); // phpcs:ignore ?>
+				<div class="vpx-row">
+					<h4 class="vpx-h4">Photography Gallery</h4>
+					<?php echo $wu_arrows( 'photographs' ); // phpcs:ignore ?>
+				</div>
+				<ul class="vpx-track vpx-track--p" role="list" data-vpx-track>
+					<?php foreach ( array( 'st_product', 'st_reels', 'st_tvc', 'st_corp', 'st_pod', 'st_event', 'st_brand', 'st_expl', 'st_ugc' ) as $wu_k ) : ?><li><?php echo $wu_pt( $wu_k ); // phpcs:ignore ?></li><?php endforeach; ?>
+				</ul>
+				<div class="vpx-end">
+					<p>With integrated photography and videography services, brands can maintain a consistent visual direction across different media.</p>
+					<?php echo $wu_btn( 'wiseup studio', 'night', 'href="https://wiseup.in/wiseup-studio/"' ); // phpcs:ignore ?>
 				</div>
 			</div>
 		</div>
@@ -315,9 +386,10 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<div class="vp-ch__tx">
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">360°</span><h3 class="vp-h3">Product Photoshoots</h3></div>
 					<div class="vp-ch__bd">
-						<p>The product photography services cover a range of commercial requirements, helping brands present their products consistently across online stores, advertising campaigns and promotional materials. As a creative product photography agency, the studio works with different product categories and visual styles.<span class="vp-p2">Specialised product photography includes:</span></p>
-						<?php echo $wu_list( array( 'E-commerce Product Photography: Clean, detailed images designed for online stores, catalogues and product listings.', 'Lifestyle Product Photography: Products captured in carefully styled settings that communicate their use and appeal.', 'Creative Product Photography: Concept-led visuals that give products a distinctive presentation.', '360 Product Photography: Rotational product imagery that allows viewers to examine products from multiple angles.', 'Commercial Product Photoshoots: Professional shoots for advertising, brand campaigns and promotional materials.' ), true ); // phpcs:ignore ?>
-						<p class="vp-after">Businesses looking for product photography in Calicut can work with WiseUp Studio on tailored shoots, from individual product images to complete campaign collections. Each product photoshoot in Calicut is planned around the product category, brand identity and intended application.</p>
+						<p>The product photography services cover a range of commercial requirements, helping brands present their products consistently across online stores, advertising campaigns and promotional materials. As a creative product photography agency, the studio works with different product categories and visual styles.</p>
+						<h4 class="vpx-lead">Specialised product photography includes:</h4>
+						<?php $wu_pi = array( 'M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z', 'M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z', 'M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16c2.76 0 5-2.24 5-5 0-4.42-4.03-8-9-8zm-5.5 9c-.83 0-1.5-.67-1.5-1.5S5.67 9 6.5 9 8 9.67 8 10.5 7.33 12 6.5 12zm3-4C8.67 8 8 7.33 8 6.5S8.67 5 9.5 5s1.5.67 1.5 1.5S10.33 8 9.5 8zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 5 14.5 5s1.5.67 1.5 1.5S15.33 8 14.5 8zm3 4c-.83 0-1.5-.67-1.5-1.5S16.67 9 17.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z', 'M12 7C6.48 7 2 9.24 2 12c0 2.24 2.94 4.13 7 4.77V20l4-4-4-4v2.73c-3.15-.56-5-1.9-5-2.73 0-1.06 3.04-3 8-3s8 1.94 8 3c0 .73-1.46 1.89-4 2.53v2.05c3.53-.77 6-2.53 6-4.58 0-2.76-4.48-5-10-5z', 'M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z' ); $wu_pr = array( 'E-commerce Product Photography: Clean, detailed images designed for online stores, catalogues and product listings.', 'Lifestyle Product Photography: Products captured in carefully styled settings that communicate their use and appeal.', 'Creative Product Photography: Concept-led visuals that give products a distinctive presentation.', '360 Product Photography: Rotational product imagery that allows viewers to examine products from multiple angles.', 'Commercial Product Photoshoots: Professional shoots for advertising, brand campaigns and promotional materials.' ); $wu_prod = array(); foreach ( $wu_pr as $wu_n => $wu_s ) { $wu_q = explode( ': ', $wu_s, 2 ); $wu_prod[] = array( $wu_q[0], $wu_q[1], $wu_pi[ $wu_n ] ); } echo $wu_cols( $wu_prod ); // phpcs:ignore ?>
+						<p class="vp-after">Businesses looking for product photography in Calicut can work with WiseUp Studio on tailored shoots, from individual product images to complete campaign collections.<span class="vp-p2">Each product photoshoot in Calicut is planned around the product category, brand identity and intended application.</span></p>
 					</div>
 				</div>
 			</div>
@@ -334,20 +406,28 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				</div>
 				<div class="ev-intro"><p>Behind every business are people, workplaces and experiences that shape its identity. WiseUp Studio creates professional corporate photography and event visuals that capture these elements, helping organisations present their teams, professional environments and important occasions through authentic imagery.</p></div>
 			</div>
-			<div class="vp-duo">
-				<div class="vp-duo__col">
-					<div class="vp-duo__md"><?php echo $wu_pt( 'team' ) . $wu_pt( 'award' ); // phpcs:ignore ?></div>
-					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">01</span><h3 class="vp-h3">Corporate Photography</h3></div>
-					<p>Professional photographs give businesses a consistent visual identity across websites, company profiles, presentations and marketing materials. WiseUp Studio creates corporate photos that highlight the people, workspaces and professional culture behind a brand.<span class="vp-p2">Corporate photography coverage includes:</span></p>
-					<?php echo $wu_list( array( 'Corporate portraits', 'Executive portraits', 'Professional headshots', 'Team photography', 'Office and workplace photography', 'Corporate event photography' ) ); // phpcs:ignore ?>
-					<p>From individual executive portraits to complete workplace shoots, each session is planned to reflect the organisation's professional image and communication needs.</p>
+			<div class="vpe" data-vpe>
+				<div class="vpe__stage">
+					<div class="vpe__set is-on" data-set="0"><?php echo $wu_pt( 'elv_a' ) . $wu_pt( 'elv_b' ); // phpcs:ignore ?></div>
+					<div class="vpe__set" data-set="1"><?php echo $wu_pt( 'bootland' ) . $wu_pt( 'elv_c' ); // phpcs:ignore ?></div>
 				</div>
-				<div class="vp-duo__col">
-					<div class="vp-duo__md"><?php echo $wu_pt( 'trophy' ) . $wu_pt( 'creator' ); // phpcs:ignore ?></div>
-					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">02</span><h3 class="vp-h3">Event Photography</h3></div>
-					<p>Important business occasions deserve to be captured with attention to detail. WiseUp Studio provides event photography coverage for corporate gatherings, conferences, launches and brand activations, documenting the people, activities and moments that make each occasion memorable.<span class="vp-p2">Event photography coverage includes:</span></p>
-					<?php echo $wu_list( array( 'Corporate events', 'Conferences', 'Product launches', 'Brand activations', 'Business gatherings' ) ); // phpcs:ignore ?>
-					<p>The studio also handles corporate event photography, capturing key moments, audience interactions, event highlights and brand experiences for future promotions and communication.</p>
+				<div class="vpe__col">
+				<article class="vpe__blk" data-set="0">
+					<div class="vpe__mob"><?php echo $wu_pt( 'elv_a' ) . $wu_pt( 'elv_b' ); // phpcs:ignore ?></div>
+					<h3 class="vpx-h3 vpe__h">Corporate Photography</h3>
+					<p class="vpe__p">Professional photographs give businesses a consistent visual identity across websites, company profiles, presentations and marketing materials. WiseUp Studio creates corporate photos that highlight the people, workspaces and professional culture behind a brand.</p>
+					<h4 class="vpx-lead vpe__lead">Corporate photography coverage includes:</h4>
+					<ul class="vpe__items" role="list"><li>Corporate portraits</li><li>Executive portraits</li><li>Professional headshots</li><li>Team photography</li><li>Office and workplace photography</li><li>Corporate event photography</li></ul>
+					<p class="vpe__after">From individual executive portraits to complete workplace shoots, each session is planned to reflect the organisation's professional image and communication needs.</p>
+				</article>
+				<article class="vpe__blk" data-set="1">
+					<div class="vpe__mob"><?php echo $wu_pt( 'bootland' ) . $wu_pt( 'elv_c' ); // phpcs:ignore ?></div>
+					<h3 class="vpx-h3 vpe__h">Event Photography</h3>
+					<p class="vpe__p">Important business occasions deserve to be captured with attention to detail. WiseUp Studio provides event photography coverage for corporate gatherings, conferences, launches and brand activations, documenting the people, activities and moments that make each occasion memorable.</p>
+					<h4 class="vpx-lead vpe__lead">Event photography coverage includes:</h4>
+					<ul class="vpe__items" role="list"><li>Corporate events</li><li>Conferences</li><li>Product launches</li><li>Brand activations</li><li>Business gatherings</li></ul>
+					<p class="vpe__after">The studio also handles corporate event photography, capturing key moments, audience interactions, event highlights and brand experiences for future promotions and communication.</p>
+				</article>
 				</div>
 			</div>
 		</div>
@@ -415,6 +495,78 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 <script>
 (function () {
 	var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	// index lists: the service you point at changes the picture beside it
+	(function () {
+		var sd = !!(navigator.connection && navigator.connection.saveData);
+		document.querySelectorAll('[data-vp-idx]').forEach(function (ul) {
+			var stage = ul.nextElementSibling, m = stage && stage.querySelector('.vp-idx__m'), items = [].slice.call(ul.children), vis = false, timer = 0, vid = m && m.tagName === 'VIDEO' ? m : null, loaded = false;
+			if (!m) return;
+			function play() { if (!vid || rm || sd || !vis) return; if (!loaded) { vid.src = vid.getAttribute('data-src'); loaded = true; } var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+			function on(li) {
+				if (li.classList.contains('is-on')) return;
+				items.forEach(function (x) { x.classList.toggle('is-on', x === li); });
+				stage.classList.add('is-swap');
+				clearTimeout(timer);
+				timer = setTimeout(function () {
+					if (vid) { vid.pause(); vid.poster = li.getAttribute('data-p'); loaded = false; vid.setAttribute('data-src', li.getAttribute('data-v')); vid.removeAttribute('src'); vid.load(); play(); }
+					else m.src = li.getAttribute('data-p');
+					stage.classList.remove('is-swap');
+				}, 180);
+			}
+			items.forEach(function (li) {
+				li.addEventListener('mouseenter', function () { on(li); });
+				li.addEventListener('focus', function () { on(li); });
+				li.addEventListener('click', function () { on(li); });
+			});
+			if (vid && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) play(); else vid.pause(); }, { threshold: .3 }).observe(stage);
+		});
+	})();
+	// Capturing People: the photographs beside the text follow whichever block is in the middle of the screen
+	document.querySelectorAll('[data-vpe]').forEach(function (w) {
+		var sets = [].slice.call(w.querySelectorAll('.vpe__set')), blks = [].slice.call(w.querySelectorAll('.vpe__blk'));
+		function pick(i) { sets.forEach(function (s, k) { s.classList.toggle('is-on', k === i); }); }
+		if (!('IntersectionObserver' in window)) return;
+		var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) pick(blks.indexOf(e.target)); }); }, { rootMargin: '-42% 0px -42% 0px' });
+		blks.forEach(function (b) { io.observe(b); });
+	});
+	// banner parallax: the photo moves inside its frame at about a quarter of the scroll speed
+	(function () {
+		var bn = document.querySelector('.vpx-banner'), im = bn && bn.querySelector('img'), on = false, tk = false;
+		if (!im || rm) return;
+		function run() { tk = false; var r = bn.getBoundingClientRect(), p = (r.top + r.height / 2 - innerHeight / 2) / (innerHeight + r.height); im.style.setProperty('--vpx-py', (-p * 0.28 * r.height).toFixed(1) + 'px'); }
+		function kick() { if (on && !tk) { tk = true; requestAnimationFrame(run); } }
+		if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) kick(); }, { rootMargin: '15% 0px' }).observe(bn);
+		addEventListener('scroll', kick, { passive: true }); addEventListener('resize', kick);
+	})();
+	// carousels in "Ideas Take Shape": arrows scroll the row by about one item
+	document.querySelectorAll('[data-vpx-track]').forEach(function (tr) {
+		var ch = tr.closest('.vpx-ch'), prev = ch.querySelector('.vpx-prev'), next = ch.querySelector('.vpx-next');
+		function step() { var li = tr.children[0]; return li ? li.getBoundingClientRect().width + 16 : tr.clientWidth * .8; }
+		function upd() { prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft + tr.clientWidth > tr.scrollWidth - 4; }
+		prev.addEventListener('click', function () { tr.scrollBy({ left: -step(), behavior: rm ? 'auto' : 'smooth' }); });
+		next.addEventListener('click', function () { tr.scrollBy({ left: step(), behavior: rm ? 'auto' : 'smooth' }); });
+		tr.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
+	});
+	// seam: one moment as a film and as a photograph
+	(function () {
+		var sd = !!(navigator.connection && navigator.connection.saveData);
+		document.querySelectorAll('[data-vp-seam]').forEach(function (w) {
+			var st = w.querySelector('.vp-seam__stage'), rg = w.querySelector('.vp-seam__range'), vid = w.querySelector('video'), img = w.querySelector('.vp-seam__still img'), bt = [].slice.call(w.querySelectorAll('.vp-seam__scenes button')), vis = false, loaded = false;
+			function play() { if (rm || sd || !vis) return; if (!loaded) { vid.src = vid.getAttribute('data-src'); loaded = true; } var p = vid.play(); if (p && p.catch) p.catch(function () {}); }
+			function touch() { st.classList.add('is-touched'); }
+			rg.addEventListener('input', function () { touch(); st.style.setProperty('--seam', rg.value + '%'); });
+			rg.addEventListener('pointerdown', touch);
+			bt.forEach(function (b) {
+				b.addEventListener('click', function () {
+					bt.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+					vid.pause(); vid.poster = b.getAttribute('data-p'); vid.setAttribute('data-src', b.getAttribute('data-v')); vid.setAttribute('aria-label', b.getAttribute('data-n') + ' by WiseUp Studio');
+					img.src = b.getAttribute('data-p'); img.alt = b.getAttribute('data-n').split(',')[0] + ', photograph by WiseUp Studio';
+					loaded = false; vid.removeAttribute('src'); vid.load(); play();
+				});
+			});
+			if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; if (vis) play(); else vid.pause(); }, { threshold: .25 }).observe(st);
+		});
+	})();
 	/* hover preview: on a mouse, hovering a film tile plays that film silently inside the tile; leaving pauses it */
 	(function () {
 		if (rm || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
