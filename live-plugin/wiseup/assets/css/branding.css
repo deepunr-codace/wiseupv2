@@ -635,3 +635,6 @@ html body .wu-br .br-sc__card > h3 { font-size: clamp(26px, 2.5vw, 38px) !import
 	.wu-br .br-sc__card > *, .wu-br .br-sc__card > .br-sc__h, .wu-br .br-sc__card > h3, .wu-br .br-sc__card > .br-sc__b, .wu-br .br-sc__card > .br-sc__subs { grid-column: 1; grid-row: auto; }
 }
 
+
+/* Projects carousel: first card starts on the section heading's left edge (same gutter as .wrap) */
+html body .wu-br .br-car__track { padding-left: max(var(--page-pad, 20px), calc((100vw - var(--container, 1440px)) / 2 + var(--page-pad, 20px))) !important; padding-right: max(var(--page-pad, 20px), calc((100vw - var(--container, 1440px)) / 2 + var(--page-pad, 20px))) !important; scroll-padding-inline: max(var(--page-pad, 20px), calc((100vw - var(--container, 1440px)) / 2 + var(--page-pad, 20px))) !important; }
