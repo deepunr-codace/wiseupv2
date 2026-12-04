@@ -408,12 +408,12 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			</div>
 			<div class="vpe" data-vpe>
 				<div class="vpe__stage">
-					<div class="vpe__set is-on" data-set="0"><?php echo $wu_pt( 'elv_a' ) . $wu_pt( 'team' ); // phpcs:ignore ?></div>
+					<div class="vpe__set is-on" data-set="0"><?php echo $wu_pt( 'elv_a' ) . $wu_pt( 'award' ); // phpcs:ignore ?></div>
 					<div class="vpe__set" data-set="1"><?php echo $wu_pt( 'bootland' ) . $wu_pt( 'elv_c' ); // phpcs:ignore ?></div>
 				</div>
 				<div class="vpe__col">
 				<article class="vpe__blk" data-set="0">
-					<div class="vpe__mob"><?php echo $wu_pt( 'elv_a' ) . $wu_pt( 'team' ); // phpcs:ignore ?></div>
+					<div class="vpe__mob"><?php echo $wu_pt( 'elv_a' ) . $wu_pt( 'award' ); // phpcs:ignore ?></div>
 					<h3 class="vpx-h3 vpe__h">Corporate Photography</h3>
 					<p class="vpe__p">Professional photographs give businesses a consistent visual identity across websites, company profiles, presentations and marketing materials. WiseUp Studio creates corporate photos that highlight the people, workspaces and professional culture behind a brand.</p>
 					<h4 class="vpx-lead vpe__lead">Corporate photography coverage includes:</h4>
