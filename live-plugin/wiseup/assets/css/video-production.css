@@ -833,3 +833,10 @@ html body .wu-vp .vp-s--people .vp-duo__col .vp-pts li:not(#_):not(#__) { paddin
 html body .wu-vp .vp-s--people .vp-duo__col .vp-pts + p:not(#_):not(#__) { margin-top: 28px !important; }
 html[data-svc-theme="light"] body .wu-vp .vp-s--people .vp-duo__col .vp-pts:not(#_):not(#__) { border-top-color: rgba(0, 0, 0, .14) !important; }
 html[data-svc-theme="light"] body .wu-vp .vp-s--people .vp-duo__col .vp-pts li:not(#_):not(#__) { border-bottom-color: rgba(0, 0, 0, .14) !important; }
+/* strong in doc lists (was b) */
+html body .wu-vp .vp-pts--d li strong { color: #fff; font-weight: 600; }
+html body .wu-vp .vp-s--studio .vp-pts--d li strong, html[data-svc-theme="light"] body .wu-vp .vp-s .vp-pts--d li strong { color: #111; }
+
+/* night buttons turn lime on hover: keep the label and arrow dark (owner: Watch the Showreel not visible, 2026-12-04) */
+@media (hover: hover) { html body .wu-vp .b--night:hover .b__label, html body .wu-vp .b--night:hover .b__ico, html body .wu-vp .b--night:hover .ico { color: #11150a !important; } }
+html body .wu-vp .b--night:focus-visible .b__label, html body .wu-vp .b--night:focus-visible .b__ico { color: #11150a !important; }
