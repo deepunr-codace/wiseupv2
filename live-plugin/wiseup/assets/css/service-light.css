@@ -247,3 +247,7 @@ html[data-svc-theme="light"] body #wu-smm .wu-plat :is(h3, h4, strong) { color: 
 html[data-svc-theme="light"] body #wu-smm .wu-plat p { color: #c4c4ca !important; }
 html[data-svc-theme="light"] body #wu-smm .wu-plat .wu-plat-num { color: rgba(255, 255, 255, .35) !important; }
 html[data-svc-theme="light"] body .wu-evb .ev-iv__q b, html[data-svc-theme="light"] body .wu-evb .ev-iv__q i, html[data-svc-theme="light"] body .wu-evb .ev-iv__q em { color: #5f7a12 !important; }
+
+/* FAQ open toggle: dark olive on light (owner: pale lime minus not visible, 2026-12-04) */
+html[data-svc-theme="light"] body .wu-ev .faq__item[open] .faq__dot { border-color: rgb(78 104 14 / .6) !important; }
+html[data-svc-theme="light"] body .wu-ev .faq__item[open] .faq__dot::before, html[data-svc-theme="light"] body .wu-ev .faq__item[open] .faq__dot::after { background: #4e680e !important; }
