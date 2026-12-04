@@ -325,7 +325,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_arrows( 'video projects' ); // phpcs:ignore ?>
 				</div>
 				<ul class="vpx-track vpx-track--v" role="list" data-vpx-track>
-					<?php foreach ( array( 'ai4', 'eallisto', 'sathya1', 'codeace', 'ai', 'eallisto2', 'sathya2', 'sathya3', 'sathya4', 'ai5' ) as $wu_k ) : ?><li><?php echo $wu_vt( $wu_k ); // phpcs:ignore ?></li><?php endforeach; ?>
+					<?php foreach ( array( 'ai4', 'eallisto', 'sathya4', 'sathya1', 'codeace', 'ai', 'eallisto2', 'sathya2', 'sathya3', 'ai5' ) as $wu_k ) : ?><li><?php echo $wu_vt( $wu_k ); // phpcs:ignore ?></li><?php endforeach; ?>
 				</ul>
 			</div>
 

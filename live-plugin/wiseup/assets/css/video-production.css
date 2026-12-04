@@ -1150,5 +1150,3 @@ html body .wu-vp .vp-s--people .vpe__after:not(#_):not(#__) { margin: 28px 0 0; 
 .wu-vp .vp-hbg__v.is-on { opacity: 1; }
 .wu-vp .vp-hbg::after { z-index: 2; }
 
-/* v1.3.177: black overlay on the hero background (owner, 2026-12-04) */
-.wu-vp .vp-hbg::before { content: ""; position: absolute; inset: 0; z-index: 2; background: rgba(0, 0, 0, .5); pointer-events: none; }
