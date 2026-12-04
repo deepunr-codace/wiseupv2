@@ -48,7 +48,7 @@
     cols = []; hot = [];
     for (var k = 0; k < LV; k++) {
       var f = k / (LV - 1);
-      if (isLight()) cols.push('hsl(0 0% ' + (f * 9).toFixed(1) + '%)'); // light theme: pure black dots (owner, 2026-11-25)
+      if (isLight()) cols.push('#000'); // light theme: solid, uniform black dots
       else cols.push('hsl(' + (128 - f * 55) + ' ' + (56 + f * 26) + '% ' + (38 + f * 42) + '%)');
     }
     hot = isLight() ? ['#3f7d1a', '#4f9a22', '#5aa82a'] : ['#6fd34a', '#8fe05f', '#a8ee7e']; // icons stay in the dots' green
@@ -90,6 +90,7 @@
   };
 
   var spawn = function (x, y, n, speed, up) {
+    return; // no icons on hover (owner, 2026-12-04)
     for (var i = 0; i < n && sparks.length < MAXSP; i++) {
       var a = Math.random() * TAU, s = (.4 + Math.random()) * speed;
       sparks.push({ x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - (up || 0), life: 1, dec: .006 + Math.random() * .006, c: (Math.random() * hot.length) | 0, r: (11 + Math.random() * 8) * Math.max(.8, gap / 4), k: (Math.random() * ICONS.length) | 0, sp: (Math.random() - .5) * .06, a: Math.random() * TAU });
@@ -141,8 +142,8 @@
       var w = .15 + .7 * (p.ph / TAU);
       var a = intro < 1 ? Math.min(1, Math.max(0, (intro * 1.6 - p.d * .6 - p.bx / cw * .4))) : 1;
       var ey = a < 1 ? (1 - a) * (1 - a) * (ch * .9 + 40) : 0;
-      var rr = p.r * (.85 + w * .3) * (a < 1 ? a : 1);
-      var lv = Math.min(LV - 1, Math.max(0, Math.round(w * (LV - 1))));
+      var rr = (isLight() ? gap * .4 : p.r * (.85 + w * .3)) * (a < 1 ? a : 1);
+      var lv = isLight() ? 0 : Math.min(LV - 1, Math.max(0, Math.round(w * (LV - 1))));
       buckets[lv].push(p.x, p.y + ey, rr * (1 + p.h * .45));
     }
 
