@@ -259,14 +259,16 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-pm-page wu-br-page' );
 	</section>
 
 <?php wiseup_ai_overview( array(
-	'q'      => 'What does a branding agency in Kerala do?',
-	'a'      => '<b>WiseUp</b> is a branding agency in Kerala, based in Calicut, working with businesses across different industries. We create brand identities through <b>strategy, creative direction, and design</b>, giving businesses a clear and recognisable identity.',
+	'q'      => 'What services does WiseUp offer?',
+	'a'      => '<b>WiseUp</b> is a branding agency in Kozhikode (Calicut) that builds brand identities for businesses across Kerala through <b>strategy, creative direction and design</b>, covering logo, colours, typography, messaging, packaging, signage and print.',
 	'points' => array(
-		array( 'Services', 'Strategy & branding (logo design, corporate identity, consultancy), product packaging, signage, print production and print management.' ),
-		array( 'How we work', 'Understanding your business, research and creative direction, brand design and development, refinement and finalisation, then production and delivery.' ),
-		array( 'Brand guidelines', 'Logo usage, colours and typography, visual elements, messaging and tone of voice, and applications across digital and print.' ),
+		array( 'Services', 'Brand strategy, logo design, corporate identity, branding consultancy, product packaging, signage, print production and print management.' ),
+		array( 'Process', 'Five steps: understanding the business, research and creative direction, brand design and development, refinement and finalisation, and production and delivery.' ),
+		array( 'Deliverables', 'Brand guidelines covering logo usage, colours, typography, visual elements, tone of voice and digital and print applications.' ),
 		array( 'Industries', 'Real estate, healthcare, food and beverage, education, retail, events, fashion and manufacturing.' ),
-		array( 'Where', 'Based in Kozhikode (Calicut), working with businesses across Kerala.' ),
+		array( 'Track record', '8+ years as the creative wing of CodeAce IT Solutions, 120+ projects delivered, clients across all 14 districts of Kerala, and a 5.0 Google rating from 10 reviews.' ),
+		array( 'Cost', 'Pricing depends on project scope. A logo, a full corporate identity and a packaging project each have different requirements.' ),
+		array( 'Contact', 'Third Floor, Sahya Building, Govt. Cyberpark, Nellikkode, Kozhikode, Kerala 673016. +91 62824 34503. Open Monday to Saturday, 9:30 AM to 6:00 PM.' ),
 	),
 	'links'  => array( array( 'Services', '#br-services' ), array( 'Process', '#br-process' ), array( 'Industries', '#industries' ), array( 'FAQ', '#faq' ) ),
 ) ); ?>

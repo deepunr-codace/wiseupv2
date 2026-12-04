@@ -97,38 +97,52 @@ $wu_pt = function ( $k, $cls = '' ) use ( $wu_ph, $wu_zoom ) {
 		. '<img src="' . esc_url( $p[0] ) . '" alt="' . esc_attr( $p[1] . ', ' . strtolower( $p[2] ) . ' by WiseUp Studio' ) . '" loading="lazy" decoding="async">' . $wu_zoom
 		. '<span class="vp-t__cap"><b>' . esc_html( $p[1] ) . '</b><small>' . esc_html( $p[2] ) . '</small></span></button>';
 };
-$wu_list = function ( $items ) {
-	$o = '<ul class="vp-pts" role="list">';
-	foreach ( $items as $i ) $o .= '<li>' . esc_html( $i ) . '</li>';
+$wu_list = function ( $items, $desc = false ) {
+	if ( ! $items ) return '';
+	$o = '<ul class="vp-pts' . ( $desc ? ' vp-pts--d' : '' ) . '" role="list">';
+	foreach ( $items as $i ) {
+		if ( $desc && false !== strpos( $i, ': ' ) ) { $p = explode( ': ', $i, 2 ); $o .= '<li><span><b>' . esc_html( $p[0] ) . ':</b> ' . esc_html( $p[1] ) . '</span></li>'; }
+		else $o .= '<li>' . esc_html( $i ) . '</li>';
+	}
 	return $o . '</ul>';
 };
 
 // "Made to Move Audiences" (doc 3): [ title, text, points, media html ].
 $wu_ads = array(
-	array( 'TV Commercials', 'We develop TV commercials from the first idea to the final cut. Each film is written around one clear brand message, then brought to life through casting, locations, shooting and post-production, so the story lands within the few seconds a television slot allows.', array( 'Television advertisements', 'Brand campaigns', 'Product advertisements' ), $wu_vt( 'sathya2' ) . $wu_vt( 'sathya3' ) ),
-	array( 'Theatre Ads', 'Cinema audiences watch on a big screen with their full attention. We produce advertising films made for that setting, with the picture quality, sound and pacing a theatre screen demands, so the brand is seen at its best before the feature begins.', array( 'Cinema advertising films', 'Big-screen brand promotions', 'Product and service advertisements' ), '<button type="button" class="vp-t vp-t--w" data-vp-v="' . esc_url( WISEUP_URL . 'assets/landing/img/mb-screen-kollam.mp4' ) . '" data-vp-p="' . esc_url( WISEUP_URL . 'assets/landing/img/mb-screen-kollam.webp' ) . '" aria-label="Play: Kollam, theatre teaser"><img src="' . esc_url( WISEUP_URL . 'assets/landing/img/mb-screen-kollam.webp' ) . '" alt="Kollam theatre teaser by WiseUp Studio" loading="lazy" decoding="async">' . $wu_play . '<span class="vp-t__cap"><b>Kollam</b><small>Theatre teaser</small></span></button>' ),
-	array( 'Digital Ads', 'As a video production agency, we create video advertisements for the platforms where people scroll. Social media ads, campaign videos and short-form content are shot and edited for each format and length, with a hook in the first seconds and a clear call to action at the end.', array( 'Social media video advertisements', 'Digital campaign videos', 'Promotional videos', 'Short-form advertising content' ), $wu_vt( 'campaign' ) . $wu_vt( 'whatif' ) . $wu_vt( 'sathya5' ) ),
-	array( 'Advertising Photoshoots', 'Advertising photoshoots turn a campaign concept into the images that carry it. We plan the set, styling, models and lighting around the campaign idea, producing visuals for hoardings, print, social media and other brand promotions.', array( 'Campaign photography', 'Creative advertising visuals', 'Promotional brand photographs' ), $wu_pt( 'onam' ) . $wu_pt( 'elanza' ) ),
-	array( 'Product Shoots', 'Product shoots give advertising and promotional campaigns the visuals they need. We photograph and film products with careful styling and presentation, creating images and videos for campaign launches, websites, marketplaces and brand communication.', array( 'Commercial product photography', 'Product videos', 'Product styling and presentation' ), $wu_vt( 'rattan' ) . $wu_vt( 'elanza' ) ),
+	array( 'TV Commercials', 'Television commercials bring brand messages to a broad audience through compelling storytelling and visual presentation. WiseUp Studio develops advertising films that combine creative concepts, professional production and clear brand communication.', array( 'Television advertisements', 'Brand campaign films', 'Product advertisements' ), $wu_vt( 'sathya2' ) . $wu_vt( 'sathya3' ), 'Production capabilities include:', 'From the initial concept to the final commercial, each production is developed to communicate the intended message through engaging visuals.' ),
+	array( 'Theatre Ads', 'The big screen creates an opportunity for brands to make a strong visual impression. WiseUp Studio produces cinema advertising films for theatre audiences, presenting products, services and brand campaigns through high-impact visuals and creative storytelling.', array( 'Cinema advertising films', 'Big-screen brand promotions', 'Product and service advertisements' ), '<button type="button" class="vp-t vp-t--w" data-vp-v="' . esc_url( WISEUP_URL . 'assets/landing/img/mb-screen-kollam.mp4' ) . '" data-vp-p="' . esc_url( WISEUP_URL . 'assets/landing/img/mb-screen-kollam.webp' ) . '" aria-label="Play: Kollam, theatre teaser"><img src="' . esc_url( WISEUP_URL . 'assets/landing/img/mb-screen-kollam.webp' ) . '" alt="Kollam theatre teaser by WiseUp Studio" loading="lazy" decoding="async">' . $wu_play . '<span class="vp-t__cap"><b>Kollam</b><small>Theatre teaser</small></span></button>', 'Production includes:', '' ),
+	array( 'Digital Ads', 'Digital advertising demands visuals that capture attention quickly and communicate effectively across different platforms. As a creative video production agency, WiseUp Studio develops promotional videos and short-form advertisements suited to digital campaigns.', array( 'Social media video advertisements', 'Digital campaign videos', 'Promotional videos', 'Short-form advertising content' ), $wu_vt( 'campaign' ) . $wu_vt( 'whatif' ) . $wu_vt( 'sathya5' ), 'Digital video production includes:', 'Each video is planned around the campaign concept, platform requirements and intended audience.' ),
+	array( 'Advertising Photoshoots', 'Advertising photography transforms campaign concepts into visuals that communicate brand messages. WiseUp Studio develops creative photoshoots for product promotions, brand campaigns and commercial advertising, producing images suited to digital platforms and traditional marketing materials.', array(  ), $wu_pt( 'onam' ) . $wu_pt( 'elanza' ), '', 'The process combines creative direction, styling, composition and professional execution to create campaign-ready photographs.' ),
+	array( 'Product Shoots', 'Product shoots bring attention to the details that make a product distinctive. WiseUp Studio creates commercial photographs and videos that highlight product features, presentation and design. From styling and lighting to the final visual output, every shoot is planned to suit its intended advertising or promotional purpose.', array( 'Commercial product photography', 'Product videos', 'Product styling and presentation' ), $wu_vt( 'rattan' ) . $wu_vt( 'elanza' ), 'Capabilities include:', '' ),
 );
 
-// "Through Our Lens": only works from the portfolio page (owner, 2026-12-02), filters = its categories.
-// [ portfolio category, poster path, video path ] under wp-content/uploads/.
-$wu_cats = array( 'All Work', 'Concept Videos', 'Corporate Films', 'AI Videos', 'Presentation Videos', 'Product Films', 'Personal Branding', 'Motion Graphics Videos' );
-$wu_pf   = array(
-	array( 'Concept Videos', 'video-thumbs/00b93e7e5656872d7607140085ee9f4b.jpg', 'video-web/331cd9d5262300e0c4c9ef885ecc8952.mp4' ),
-	array( 'Corporate Films', 'video-thumbs/28e20c49933785539d7bbec1c6196b51.jpg', '2026/08/Eallisto-brand-film.mp4' ),
-	array( 'AI Videos', 'video-thumbs/132c9f3bd3fcce923465a37019efebce.jpg', 'video-web/81b249d83ab5dc424f119ee08cf48c0f.mp4' ),
-	array( 'Presentation Videos', 'video-thumbs/131c7dcbbdee91b52e3da0a865a3c39a.jpg', 'video-web/498e3d78be186018e8318ea2ec6f2f34.mp4' ),
-	array( 'Product Films', 'video-thumbs/72f4425855a9f233547301b04e19d6cd.jpg', 'video-web/5725f4bcbd730aea82a36d787edb91a9.mp4' ),
-	array( 'Personal Branding', 'video-thumbs/00dcc3f3e1835790c2b3062c0997c114.jpg', 'video-web/18bcde8c841c6e8b0ed856d1bf45ebca.mp4' ),
-	array( 'Motion Graphics Videos', 'video-thumbs/288a390110fb1154823ff15ab7925cf1.jpg', '2026/08/WhatsApp-Video-2026-07-28-at-5.34.53-PM-3.mp4' ),
-	array( 'Concept Videos', 'video-thumbs/0e09d8bb403696ce0b6b9cd05a761a81.jpg', 'video-web/eb2354b95c41a29202271d3f74a15636.mp4' ),
+// "Through Our Lens" (doc 6): filters and categories are the doc's. [ filter category, label shown, kind (v film / p photo), key ].
+$wu_cats = array( 'All Work', 'Video Commercials', 'Product Shoots', 'Corporate Films', 'Product Photography', 'Corporate Photography', 'Event Photography' );
+$wu_tile = function ( $kind, $key, $label ) use ( $wu_m, $wu_ph, $wu_up, $wu_play, $wu_zoom ) {
+	if ( 'v' === $kind ) {
+		$v  = $wu_m[ $key ];
+		$po = isset( $v[5] ) ? $v[5] : $wu_up . $v[0];
+		return '<button type="button" class="vp-t vp-t--t" data-vp-v="' . esc_url( $wu_up . $v[1] ) . '" data-vp-p="' . esc_url( $po ) . '" aria-label="' . esc_attr( 'Play: ' . $v[2] . ', ' . $label ) . '"><img src="' . esc_url( $po ) . '" alt="' . esc_attr( $v[2] . ' ' . strtolower( $label ) . ' by WiseUp Studio' ) . '" loading="lazy" decoding="async">' . $wu_play . '<span class="vp-t__cap"><b>' . esc_html( $v[2] ) . '</b><small>' . esc_html( $label ) . '</small></span></button>';
+	}
+	$p = $wu_ph[ $key ];
+	return '<button type="button" class="vp-t vp-t--t" data-vp-i="' . esc_url( $p[0] ) . '" aria-label="' . esc_attr( 'Open photo: ' . $p[1] ) . '"><img src="' . esc_url( $p[0] ) . '" alt="' . esc_attr( $p[1] . ', ' . strtolower( $label ) . ' by WiseUp Studio' ) . '" loading="lazy" decoding="async">' . $wu_zoom . '<span class="vp-t__cap"><b>' . esc_html( $p[1] ) . '</b><small>' . esc_html( $label ) . '</small></span></button>';
+};
+$wu_pf = array(
+	array( 'Video Commercials', 'Commercial Film', 'v', 'sathya1' ),
+	array( 'Product Photography', 'Product Photography', 'p', 'rattan' ),
+	array( 'Corporate Photography', 'Corporate Photography', 'p', 'team' ),
+	array( 'Video Commercials', 'Digital Advertisement', 'v', 'campaign' ),
+	array( 'Product Shoots', 'Product Shoot', 'v', 'rattan' ),
+	array( 'Event Photography', 'Event Photography', 'p', 'partner' ),
+	array( 'Corporate Films', 'Corporate Film', 'v', 'codeace' ),
+	array( 'Product Photography', 'Product Photography', 'p', 'elanza' ),
+	array( 'Video Commercials', 'Commercial Film', 'v', 'sathya3' ),
+	array( 'Corporate Photography', 'Corporate Photography', 'p', 'award' ),
+	array( 'Corporate Films', 'Corporate Film', 'v', 'eallisto' ),
+	array( 'Event Photography', 'Event Photography', 'p', 'trophy' ),
 );
 $wu_work = array();
-foreach ( $wu_pf as $wu_w ) {
-	$wu_work[] = array( $wu_w[0], '<button type="button" class="vp-t vp-t--t" data-vp-v="' . esc_url( $wu_up . $wu_w[2] ) . '" data-vp-p="' . esc_url( $wu_up . $wu_w[1] ) . '" aria-label="' . esc_attr( 'Play: ' . $wu_w[0] ) . '"><img src="' . esc_url( $wu_up . $wu_w[1] ) . '" alt="' . esc_attr( $wu_w[0] . ' by WiseUp Studio' ) . '" loading="lazy" decoding="async">' . $wu_play . '<span class="vp-t__cap"><b>' . esc_html( $wu_w[0] ) . '</b></span></button>' );
-}
+foreach ( $wu_pf as $wu_w ) $wu_work[] = array( $wu_w[0], $wu_tile( $wu_w[2], $wu_w[3], $wu_w[1] ) );
 
 $wu_addr = wiseup_opt( 'contact_address' );
 $wu_map  = wiseup_opt( 'contact_map' );
@@ -151,7 +165,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 			<div class="ev-hero__copy">
 				<h1 class="eyebrow dm-hero__pill"><span class="eyebrow__dot" aria-hidden="true"></span>Video Production &amp; Photography</h1>
 				<h2 class="ev-hero__h"><span class="sh__a">Every Frame Tells a Story.</span> <span class="sh__b">Make Yours Unforgettable.</span></h2>
-				<p class="ev-hero__p">WiseUp Studio is the video production company and photography studio behind WiseUp's campaigns. From commercial films and product shoots to corporate videos and brand photography, we plan, shoot and edit visual content that gives businesses something worth watching. Every project starts with an idea, and every frame is built to carry it.</p>
+				<p class="ev-hero__p">WiseUp Studio is a creative video production company bringing brand stories to life through compelling visuals. From commercial films and corporate videos to product shoots and professional photography, every project combines creative direction, thoughtful storytelling and visual execution to create content that connects brands with their audiences.</p>
 				<div class="ev-btns">
 					<?php echo $wu_btn( 'Discuss Your Project', 'teal', $wu_lead ); // phpcs:ignore ?>
 					<?php echo $wu_btn( 'Watch the Showreel', 'night', 'data-vp-v="' . esc_url( $wu_rl . '.mp4' ) . '" data-vp-p="' . esc_url( $wu_rl . '.webp' ) . '"' ); // phpcs:ignore ?>
@@ -180,7 +194,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_eyebrow( 'What we create' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Ideas Take Shape', 'Behind the Lens' ); // phpcs:ignore ?></h2>
 				</div>
-				<div class="ev-intro"><p>Every visual starts as an idea. Our team turns that idea into films and photographs for brands, products, businesses and advertising campaigns, handling the concept, the shoot and the final edit under one roof, so the message stays clear from the first sketch to the finished frame.</p></div>
+				<div class="ev-intro"><p>From the first creative concept to the final frame, WiseUp Studio develops visual content that gives brands a distinctive presence. Combining creative direction, production expertise and technical execution, the studio creates engaging visuals for businesses, products and advertising campaigns.</p></div>
 			</div>
 
 			<div class="vp-ch">
@@ -188,8 +202,8 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<div class="vp-ch__tx">
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">01</span><h3 class="vp-h3">Video Production</h3></div>
 					<div class="vp-ch__bd">
-						<p>Our video production studio handles each project from creative planning to final delivery. We shape the concept and script, plan the shoot, film on location or in the studio, and complete the edit, colour and sound. Our videography services cover corporate video production, brand films and the short videos that run across social media and advertising.</p>
-						<?php echo $wu_list( array( 'Corporate video production', 'Brand films and documentaries', 'Promotional videos', 'Product videos', 'Social media and advertising videos' ) ); // phpcs:ignore ?>
+						<p>From concept development and scripting to shooting, editing and final delivery, WiseUp Studio handles every stage of video creation. The videography services cover brand films, promotional content and commercial productions, with each project shaped around its communication goals.<span class="vp-p2">As a creative video production studio, the team specialises in:</span></p>
+						<?php echo $wu_list( array( 'Corporate Video Production: Professional videos introducing businesses, their people, services and capabilities.', 'Brand Films and Documentaries: Story-driven productions that communicate brand values, identity and experiences.', 'Promotional Videos: Engaging visual content highlighting products, services and business offerings.', 'Product Videos: Detailed product presentations showcasing features, functionality and design.', 'Social Media and Advertising Videos: Platform-ready video content created for brand promotions and marketing campaigns.' ), true ); // phpcs:ignore ?>
 					</div>
 				</div>
 			</div>
@@ -199,8 +213,9 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<div class="vp-ch__tx">
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">02</span><h3 class="vp-h3">Photography</h3></div>
 					<div class="vp-ch__bd">
-						<p>Our photography services create the images businesses use to present their products, people and campaigns. From product catalogues to corporate portraits and event coverage, we plan each shoot around where the photographs will be used. Alongside our video work, WiseUp offers complete photography and videography services, with photography solutions that keep a brand looking consistent across every platform.</p>
-						<?php echo $wu_list( array( 'Product photography', 'Corporate photography', 'Event photography', 'Creative photography', 'Advertising photography' ) ); // phpcs:ignore ?>
+						<p>Strong visuals help brands communicate their identity, showcase products and create memorable impressions. WiseUp Studio delivers photography services for commercial, corporate and promotional requirements, combining creative concepts with thoughtful composition to produce purposeful visual content.<span class="vp-p2">The studio develops tailored photography solutions for different industries and brand requirements, including:</span></p>
+						<?php echo $wu_list( array( 'Product Photography: Detailed product visuals for catalogues, websites and advertising.', 'Corporate Photography: Professional portraits, team photographs and workplace visuals.', 'Event Photography: Coverage of conferences, launches, business gatherings and brand events.', 'Creative Photography: Concept-driven images that bring brand ideas and visual campaigns to life.', 'Advertising Photography: Campaign-focused photographs for promotions, marketing materials and brand communication.' ), true ); // phpcs:ignore ?>
+						<p class="vp-after">With integrated photography and videography services, brands can maintain a consistent visual direction across different media.<span class="vp-p2"><?php echo $wu_btn( 'wiseup studio', 'night', 'href="https://wiseup.in/wiseup-studio/"' ); // phpcs:ignore ?></span></p>
 					</div>
 				</div>
 			</div>
@@ -215,7 +230,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_eyebrow( 'Commercials' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Made to Move', 'Audiences' ); // phpcs:ignore ?></h2>
 				</div>
-				<div class="ev-intro"><p>Advertising works when people stop and watch. WiseUp Studio produces video commercials and advertising films for television, theatre screens and digital platforms, each built around a single idea audiences remember. Alongside the films, we handle the advertising photoshoots and product shoots that complete a campaign.</p></div>
+				<div class="ev-intro"><p>Advertising is more than presenting a product or service; it is about creating a visual message that stays with the audience. WiseUp Studio produces commercials and promotional content for television, theatres and digital platforms, alongside advertising photoshoots and product campaigns.</p></div>
 			</div>
 			<div class="vp-tabs" data-vp-tabs>
 				<div class="vp-tabs__nav" role="tablist" aria-label="Commercial production">
@@ -227,8 +242,9 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<div class="vp-pan" role="tabpanel" id="vp-pan-<?php echo (int) $wu_i; ?>" aria-labelledby="vp-tab-<?php echo (int) $wu_i; ?>"<?php echo 0 === $wu_i ? '' : ' hidden'; ?>>
 					<div class="vp-pan__tx">
 						<h3 class="vp-h3"><?php echo esc_html( $a[0] ); ?></h3>
-						<p><?php echo esc_html( $a[1] ); ?></p>
+						<p><?php echo esc_html( $a[1] ); ?><?php if ( $a[4] ) : ?><span class="vp-p2"><?php echo esc_html( $a[4] ); ?></span><?php endif; ?></p>
 						<?php echo $wu_list( $a[2] ); // phpcs:ignore ?>
+						<?php if ( $a[5] ) : ?><p><?php echo esc_html( $a[5] ); ?></p><?php endif; ?>
 					</div>
 					<div class="vp-pan__md"><?php echo $a[3]; // phpcs:ignore ?></div>
 				</div>
@@ -245,15 +261,16 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_eyebrow( 'Product photography' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Products Deserve', 'the Spotlight' ); // phpcs:ignore ?></h2>
 				</div>
-				<div class="ev-intro"><p>A product photograph often makes the first impression before anyone touches the product. Our professional product photography gives attention to lighting, styling, composition and the small details that show quality, whether the images are for an e-commerce store, a lifestyle campaign or a commercial catalogue.</p></div>
+				<div class="ev-intro"><p>Every product has details worth capturing. WiseUp Studio creates professional product photography with careful attention to lighting, styling, composition and presentation. From e-commerce listings to lifestyle campaigns, the studio develops product visuals that highlight design, texture and functionality.</p></div>
 			</div>
 			<div class="vp-ch">
 				<div class="vp-ch__md vp-ch__md--prod vp-podium"><span class="vp-360" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="vp360p" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#vp360p" textLength="285">360 PRODUCT PHOTOGRAPHY · 360 PRODUCT PHOTOGRAPHY ·</textPath></text></svg><b>360°</b></span><?php echo $wu_pt( 'rattan' ) . $wu_pt( 'gloveda' ) . $wu_pt( 'elanza' ); // phpcs:ignore ?></div>
 				<div class="vp-ch__tx">
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">360°</span><h3 class="vp-h3">Product Photoshoots</h3></div>
 					<div class="vp-ch__bd">
-						<p>As a product photography agency, our product photography services cover clean e-commerce images, lifestyle setups, creative concepts and 360 product photography that lets customers view a product from every angle. For businesses looking for product photography in Calicut, our team handles each product photoshoot in Calicut from styling to final retouching.</p>
-						<?php echo $wu_list( array( 'E-commerce product photography', 'Lifestyle product photography', 'Creative product photography', '360 product photography', 'Commercial product photoshoots' ) ); // phpcs:ignore ?>
+						<p>The product photography services cover a range of commercial requirements, helping brands present their products consistently across online stores, advertising campaigns and promotional materials. As a creative product photography agency, the studio works with different product categories and visual styles.<span class="vp-p2">Specialised product photography includes:</span></p>
+						<?php echo $wu_list( array( 'E-commerce Product Photography: Clean, detailed images designed for online stores, catalogues and product listings.', 'Lifestyle Product Photography: Products captured in carefully styled settings that communicate their use and appeal.', 'Creative Product Photography: Concept-led visuals that give products a distinctive presentation.', '360 Product Photography: Rotational product imagery that allows viewers to examine products from multiple angles.', 'Commercial Product Photoshoots: Professional shoots for advertising, brand campaigns and promotional materials.' ), true ); // phpcs:ignore ?>
+						<p class="vp-after">Businesses looking for product photography in Calicut can work with WiseUp Studio on tailored shoots, from individual product images to complete campaign collections. Each product photoshoot in Calicut is planned around the product category, brand identity and intended application.</p>
 					</div>
 				</div>
 			</div>
@@ -268,20 +285,22 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_eyebrow( 'Corporate & events' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Capturing People,', 'Places and Moments' ); // phpcs:ignore ?></h2>
 				</div>
-				<div class="ev-intro"><p>Businesses are built by people, and the moments they share matter. Our corporate photography and event photography capture teams, leaders, workplaces and the events that bring them together, giving businesses real images to use across their websites, profiles and communication.</p></div>
+				<div class="ev-intro"><p>Behind every business are people, workplaces and experiences that shape its identity. WiseUp Studio creates professional corporate photography and event visuals that capture these elements, helping organisations present their teams, professional environments and important occasions through authentic imagery.</p></div>
 			</div>
 			<div class="vp-duo">
 				<div class="vp-duo__col">
 					<div class="vp-duo__md"><?php echo $wu_pt( 'team' ) . $wu_pt( 'award' ); // phpcs:ignore ?></div>
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">01</span><h3 class="vp-h3">Corporate Photography</h3></div>
-					<p>Professional corporate photos help a business present the people behind it. Executive portraits, headshots, team photographs and workplace images give websites, company profiles and LinkedIn pages a consistent and credible face.</p>
-					<?php echo $wu_list( array( 'Corporate photos', 'Executive portraits', 'Professional headshots', 'Team photography', 'Office and workplace photography', 'Corporate event photography' ) ); // phpcs:ignore ?>
+					<p>Professional photographs give businesses a consistent visual identity across websites, company profiles, presentations and marketing materials. WiseUp Studio creates corporate photos that highlight the people, workspaces and professional culture behind a brand.<span class="vp-p2">Corporate photography coverage includes:</span></p>
+					<?php echo $wu_list( array( 'Corporate portraits', 'Executive portraits', 'Professional headshots', 'Team photography', 'Office and workplace photography', 'Corporate event photography' ) ); // phpcs:ignore ?>
+					<p>From individual executive portraits to complete workplace shoots, each session is planned to reflect the organisation's professional image and communication needs.</p>
 				</div>
 				<div class="vp-duo__col">
 					<div class="vp-duo__md"><?php echo $wu_pt( 'trophy' ) . $wu_pt( 'creator' ); // phpcs:ignore ?></div>
 					<div class="vp-ch__hd"><span class="vp-n" aria-hidden="true">02</span><h3 class="vp-h3">Event Photography</h3></div>
-					<p>Our event coverage follows the moments that matter, from keynote speeches and product reveals to audience reactions and brand activations, delivering photographs that record the event and keep working for the brand long after it ends.</p>
+					<p>Important business occasions deserve to be captured with attention to detail. WiseUp Studio provides event photography coverage for corporate gatherings, conferences, launches and brand activations, documenting the people, activities and moments that make each occasion memorable.<span class="vp-p2">Event photography coverage includes:</span></p>
 					<?php echo $wu_list( array( 'Corporate events', 'Conferences', 'Product launches', 'Brand activations', 'Business gatherings' ) ); // phpcs:ignore ?>
+					<p>The studio also handles corporate event photography, capturing key moments, audience interactions, event highlights and brand experiences for future promotions and communication.</p>
 				</div>
 			</div>
 		</div>
@@ -295,7 +314,10 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 					<?php echo $wu_eyebrow( 'Portfolio' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'Through', 'Our Lens' ); // phpcs:ignore ?></h2>
 				</div>
-				<div class="ev-intro"><p>A selection of films from the WiseUp Studio portfolio. Each one plays right here.</p></div>
+				<div class="ev-intro"><p>Every project brings a different idea, product or brand story into focus. The WiseUp Studio portfolio brings together selected video productions, commercial shoots and photography projects, showcasing the creative direction and production work behind each visual.</p></div>
+			</div>
+			<div class="vp-filter" role="group" aria-label="Portfolio filters">
+				<?php foreach ( $wu_cats as $wu_ci => $wu_c ) : ?><button type="button" data-vp-f="<?php echo 0 === $wu_ci ? '*' : esc_attr( $wu_c ); ?>" aria-pressed="<?php echo 0 === $wu_ci ? 'true' : 'false'; ?>"><?php echo esc_html( $wu_c ); ?></button><?php endforeach; ?>
 			</div>
 			<ul class="vp-grid" data-vp-grid>
 				<?php foreach ( $wu_work as $w ) : ?><li data-cat="<?php echo esc_attr( $w[0] ); ?>"><?php echo $w[1]; // phpcs:ignore ?></li><?php endforeach; ?>
@@ -313,8 +335,8 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 				<div class="ev-final__copy">
 					<?php echo $wu_eyebrow( 'Get started' ); // phpcs:ignore ?>
 					<h2 class="sh__h"><?php echo $wu_h( 'The Next Frame', 'Could Be Yours' ); // phpcs:ignore ?></h2>
-					<p class="ev-final__p">Have a film, a product shoot or a photography project in mind? Tell us about it, and we will plan the video production or photoshoot your brand needs, from first idea to final frame.</p>
-					<div class="vp-final__btn"><?php echo $wu_btn( 'Discuss Your Project', 'teal', $wu_lead ); // phpcs:ignore ?></div>
+					<p class="ev-final__p">Have a brand story to tell or a product to put in the spotlight? Connect with WiseUp Studio for creative video production and photography that brings ideas to life.</p>
+					<div class="vp-final__btn"><?php echo $wu_btn( 'Start a Project', 'teal', $wu_lead ); // phpcs:ignore ?></div>
 				</div>
 				<div class="ev-contact">
 					<a class="ev-ct ev-ct--wa" href="<?php echo esc_url( $wu_wa ); ?>" target="_blank" rel="noopener">

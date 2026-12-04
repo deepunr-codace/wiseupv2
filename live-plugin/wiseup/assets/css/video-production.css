@@ -805,3 +805,31 @@ html body .wu-vp .vp-inline__x { position: absolute; z-index: 5; top: 10px; righ
 html body .wu-vp .vp-inline__x:hover { background: var(--lime, #beda52); border-color: transparent; color: #11150a; }
 /* the showreel / photo viewer stays centred */
 html body dialog.vp-lb { position: fixed; inset: 0; margin: auto; height: fit-content; }
+
+/* v1.3.169: final doc copy (2026-12-04) */
+html body .wu-vp .vp-p2 { display: block; margin-top: 16px; }
+html body .wu-vp .vp-p2 .b { margin-top: 4px; }
+html body .wu-vp .vp-pts--d { max-width: none !important; }
+html body .wu-vp .vp-pts--d li:not(#_):not(#__) { white-space: normal !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 15.5px !important; line-height: 1.55 !important; align-items: flex-start !important; border-radius: 0 !important; }
+html body .wu-vp .vp-pts--d li::before { margin-top: .55em !important; }
+html body .wu-vp .vp-pts--d li b { color: #fff; font-weight: 600; }
+html body .wu-vp .vp-s--studio .vp-pts--d li b { color: #111; }
+html[data-svc-theme="light"] body .wu-vp .vp-s .vp-pts--d li b { color: #111; }
+@media (min-width: 900px) {
+	html body .wu-vp .vp-ch > .vp-ch__tx .vp-ch__bd > p.vp-after:not(#_):not(#__) { grid-area: auto; grid-column: 1 / -1; grid-row: 3; max-width: 64ch; margin-top: 8px !important; }
+}
+html body .wu-vp .vp-ch__bd > p.vp-after { margin-top: 20px; }
+html body .wu-vp .vp-pan__tx > p + .vp-pts, html body .wu-vp .vp-pan__tx > .vp-pts + p { margin-top: 18px; }
+
+/* v1.3.169: Capturing People, less congested (owner: "conjusted feel", 2026-12-04) */
+html body .wu-vp .vp-s--people .vp-duo { column-gap: clamp(56px, 7vw, 128px) !important; row-gap: 72px !important; }
+html body .wu-vp .vp-s--people .vp-duo__col { display: block !important; }
+html body .wu-vp .vp-s--people .vp-duo__md { margin-bottom: clamp(44px, 4vw, 64px) !important; }
+html body .wu-vp .vp-s--people .vp-duo__col .vp-ch__hd { margin: 0 !important; padding-top: 0 !important; }
+html body .wu-vp .vp-s--people .vp-duo__col > p:not(#_):not(#__) { margin-top: 24px !important; line-height: 1.75 !important; }
+html body .wu-vp .vp-s--people .vp-duo__col .vp-p2 { margin-top: 20px; }
+html body .wu-vp .vp-s--people .vp-duo__col .vp-pts:not(#_):not(#__) { display: grid !important; grid-template-columns: minmax(0, 1fr); gap: 0 !important; margin-top: 28px !important; border-top: 1px solid rgba(255, 255, 255, .14) !important; max-width: none; }
+html body .wu-vp .vp-s--people .vp-duo__col .vp-pts li:not(#_):not(#__) { padding: 14px 0 !important; border: 0 !important; border-bottom: 1px solid rgba(255, 255, 255, .14) !important; border-radius: 0 !important; background: none !important; font-size: 16px !important; letter-spacing: 0 !important; text-transform: none !important; white-space: normal !important; gap: 14px; }
+html body .wu-vp .vp-s--people .vp-duo__col .vp-pts + p:not(#_):not(#__) { margin-top: 28px !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s--people .vp-duo__col .vp-pts:not(#_):not(#__) { border-top-color: rgba(0, 0, 0, .14) !important; }
+html[data-svc-theme="light"] body .wu-vp .vp-s--people .vp-duo__col .vp-pts li:not(#_):not(#__) { border-bottom-color: rgba(0, 0, 0, .14) !important; }

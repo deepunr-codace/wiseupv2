@@ -3305,3 +3305,4 @@ html body .hd__mega .mega__head:hover .mega__ico, html body .hd__mega .mega__hea
 /* footer contact icons: stronger in light mode (owner: visibility low, 2026-12-04) */
 :root[data-theme='light'] .ft__ci { color: #2f4408 !important; background: rgb(143 168 56 / .34) !important; box-shadow: inset 0 0 0 1px rgb(78 104 14 / .55) !important; }
 :root[data-theme='light'] .ft__ci svg { width: 20px; height: 20px; }
+:root[data-theme='light'] .ft__contact .ft__ci svg, :root[data-theme='light'] .ft__ci svg { color: #2f4408 !important; fill: #2f4408; }
