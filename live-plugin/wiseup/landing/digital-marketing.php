@@ -136,9 +136,9 @@ $wu_smm = ( function () {
 } )();
 
 $wu_services = array(
-	array( 'Search Engine Optimisation (SEO)', 'search', 'Help your business get found when potential customers search for what you offer. We strengthen your search presence through technical SEO, keyword research, content optimisation, and local search strategies, bringing more relevant visitors to your website and creating opportunities for organic growth.', '' ),
-	array( 'Performance Marketing & PPC Advertising', 'target', 'Reach the right audience with campaigns built to generate meaningful action. We create and manage Google Ads, Meta campaigns and remarketing strategies, using audience targeting and performance tracking to improve clicks, enquiries and conversions.', '' ),
-	array( 'Social Media Marketing', 'chat', 'Give your audience more reasons to connect with your brand. We create platform-specific social media strategies and content that build brand awareness, encourage engagement and generate business enquiries.', $wu_smm ),
+	array( 'Search Engine Optimisation (SEO)', 'search', 'Help your business get found when potential customers search for what you offer. We strengthen your search presence through technical SEO, keyword research, content optimisation, and local search strategies, bringing more relevant visitors to your website and creating opportunities for organic growth.', 'https://wiseup.in/services/seo-company-in-kerala/', 'View Our SEO Services' ),
+	array( 'Performance Marketing & PPC Advertising', 'target', 'Reach the right audience with campaigns built to generate meaningful action. We create and manage Google Ads, Meta campaigns and remarketing strategies, using audience targeting and performance tracking to improve clicks, enquiries and conversions.', 'https://wiseup.in/services/performance-marketing-agency-in-kerala/', 'View Our Performance Marketing Services' ),
+	array( 'Social Media Marketing', 'chat', 'Give your audience more reasons to connect with your brand. We create platform-specific social media strategies and content that build brand awareness, encourage engagement and generate business enquiries.', $wu_smm, 'View Our Social Media Marketing Services' ),
 	array( 'Content Marketing & Creative Production', 'pen', 'Give your brand a clear and consistent voice across digital platforms. We create website content, SEO articles, social media posts, campaign copy and video assets that communicate your message and connect with your audience.', '' ),
 	array( 'Branding & Digital Brand Experiences', 'brush', 'Build a brand people can recognise and remember. From brand strategy and positioning to visual identity, messaging and creative communication, we bring the different elements of your brand together.', '' ),
 	array( 'Website & Digital Experience Development', 'code', 'Turn your website into a more effective business touchpoint. We design and develop responsive websites and landing pages with clear navigation and user-friendly experiences that make it easier for visitors to take action.', '' ),
@@ -352,7 +352,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page' );
 			);
 			$wu_list = array();
 			foreach ( $wu_services as $wu_i => $s ) {
-				$wu_list[] = array( $s[0], $s[2], '<span class="dm-stack__brands">' . implode( '', array_map( $wu_mark, $wu_svc_brands[ $wu_i ] ) ) . '</span>', $s[3] ? '<a class="ev-more dm-stack__more" href="' . esc_url( $s[3] ) . '">View Our Social Media Marketing Services ' . $wu_ne . '</a>' : '', sprintf( '%02d', $wu_i + 1 ) );
+				$wu_list[] = array( $s[0], $s[2], '<span class="dm-stack__brands">' . implode( '', array_map( $wu_mark, $wu_svc_brands[ $wu_i ] ) ) . '</span>', $s[3] ? '<a class="ev-more dm-stack__more" href="' . esc_url( $s[3] ) . '">' . esc_html( $s[4] ) . ' ' . $wu_ne . '</a>' : '', sprintf( '%02d', $wu_i + 1 ) );
 			}
 			echo $wu_stack( $wu_list, 'services' ); // phpcs:ignore -- escaped in the helper
 			?>
