@@ -3423,3 +3423,6 @@ html body .wu-seo main > .ev-sec .dm-stack h3 span { background: none !important
 html body .wu-seo .seo-card__st { grid-template-columns: minmax(0, .9fr) minmax(0, .9fr) minmax(0, 1.25fr) !important; gap: 6px; }
 html body .wu-seo .seo-card__st div { padding: 11px 12px !important; font-size: 14px !important; }
 @media (max-width: 420px) { html body .wu-seo .seo-card__st div { padding: 10px !important; font-size: 13px !important; } html body .wu-seo .seo-card__st small { font-size: 9.5px; letter-spacing: .08em; } }
+
+/* a11y (PageSpeed, 2026-12-04): dimmed process rows keep enough contrast on phones */
+@media (max-width: 767px) { .wu-dm .dm-spy.is-spy .dm-spy__row:not(.is-on) { opacity: .72; } }
