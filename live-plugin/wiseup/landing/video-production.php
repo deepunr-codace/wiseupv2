@@ -408,10 +408,36 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	// one viewer for films and photographs
 	var lb = document.querySelector('[data-vp-lb]'), box = lb.querySelector('.vp-lb__in'), last;
 	function close() { box.innerHTML = ''; if (lb.open) lb.close(); document.documentElement.classList.remove('vp-lb-open'); if (last) last.focus(); }
+	// film tiles play inline, inside the tile itself; one at a time
+	var playing = null;
+	function stopInline(focus) {
+		if (!playing) return;
+		var box2 = playing.box, tile = playing.tile, v = box2.querySelector('video');
+		if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
+		box2.parentNode.replaceChild(tile, box2);
+		playing = null;
+		if (focus) tile.focus();
+	}
+	function playInline(t) {
+		stopInline(false);
+		var hv = t.querySelector('.vp-t__hv'); if (hv) hv.pause();
+		t.classList.remove('is-hv');
+		var d = document.createElement('div');
+		d.className = t.className + ' vp-t--playing';
+		d.innerHTML = '<video controls autoplay playsinline src="' + t.getAttribute('data-vp-v') + '" poster="' + t.getAttribute('data-vp-p') + '"></video><button type="button" class="vp-inline__x" aria-label="Close video"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>';
+		t.parentNode.replaceChild(d, t);
+		playing = { box: d, tile: t };
+		d.querySelector('.vp-inline__x').addEventListener('click', function (ev) { ev.stopPropagation(); stopInline(true); });
+		var v = d.querySelector('video'), p = v.play(); if (p && p.catch) p.catch(function () {});
+		v.focus();
+	}
+	document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && playing && !lb.open) stopInline(true); });
 	document.addEventListener('click', function (e) {
 		var t = e.target.closest('[data-vp-v],[data-vp-i]');
 		if (!t) return;
 		e.preventDefault(); last = t;
+		if (t.hasAttribute('data-vp-v') && t.classList.contains('vp-t')) { playInline(t); return; }
+		stopInline(false);
 		if (t.hasAttribute('data-vp-v')) box.innerHTML = '<video controls autoplay playsinline src="' + t.getAttribute('data-vp-v') + '" poster="' + t.getAttribute('data-vp-p') + '"></video>';
 		else { var im = t.querySelector('img'); box.innerHTML = '<img src="' + t.getAttribute('data-vp-i') + '" alt="' + (im ? im.alt.replace(/"/g, '&quot;') : '') + '">'; }
 		document.documentElement.classList.add('vp-lb-open');
@@ -423,6 +449,7 @@ wiseup_landing_open( 'wu-landing wu-ev-page wu-dm-page wu-vp-page' );
 	document.querySelectorAll('[data-vp-tabs]').forEach(function (w) {
 		var tabs = [].slice.call(w.querySelectorAll('[role=tab]'));
 		function show(i, f) {
+			stopInline(false);
 			tabs.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
 			if (f) tabs[i].focus();
 		}

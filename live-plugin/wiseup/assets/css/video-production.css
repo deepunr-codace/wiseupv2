@@ -796,3 +796,12 @@ html body .wu-vp section.vp-s--studio.vp-bg::before, html body .wu-vp section.vp
 html body .wu-vp section.vp-s--people.vp-bg::before, html body .wu-vp section.vp-s--people.vp-bg::after { content: none !important; display: none !important; }
 /* Commercials section: no background photo either (owner, 2026-12-03) */
 html body .wu-vp section.vp-s--screen.vp-bg::before, html body .wu-vp section.vp-s--screen.vp-bg::after { content: none !important; display: none !important; }
+
+/* Films play inside their tile (2026-12-03) */
+html body .wu-vp .vp-t.vp-t--playing { cursor: default; background: #000; }
+html body .wu-vp .vp-t.vp-t--playing video { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; object-fit: contain; background: #000; }
+html body .wu-vp .vp-t.vp-t--playing::after, html body .wu-vp .vp-t.vp-t--playing::before { content: none !important; }
+html body .wu-vp .vp-inline__x { position: absolute; z-index: 5; top: 10px; right: 10px; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .45); background: rgba(0, 0, 0, .6); color: #fff; cursor: pointer; }
+html body .wu-vp .vp-inline__x:hover { background: var(--lime, #beda52); border-color: transparent; color: #11150a; }
+/* the showreel / photo viewer stays centred */
+html body dialog.vp-lb { position: fixed; inset: 0; margin: auto; height: fit-content; }
